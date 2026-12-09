@@ -65,7 +65,7 @@ export default function PrivacyPage() {
               Politique de{" "}
               <em
                 style={{
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   fontWeight: 400,
                   color: "var(--color-brass)",

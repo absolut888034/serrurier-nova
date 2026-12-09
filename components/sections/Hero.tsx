@@ -95,7 +95,7 @@ export function Hero() {
             Le serrurier{" "}
             <em
               style={{
-                fontStyle: "italic",
+                fontStyle: "normal",
                 fontVariationSettings: '"SOFT" 70',
                 fontWeight: 400,
                 color: "var(--color-brass)",

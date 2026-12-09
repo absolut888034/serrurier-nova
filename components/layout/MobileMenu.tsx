@@ -256,7 +256,7 @@ export function MobileMenu({ items }: { items: readonly NavItem[] }) {
       )}
 
       <style>{`
-        @media (max-width: 1099px) {
+        @media (max-width: 1179px) {
           .menu-trigger { display: inline-flex !important; }
         }
         .menu-trigger:hover {

@@ -104,7 +104,7 @@ const proseStyle: React.CSSProperties = {
 }
 
 const accentEm: React.CSSProperties = {
-  fontStyle: "italic",
+  fontStyle: "normal",
   fontVariationSettings: '"SOFT" 70',
   fontWeight: 400,
   color: "var(--color-brass-deep)",
@@ -249,7 +249,7 @@ export default async function ZoneDetailPage({ params }: PageParams) {
                   Serrurier{" "}
                   <em
                     style={{
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontVariationSettings: '"SOFT" 70',
                       fontWeight: 400,
                       color: "var(--color-brass)",

@@ -187,7 +187,7 @@ function renderSection(section: BlogSection, key: number) {
             paddingLeft: "1.5rem",
             borderLeft: "3px solid var(--color-brass)",
             fontFamily: "var(--font-display)",
-            fontStyle: "italic",
+            fontStyle: "normal",
             fontVariationSettings: '"SOFT" 70',
             fontSize: "1.2rem",
             color: "var(--color-ink)",
@@ -410,7 +410,7 @@ export default async function BlogPostPage({ params }: PageParams) {
                 Questions{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: "var(--color-brass-deep)",

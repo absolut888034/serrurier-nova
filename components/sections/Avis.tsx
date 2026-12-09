@@ -70,7 +70,7 @@ export function Avis() {
             Huit avis.{" "}
             <em
               style={{
-                fontStyle: "italic",
+                fontStyle: "normal",
                 fontVariationSettings: '"SOFT" 70',
                 fontWeight: 400,
                 color: "var(--color-brass-deep)",
@@ -170,7 +170,7 @@ export function Avis() {
                   top: 8,
                   right: 18,
                   fontFamily: "var(--font-display)",
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   fontSize: "5.5rem",
                   lineHeight: 1,

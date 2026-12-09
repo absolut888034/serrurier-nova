@@ -63,7 +63,7 @@ export function Zones() {
             Tout le canton de Genève.{" "}
             <em
               style={{
-                fontStyle: "italic",
+                fontStyle: "normal",
                 fontVariationSettings: '"SOFT" 70',
                 fontWeight: 400,
                 color: "var(--color-brass-deep)",

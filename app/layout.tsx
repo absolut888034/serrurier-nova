@@ -1,26 +1,28 @@
 import type { Metadata } from "next"
-import { Fraunces, Geist_Mono, Inter_Tight } from "next/font/google"
+import { Montserrat, Nunito_Sans, Spline_Sans_Mono } from "next/font/google"
 import "./globals.css"
 import { localBusinessSchema, GOOGLE_PROFILE } from "@/lib/schema"
 import { MobileCallBar } from "@/components/layout/MobileCallBar"
 
-const fraunces = Fraunces({
+// Display (titres) : Nunito Sans 800 · Texte : Montserrat · Détails : Spline Sans Mono
+const nunito = Nunito_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  axes: ["opsz", "SOFT"],
+  variable: "--font-nunito",
+  weight: ["600", "700", "800", "900"],
   display: "swap",
 })
 
-const interTight = Inter_Tight({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-inter-tight",
+  variable: "--font-montserrat",
   weight: ["400", "500", "600", "700"],
   display: "swap",
 })
 
-const geistMono = Geist_Mono({
+const splineMono = Spline_Sans_Mono({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-spline-mono",
+  weight: ["400", "500", "600"],
   display: "swap",
 })
 
@@ -95,7 +97,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="fr-CH" className={`${fraunces.variable} ${interTight.variable} ${geistMono.variable}`}>
+    <html lang="fr-CH" className={`${nunito.variable} ${montserrat.variable} ${splineMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

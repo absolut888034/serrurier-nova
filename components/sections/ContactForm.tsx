@@ -115,7 +115,7 @@ export function ContactForm() {
             Décrivez votre besoin.{" "}
             <em
               style={{
-                fontStyle: "italic",
+                fontStyle: "normal",
                 fontVariationSettings: '"SOFT" 70',
                 fontWeight: 400,
                 color: "var(--color-brass-deep)",
@@ -249,7 +249,7 @@ export function ContactForm() {
               }}
             >
               <Image
-                src="/images/gallery-01-cylindre-navy.png"
+                src="/images/v2-svc-changement.jpg"
                 alt="Pose d'un cylindre haute sécurité par Serrurier Nova"
                 fill
                 sizes="(min-width: 880px) 40vw, 100vw"

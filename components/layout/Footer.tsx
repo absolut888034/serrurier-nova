@@ -58,7 +58,7 @@ export function Footer() {
                 Serrurier{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     color: "var(--color-brass)",
                   }}
@@ -80,7 +80,7 @@ export function Footer() {
               Le serrurier{" "}
               <em
                 style={{
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   color: "var(--color-brass)",
                 }}

@@ -6,7 +6,7 @@
     "shortSub": "de porte",
     "tag": "Urgence",
     "description": "Porte claquée, clés oubliées, serrure bloquée. Ouverture fine, sans abîmer la serrure chaque fois que c'est possible.",
-    "image": "/images/svc-ouverture.png"
+    "image": "/images/v2-svc-ouverture.jpg"
   },
   {
     "id": "changement-de-serrure",
@@ -15,7 +15,7 @@
     "shortSub": "de serrure",
     "tag": "Service",
     "description": "Remplacement complet de serrure, cylindre ou verrou. Toutes marques : Kaba, Fichet, Bricard, Vachette.",
-    "image": "/images/svc-changement.png"
+    "image": "/images/v2-svc-changement.jpg"
   },
   {
     "id": "depannage-apres-effraction",
@@ -24,6 +24,6 @@
     "shortSub": "effraction",
     "tag": "Urgence",
     "description": "Sécurisation immédiate, constat photographique pour l'assurance, devis de remise en état. La porte ferme de nouveau à la fin de l'intervention.",
-    "image": "/images/svc-effraction.png"
+    "image": "/images/v2-svc-effraction.jpg"
   }
 ]

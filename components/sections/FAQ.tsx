@@ -65,7 +65,7 @@ export function FAQ() {
             Les questions que{" "}
             <em
               style={{
-                fontStyle: "italic",
+                fontStyle: "normal",
                 fontVariationSettings: '"SOFT" 70',
                 fontWeight: 400,
                 color: "var(--color-brass-deep)",
@@ -167,7 +167,7 @@ export function FAQ() {
                   Un cylindre européen,{" "}
                   <em
                     style={{
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontVariationSettings: '"SOFT" 70',
                       color: "var(--color-brass)",
                       fontWeight: 400,

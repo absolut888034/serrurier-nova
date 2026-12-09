@@ -50,7 +50,7 @@ export function FinalCTA() {
           Une porte fermée n'attend pas.{" "}
           <em
             style={{
-              fontStyle: "italic",
+              fontStyle: "normal",
               fontVariationSettings: '"SOFT" 70',
               fontWeight: 400,
               color: "var(--color-brass)",

@@ -57,7 +57,7 @@ export default function MentionsLegalesPage() {
               Mentions{" "}
               <em
                 style={{
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   fontWeight: 400,
                   color: "var(--color-brass)",

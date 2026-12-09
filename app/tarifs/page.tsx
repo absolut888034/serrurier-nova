@@ -183,7 +183,7 @@ export default function TarifsPage() {
                 }}
               >
                 Prix d&apos;un serrurier à Genève :{" "}
-                <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass)" }}>
+                <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass)" }}>
                   annoncé avant de partir.
                 </em>
               </h1>
@@ -236,7 +236,7 @@ export default function TarifsPage() {
               }}
             >
               Six règles,{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
                 quelle que soit l&apos;heure.
               </em>
             </h2>
@@ -275,7 +275,7 @@ export default function TarifsPage() {
               }}
             >
               Ce qui fait{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
                 le prix.
               </em>
             </h2>
@@ -316,7 +316,7 @@ export default function TarifsPage() {
               }}
             >
               Les prix d&apos;appel{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-vermillion)" }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-vermillion)" }}>
                 à se méfier.
               </em>
             </h2>
@@ -365,7 +365,7 @@ export default function TarifsPage() {
               }}
             >
               Questions sur{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
                 les prix.
               </em>
             </h2>

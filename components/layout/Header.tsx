@@ -1,212 +1,86 @@
 import Link from "next/link"
 import { Logo } from "@/components/ui/Logo"
-import { LiveDot } from "@/components/ui/LiveDot"
 import { MobileMenu } from "@/components/layout/MobileMenu"
+import { CONTACT } from "@/lib/schema"
 
 const NAV_ITEMS = [
   { href: "/services", label: "Services" },
   { href: "/zones", label: "Zones" },
   { href: "/serrurier-urgence-24h", label: "Urgence" },
-  { href: "/blog", label: "Blog" },
+  { href: "/tarifs", label: "Tarifs" },
+  { href: "/blog", label: "Conseils" },
   { href: "/a-propos", label: "À propos" },
   { href: "/contact", label: "Contact" },
 ] as const
 
+/** Header style « atelier » (mika74) : blanc, sticky, WhatsApp + Appeler. */
 export function Header() {
   return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        background: "rgba(252, 252, 251, 0.82)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        borderBottom: "1px solid var(--color-hairline-dark)",
-      }}
-    >
-      <div
-        className="container"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "auto 1fr auto",
-          alignItems: "center",
-          height: 76,
-          gap: "1rem",
-        }}
-      >
-        {/* Brand */}
-        <Link
-          href="/"
-          aria-label="Serrurier Nova Genève — Accueil"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.7rem",
-            lineHeight: 1,
-          }}
-        >
-          <Logo size={48} priority />
-          <span
-            className="brand-text"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: "1.28rem",
-              fontWeight: 600,
-              color: "var(--color-navy)",
-              letterSpacing: "-0.015em",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Serrurier{" "}
-            <em
-              style={{
-                fontStyle: "italic",
-                fontVariationSettings: '"SOFT" 70',
-                color: "var(--color-brass-deep)",
-              }}
-            >
-              Nova
-            </em>
+    <header className="hd">
+      <div className="hd-in">
+        <Link href="/" aria-label="Serrurier Nova Genève — Accueil" className="hd-brand">
+          <Logo size={46} priority />
+          <span className="hd-name">
+            <span className="hd-row">
+              Serrurier <b>Nova</b>
+            </span>
+            <small>Genève · 24h/24</small>
           </span>
         </Link>
 
-        {/* Nav pill — desktop only */}
-        <nav
-          className="nav-pill"
-          aria-label="Navigation principale"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "0.15rem",
-            padding: "0.35rem",
-            background: "rgba(252, 252, 251, 0.58)",
-            border: "1px solid rgba(13, 18, 38, 0.08)",
-            borderRadius: 999,
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            justifySelf: "center",
-            boxShadow:
-              "0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 14px -8px rgba(13, 18, 38, 0.18)",
-          }}
-        >
+        <nav aria-label="Navigation principale" className="hd-nav">
           {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="nav-pill-item"
-              style={{
-                padding: "0.7rem 1.1rem",
-                borderRadius: 999,
-                fontSize: "0.9rem",
-                fontWeight: 500,
-                color: "var(--color-ink-2)",
-                transition: "background 0.2s ease, color 0.2s ease",
-                lineHeight: 1,
-                minHeight: 44,
-                display: "inline-flex",
-                alignItems: "center",
-              }}
-            >
+            <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
         </nav>
 
-        {/* Right group: mobile menu trigger + phone */}
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.6rem",
-            justifySelf: "end",
-          }}
-        >
-          <MobileMenu items={NAV_ITEMS} />
-
-          <a
-            href="tel:+41225576559"
-            className="phone-pill"
-            aria-label="Appeler Serrurier Nova maintenant au 022 557 65 59"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "0.7rem",
-              padding: "0.7rem 1.1rem",
-              background: "rgba(252, 252, 251, 0.58)",
-              border: "1px solid rgba(13, 18, 38, 0.10)",
-              borderRadius: 999,
-              backdropFilter: "blur(20px)",
-              WebkitBackdropFilter: "blur(20px)",
-              transition:
-                "background 0.25s ease, border-color 0.25s ease, transform 0.2s ease",
-              boxShadow:
-                "0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 2px 14px -8px rgba(13, 18, 38, 0.18)",
-            }}
-          >
-            <LiveDot variant="red" size={8} />
-            <svg
-              className="phone-pill-icon"
-              aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              style={{
-                display: "none",
-                color: "var(--color-navy)",
-                transition: "color 0.25s ease",
-              }}
-            >
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z" />
+        <div className="hd-actions">
+          <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="hd-btn hd-wa" aria-label="Écrire sur WhatsApp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z" />
             </svg>
-            <span
-              className="phone-pill-number"
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontSize: "1rem",
-                fontWeight: 600,
-                letterSpacing: "0.01em",
-                color: "var(--color-navy)",
-                transition: "color 0.25s ease",
-                fontVariantNumeric: "tabular-nums",
-                whiteSpace: "nowrap",
-              }}
-            >
-              022 557 65 59
-            </span>
+            <span className="hd-lbl">WhatsApp</span>
           </a>
+          <a href={`tel:${CONTACT.phone}`} className="hd-btn hd-call" aria-label="Appeler Serrurier Nova au 022 557 65 59">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" />
+            </svg>
+            <span className="hd-lbl">022 557 65 59</span>
+          </a>
+          <MobileMenu items={NAV_ITEMS} />
         </div>
       </div>
 
       <style>{`
-        .nav-pill-item:hover {
-          background: rgba(28, 37, 72, 0.08);
-          color: var(--color-navy);
+        .hd { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #e4e6ec; box-shadow: 0 6px 24px -18px rgba(18,23,43,.35); }
+        .hd-in { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        .hd-brand { display: inline-flex; align-items: center; gap: 10px; line-height: 1; }
+        .hd-name { display: inline-flex; flex-direction: column; font-family: var(--font-display); }
+        .hd-row { font-weight: 800; font-size: 21px; letter-spacing: -.02em; color: #12172b; white-space: nowrap; }
+        .hd-row b { color: var(--color-brass-deep); font-weight: 800; }
+        .hd-name small { font-family: var(--font-mono); font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: #6b7288; margin-top: 4px; }
+        .hd-nav { display: flex; align-items: center; gap: 4px; }
+        .hd-nav a { font-family: var(--font-body); font-weight: 600; font-size: 14.5px; color: #12172b; padding: 10px 11px; border-radius: 8px; transition: color .2s, background .2s; }
+        .hd-nav a:hover { color: var(--color-brass-deep); background: #f8f1e0; }
+        .hd-actions { display: flex; align-items: center; gap: 10px; }
+        .hd-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 11px; font-family: var(--font-body); font-weight: 700; font-size: 14.5px; white-space: nowrap; transition: transform .15s, background .2s; }
+        .hd-btn:hover { transform: translateY(-1px); }
+        .hd-btn svg { width: 17px; height: 17px; flex: none; }
+        .hd-wa { background: #1faa55; color: #fff; }
+        .hd-wa:hover { background: #22bc5e; }
+        .hd-call { background: var(--color-brass); color: #0e1428; font-variant-numeric: tabular-nums; }
+        .hd-call:hover { background: #d6b25f; }
+        @media (max-width: 1180px) { .hd-nav { display: none; } }
+        @media (max-width: 620px) {
+          .hd-in { height: 66px; padding: 0 16px; gap: 10px; }
+          .hd-name small { display: none; }
+          .hd-row { font-size: 18px; }
+          .hd-lbl { display: none; }
+          .hd-btn { padding: 0; width: 44px; justify-content: center; }
         }
-        .phone-pill:hover {
-          background: var(--color-vermillion);
-          border-color: var(--color-vermillion);
-          transform: translateY(-1px);
-        }
-        .phone-pill:hover .phone-pill-number { color: var(--color-paper); }
-        .phone-pill:hover .phone-pill-icon { color: var(--color-paper) !important; }
-
-        @media (max-width: 1100px) {
-          .nav-pill { display: none !important; }
-        }
-        @media (max-width: 560px) {
-          .brand-text { display: none !important; }
-          .phone-pill .phone-pill-number { display: none !important; }
-          .phone-pill .phone-pill-icon { display: inline-flex !important; }
-          .phone-pill { padding: 0 !important; width: 44px; height: 44px; min-width: 44px; justify-content: center; gap: 0 !important; }
-          .phone-pill > :not(.phone-pill-icon) { display: none !important; }
-        }
+        @media (max-width: 380px) { .hd-name { display: none; } }
       `}</style>
     </header>
   )

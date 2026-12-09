@@ -243,7 +243,7 @@ export default function LocksmithEnglishPage() {
                   English-speaking locksmith in{" "}
                   <em
                     style={{
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontVariationSettings: '"SOFT" 70',
                       fontWeight: 400,
                       color: "var(--color-brass)",
@@ -396,7 +396,7 @@ export default function LocksmithEnglishPage() {
               Why the{" "}
               <em
                 style={{
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   fontWeight: 400,
                   color: "var(--color-brass-deep)",
@@ -497,7 +497,7 @@ export default function LocksmithEnglishPage() {
                 What we{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: "var(--color-brass-deep)",
@@ -627,7 +627,7 @@ export default function LocksmithEnglishPage() {
               Service areas across{" "}
               <em
                 style={{
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   fontWeight: 400,
                   color: "var(--color-brass-deep)",
@@ -724,7 +724,7 @@ export default function LocksmithEnglishPage() {
                 }}
               >
                 A locksmith for{" "}
-                <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
+                <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
                   international Geneva.
                 </em>
               </h2>
@@ -807,7 +807,7 @@ export default function LocksmithEnglishPage() {
               Frequently asked{" "}
               <em
                 style={{
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   fontWeight: 400,
                   color: "var(--color-brass-deep)",

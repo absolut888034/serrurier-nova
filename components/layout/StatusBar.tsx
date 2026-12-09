@@ -6,12 +6,12 @@ export function StatusBar() {
   return (
     <div
       style={{
-        background: "var(--color-navy)",
+        background: "#0e1428",
         color: "var(--color-silver)",
         borderBottom: "1px solid var(--color-hairline)",
-        fontFamily: "var(--font-body)",
-        fontSize: "0.72rem",
-        letterSpacing: "0.1em",
+        fontFamily: "var(--font-mono)",
+        fontSize: "0.74rem",
+        letterSpacing: "0.06em",
         textTransform: "uppercase",
         fontWeight: 500,
         fontVariantNumeric: "tabular-nums",

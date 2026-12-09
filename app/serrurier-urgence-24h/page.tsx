@@ -253,7 +253,7 @@ export default function SerrurierUrgencePage() {
                   Serrurier d'urgence à Genève.{" "}
                   <em
                     style={{
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontVariationSettings: '"SOFT" 70',
                       fontWeight: 400,
                       color: "var(--color-brass)",
@@ -455,7 +455,7 @@ export default function SerrurierUrgencePage() {
                 Toutes les communes,{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: "var(--color-vermillion)",
@@ -585,7 +585,7 @@ export default function SerrurierUrgencePage() {
                 Les 6 urgences{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: "var(--color-vermillion)",
@@ -696,7 +696,7 @@ export default function SerrurierUrgencePage() {
                 }}
               >
                 La nuit, le dimanche,{" "}
-                <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-vermillion)" }}>
+                <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-vermillion)" }}>
                   un jour férié.
                 </em>
               </h2>
@@ -812,7 +812,7 @@ export default function SerrurierUrgencePage() {
                 Ce que les gens nous demandent{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: "var(--color-vermillion)",

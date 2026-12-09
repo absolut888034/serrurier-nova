@@ -184,7 +184,7 @@ export default function AProposPage() {
                   Un seul artisan.{" "}
                   <em
                     style={{
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontVariationSettings: '"SOFT" 70',
                       fontWeight: 400,
                       color: "var(--color-brass)",
@@ -268,7 +268,7 @@ export default function AProposPage() {
                 Quatre engagements{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: "var(--color-brass-deep)",
@@ -321,7 +321,7 @@ export default function AProposPage() {
                       top: "0.4rem",
                       right: "1rem",
                       fontFamily: "var(--font-display)",
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontVariationSettings: '"SOFT" 70',
                       fontSize: "5rem",
                       fontWeight: 400,
@@ -393,7 +393,7 @@ export default function AProposPage() {
               Serrurier Nova{" "}
               <em
                 style={{
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   fontWeight: 400,
                   color: "var(--color-brass-deep)",

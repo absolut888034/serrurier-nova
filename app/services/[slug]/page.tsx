@@ -207,7 +207,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
                   {service.title}{" "}
                   <em
                     style={{
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontVariationSettings: '"SOFT" 70',
                       fontWeight: 400,
                       color: accent,
@@ -435,7 +435,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
             >
               <em
                 style={{
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontVariationSettings: '"SOFT" 70',
                   fontWeight: 400,
                   color: accentDeep,
@@ -489,7 +489,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
           <div className="container" style={{ maxWidth: 960, marginInline: "auto" }}>
             <h2 style={{ ...svcH2, marginBottom: "1.2rem" }}>
               Les cas{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
                 les plus fréquents.
               </em>
             </h2>
@@ -576,7 +576,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
           <div className="container">
             <h2 style={{ ...svcH2, marginBottom: "1.8rem" }}>
               Comment se déroule{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
                 l&apos;intervention.
               </em>
             </h2>
@@ -640,7 +640,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
                 Ce qui est{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: accentDeep,
@@ -748,7 +748,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
           <div className="container" style={{ maxWidth: 960, marginInline: "auto" }}>
             <h2 style={{ ...svcH2, marginBottom: "1.2rem" }}>
               Comment le prix{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
                 est fixé.
               </em>
             </h2>
@@ -789,7 +789,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
           <div className="container">
             <h2 style={{ ...svcH2, marginBottom: "0.8rem" }}>
               {service.title}{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
                 dans votre commune.
               </em>
             </h2>
@@ -890,7 +890,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
                 Ce qu'on nous demande{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: accentDeep,

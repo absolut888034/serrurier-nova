@@ -157,7 +157,7 @@ export default function ServicesPage() {
                   Tout ce qu'un{" "}
                   <em
                     style={{
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontVariationSettings: '"SOFT" 70',
                       fontWeight: 400,
                       color: "var(--color-brass)",
@@ -280,7 +280,7 @@ export default function ServicesPage() {
                 Choisissez votre{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: "var(--color-brass-deep)",
@@ -345,7 +345,7 @@ export default function ServicesPage() {
               }}
             >
               Quelle prestation{" "}
-              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
                 pour votre situation ?
               </em>
             </h2>
@@ -469,7 +469,7 @@ export default function ServicesPage() {
                 Quatre étapes,{" "}
                 <em
                   style={{
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
                     color: "var(--color-brass-deep)",

@@ -75,7 +75,7 @@ export function SerrurerieGeneve() {
             }}
           >
             Serrurerie à Genève :{" "}
-            <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
+            <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
               un artisan, pas une centrale.
             </em>
           </h2>
@@ -184,7 +184,7 @@ export function SerrurerieGeneve() {
             }}
           >
             Faux serruriers : ce que nous faisons{" "}
-            <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass)" }}>
+            <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass)" }}>
               autrement.
             </em>
           </h2>
