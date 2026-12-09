@@ -27,7 +27,7 @@ export default function HomePage() {
           title="Une porte à ouvrir maintenant ?"
           titleAccent="Un appel suffit."
           subtitle="Le serrurier vous répond directement, évalue votre situation et vous annonce un délai et un prix avant tout déplacement."
-          secondary={{ label: "Demander un devis écrit", href: "#contact" }}
+          secondary={{ label: "Demander un devis gratuit", href: "#contact" }}
         />
         <Zones />
         <Avis />

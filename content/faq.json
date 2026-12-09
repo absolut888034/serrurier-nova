@@ -10,6 +10,16 @@
     "a": "Oui. Le 022 557 65 59 est répondu par un serrurier — pas par un standard. Si la ligne est occupée, on vous rappelle dès qu'on peut. Mêmes tarifs jour, nuit, week-end et jours fériés."
   },
   {
+    "id": "le-devis-est-il-gratuit",
+    "q": "Le devis est-il gratuit ?",
+    "a": "Oui. Le devis est gratuit et sans engagement : au téléphone, le serrurier vous annonce le prix avant tout déplacement. Pour un changement de serrure ou une remise en état après effraction, vous pouvez aussi recevoir un devis écrit gratuit par SMS, WhatsApp ou e-mail."
+  },
+  {
+    "id": "quelles-portes-ouvrez-vous",
+    "q": "Quelles portes ouvrez-vous ?",
+    "a": "Toutes les portes à serrure : appartement, maison, garage, cave, portail, boîte aux lettres, local commercial ou bureau. La seule exception, ce sont les voitures."
+  },
+  {
     "id": "quels-moyens-de-paiement-acceptez-vous",
     "q": "Quels moyens de paiement acceptez-vous ?",
     "a": "Visa, Mastercard, American Express, TWINT, espèces et facture. Facture remise immédiatement, conforme aux exigences des assurances et régies."

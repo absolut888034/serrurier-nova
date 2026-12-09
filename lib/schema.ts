@@ -77,6 +77,9 @@ export function localBusinessSchema() {
       { "@type": "City", name: "Bernex" },
       { "@type": "City", name: "Veyrier" },
       { "@type": "City", name: "Troinex" },
+      { "@type": "City", name: "Cologny" },
+      { "@type": "City", name: "Collonge-Bellerive" },
+      { "@type": "City", name: "Vandœuvres" },
       { "@type": "AdministrativeArea", name: "Canton de Genève" },
     ],
     contactPoint: [

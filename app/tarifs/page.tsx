@@ -21,11 +21,11 @@ import { breadcrumbSchema, faqSchema, CONTACT } from "@/lib/schema"
 export const metadata: Metadata = {
   title: "Prix d'un serrurier à Genève · Tarifs",
   description:
-    "Combien coûte un serrurier à Genève ? Prix annoncé au téléphone avant le déplacement, même tarif la nuit et le week-end, facture détaillée. ☎ 022 557 65 59",
+    "Combien coûte un serrurier à Genève ? Devis gratuit, prix annoncé au téléphone avant le déplacement, même tarif la nuit et le week-end. ☎ 022 557 65 59",
   alternates: { canonical: "/tarifs" },
   openGraph: {
     title: "Prix d'un serrurier à Genève : comment nous fixons le tarif",
-    description: "Prix annoncé avant le déplacement, sans majoration la nuit ni le week-end.",
+    description: "Devis gratuit, prix annoncé avant le déplacement, sans majoration la nuit ni le week-end.",
     type: "website",
     locale: "fr_CH",
     url: "/tarifs",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 const PRINCIPLES = [
   {
     k: "Le prix avant le déplacement",
-    v: "Vous décrivez la situation au téléphone, nous vous annonçons le prix. Vous décidez ensuite si nous venons. Sans engagement tant que vous n'avez pas dit oui.",
+    v: "Vous décrivez la situation au téléphone, nous vous annonçons le prix : le devis est gratuit. Vous décidez ensuite si nous venons. Sans engagement tant que vous n'avez pas dit oui.",
   },
   {
     k: "Le déplacement compris",
@@ -107,8 +107,12 @@ const TARIFS_FAQS = [
     a: "Seulement si la situation est différente de ce qui a été décrit (par exemple une porte fermée à clé alors qu'elle était annoncée claquée) ou si une pièce doit être remplacée. Dans les deux cas, vous connaissez le nouveau prix avant toute intervention et vous pouvez refuser.",
   },
   {
+    q: "Le devis est-il gratuit ?",
+    a: "Oui, le devis est gratuit et sans engagement, au téléphone comme par écrit. Vous ne payez que l'intervention que vous avez acceptée.",
+  },
+  {
     q: "Puis-je avoir un devis écrit ?",
-    a: "Oui. Pour un changement de serrure ou une remise en état après effraction, nous pouvons vous envoyer le devis par écrit (SMS, WhatsApp ou e-mail) avant l'intervention. Utilisez aussi le formulaire en bas de cette page.",
+    a: "Oui, gratuitement. Pour un changement de serrure ou une remise en état après effraction, nous pouvons vous envoyer le devis par écrit (SMS, WhatsApp ou e-mail) avant l'intervention. Utilisez aussi le formulaire en bas de cette page.",
   },
   {
     q: "Un serrurier pas cher à Genève, c'est possible ?",
@@ -342,7 +346,7 @@ export default function TarifsPage() {
           title="Vous voulez savoir combien ?"
           titleAccent="Appelez, on vous le dit."
           subtitle="Décrivez votre porte au téléphone : le serrurier vous annonce le prix, déplacement compris, avant de partir."
-          secondary={{ label: "Demander un devis écrit", href: "#contact" }}
+          secondary={{ label: "Demander un devis gratuit", href: "#contact" }}
         />
 
         {/* FAQ */}

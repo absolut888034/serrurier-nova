@@ -338,7 +338,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
                       transition: "border-color 0.2s ease, color 0.2s ease",
                     }}
                   >
-                    <span>Demander un devis</span>
+                    <span>Devis gratuit</span>
                     <span aria-hidden="true" className="svc-hero-arrow">→</span>
                   </Link>
                 </div>

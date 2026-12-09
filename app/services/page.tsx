@@ -398,7 +398,7 @@ export default function ServicesPage() {
           title="Décrivez votre porte."
           titleAccent="On vous dit quoi faire."
           subtitle="Au téléphone pour une urgence, par formulaire pour un conseil ou un devis détaillé. Vous parlez directement à l'artisan, pas à un standard."
-          secondary={{ label: "Demander un devis écrit", href: "/#contact" }}
+          secondary={{ label: "Demander un devis gratuit", href: "/#contact" }}
         />
 
         {/* PROCESS RECAP */}

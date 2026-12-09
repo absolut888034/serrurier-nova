@@ -36,6 +36,9 @@ export const ZONES: Zone[] = [
   { slug: "bernex",          name: "Bernex",             proximity: "canton",    order: 13, lat: 46.1740, lng: 6.0750 },
   { slug: "veyrier",         name: "Veyrier",            proximity: "canton",    order: 14, lat: 46.1660, lng: 6.1830 },
   { slug: "troinex",         name: "Troinex",            proximity: "canton",    order: 15, lat: 46.1550, lng: 6.1540 },
+  { slug: "cologny",         name: "Cologny",            proximity: "canton",    order: 16, lat: 46.2170, lng: 6.1810 },
+  { slug: "vandoeuvres",     name: "Vandœuvres",         proximity: "canton",    order: 17, lat: 46.2210, lng: 6.2050 },
+  { slug: "collonge-bellerive", name: "Collonge-Bellerive", proximity: "canton", order: 18, lat: 46.2530, lng: 6.2010 },
 ]
 
 /** Regions used to group communes on the /zones hub (geography, not delays). */
@@ -83,6 +86,15 @@ export const ZONE_REGIONS: { title: string; intro: string; communes: { slug: str
       { slug: "chene-bougeries", line: "Conches, le vieux village et de nombreuses villas." },
       { slug: "chene-bourg", line: "Petite commune dense, autour de la gare du Léman Express." },
       { slug: "thonex", line: "Villette, Belle-Terre et des quartiers résidentiels, à l'est du canton." },
+    ],
+  },
+  {
+    title: "Rive gauche du lac",
+    intro: "Les coteaux et le bord du lac, de Cologny à Vésenaz.",
+    communes: [
+      { slug: "cologny", line: "Le village, le coteau, Ruth et Genève-Plage : villas et grandes propriétés." },
+      { slug: "collonge-bellerive", line: "Vésenaz et sa route commerçante, Collonge, Bellerive et le bord du lac." },
+      { slug: "vandoeuvres", line: "Commune de campagne : le village, Chougny, Pressy et Crest-d'El." },
     ],
   },
 ]

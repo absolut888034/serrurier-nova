@@ -96,6 +96,9 @@ El cerrajero ofrece únicamente estos tres servicios:
 2. changement-de-serrure
 3. depannage-apres-effraction
 
+- **Ouverture de porte = cualquier puerta con cerradura** (piso, casa, garaje, sótano, portal, buzón, local, oficina) y llave rota. **Nunca coches.** (Confirmado 09/12/2026.)
+- **El presupuesto (devis) es gratuito** y sin compromiso, por teléfono o por escrito (confirmado 09/12/2026).
+
 ❌ No crear páginas, combinaciones ni keywords para servicios que no ofrece (coffre-fort, porte blindée, blindage, barres de sécurité, serrure connectée, double de clés, alarme, caméras…), aunque aparezcan en Google Search Console. Esos clientes no se pueden atender. El crecimiento SEO viene de **zonas (comunas) y blog**, no de nuevos servicios.
 
 ## Comunas
@@ -182,6 +185,7 @@ Lo que sigue es el orden histórico de construcción, como referencia. Los cambi
 - Confirmado: 24h/24 **sin majoration** nuit/week-end/férié · precio anunciado antes de desplazarse · pago carte/TWINT/espèces/facture · **habla inglés**.
 - NO confirmado (no escribir): trabajo con régies, certificaciones, seguro RC, garantías de piezas, plazos tipo «sous 48 h», estadísticas («9 cas sur 10»), nombre del artesano.
 - Sin página para Satigny, Confignon ni Pays de Gex.
+- 09/12/2026: creadas Cologny, Collonge-Bellerive (con Vésenaz) y Vandœuvres (pedidas por Search Console). Total 18 comunas.
 
 ## Reglas de contenido fuertes (no romper)
 

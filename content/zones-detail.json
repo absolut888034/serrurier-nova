@@ -1300,5 +1300,229 @@
         "a": "Pour nous, cela ne change rien : les deux communes sont imbriquées et nous intervenons de part et d'autre aux mêmes conditions. Donnez simplement l'adresse complète."
       }
     ]
+  },
+  {
+    "id": "cologny",
+    "metaTitle": "Serrurier à Cologny (Ruth, Frontenex) · 24h/24 | Nova",
+    "metaDescription": "Serrurier à Cologny : village, coteau, Ruth, Frontenex, Port-Noir. Villas et maisons de maître, devis gratuit, prix annoncé avant de partir, 24h/24.",
+    "lead": "Sur le coteau qui domine la rade, Cologny est une commune de grandes maisons, de murs d'enceinte et de portails. Nous y venons de jour comme de nuit, en traversant la ville depuis Châtelaine.",
+    "context": {
+      "title": "Cologny : un coteau de villas face à la rade",
+      "body": [
+        "Cologny s'étend sur la rive gauche du lac, juste après les Eaux-Vives. Le long de l'eau, le quai de Cologny mène à Genève-Plage et au Port-Noir ; au-dessus, le coteau monte vers le village, entre de grandes propriétés souvent fermées par un mur et un portail.",
+        "La commune est connue bien au-delà du canton : Lord Byron y a séjourné à la villa Diodati en 1816, l'été où Mary Shelley a commencé Frankenstein, et la Fondation Martin Bodmer y conserve sa bibliothèque. Le Forum économique mondial a aussi son siège sur la route de la Capite.",
+        "Pour un serrurier, ces maisons ont leurs particularités : plusieurs portes par bâtiment, portails et portes de service, cylindres haute sécurité et serrures multipoints. Une même clé ouvre rarement tout, et l'on ne sait pas toujours combien d'exemplaires circulent."
+      ]
+    },
+    "access": [
+      "Depuis notre atelier de Châtelaine, on traverse la ville par le pont du Mont-Blanc puis on longe le lac par le quai Gustave-Ador et le quai de Cologny. Pour le haut de la commune, on monte ensuite vers le village par les chemins du coteau.",
+      "De nuit, beaucoup d'adresses se trouvent au bout d'un chemin privé ou derrière un portail : indiquez au téléphone le code ou le numéro de la porte d'accès, et allumez l'éclairage extérieur si vous le pouvez."
+    ],
+    "quartiers": [
+      {
+        "name": "Cologny-Village",
+        "note": "Autour de l'église et de la mairie, en haut du coteau : maisons anciennes et portes en bois massif."
+      },
+      {
+        "name": "Le coteau",
+        "note": "Grandes propriétés entre le village et le lac, souvent fermées par un portail."
+      },
+      {
+        "name": "Ruth",
+        "note": "Hameau au bord du lac, en direction de Collonge-Bellerive."
+      },
+      {
+        "name": "Frontenex (côté Cologny)",
+        "note": "À la limite des Eaux-Vives : petits immeubles et villas."
+      },
+      {
+        "name": "Port-Noir et Genève-Plage",
+        "note": "Le bas de la commune, le long du quai de Cologny."
+      },
+      {
+        "name": "La Capite (côté Cologny)",
+        "note": "Le long de la route de la Capite, en limite de Vandœuvres."
+      }
+    ],
+    "services": {
+      "ouverture-de-porte": [
+        "Dans une maison de Cologny, la porte d'entrée est rarement la seule issue : portail, porte de garage, porte de service. Si vous êtes enfermé dehors, dites-nous quelles portes existent ; parfois, ouvrir un accès secondaire abîme moins qu'ouvrir la porte principale.",
+        "Les cylindres haute sécurité, fréquents ici, résistent volontairement aux techniques simples. Nous vous expliquons au téléphone ce qui est possible sans casse, et le prix, avant de nous déplacer."
+      ],
+      "changement-de-serrure": [
+        "Personnel de maison, jardinier, entreprise de rénovation : dans une grande maison, les clés passent par beaucoup de mains. Changer les cylindres extérieurs remet les compteurs à zéro, avec un nouveau jeu de clés que vous seul distribuez.",
+        "Si vous voulez une seule clé pour le portail, l'entrée et le garage, c'est parfois possible avec une série de cylindres commandés ensemble. Décrivez vos portes au téléphone : nous vous disons si c'est faisable."
+      ],
+      "apres-effraction": [
+        "Une maison isolée derrière un mur est discrète, y compris pour un cambrioleur. Après une effraction, appelez d'abord la police (117), puis nous : nous refermons chaque porte forcée pour que la maison puisse être laissée seule le soir même.",
+        "Nous photographions les dégâts avant de réparer et vous remettons une facture détaillée, à joindre à votre déclaration de sinistre."
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Ouvrez-vous aussi les portails et les portes de garage à Cologny ?",
+        "a": "Oui. Portail, porte de garage, porte de service ou de cave : nous ouvrons toutes les portes à serrure, sauf les voitures. Précisez au téléphone laquelle est fermée."
+      },
+      {
+        "q": "Ma maison a une serrure haute sécurité : pouvez-vous l'ouvrir sans la casser ?",
+        "a": "Cela dépend du modèle et de la façon dont elle est fermée. Donnez-nous la marque si vous la connaissez : nous vous disons franchement ce qui est possible, et à quel prix, avant de partir."
+      },
+      {
+        "q": "Venez-vous de nuit jusqu'à Cologny ?",
+        "a": "Oui, 24h/24 et 7j/7, sans majoration la nuit ni le week-end. Le délai dépend de l'heure et du trafic : il vous est annoncé au téléphone, avec le prix."
+      },
+      {
+        "q": "Le devis est-il gratuit ?",
+        "a": "Oui. Le prix vous est annoncé gratuitement au téléphone, et vous décidez ensuite si nous venons."
+      }
+    ]
+  },
+  {
+    "id": "collonge-bellerive",
+    "metaTitle": "Serrurier à Collonge-Bellerive et Vésenaz · 24h/24 | Nova",
+    "metaDescription": "Serrurier à Collonge-Bellerive : Vésenaz, Collonge, Bellerive, Saint-Maurice, bord du lac. Devis gratuit, prix annoncé avant le déplacement, 24h/24.",
+    "lead": "De Vésenaz et sa route commerçante jusqu'aux maisons du bord du lac, Collonge-Bellerive mêle petits immeubles, villas et anciens villages. Nous y intervenons à toute heure.",
+    "context": {
+      "title": "Collonge-Bellerive : Vésenaz, deux villages et le lac",
+      "body": [
+        "Collonge-Bellerive occupe la rive gauche du lac au nord de Cologny. La commune porte le nom de ses deux anciens villages, Collonge sur le plateau et Bellerive près de l'eau, mais c'est Vésenaz, à l'entrée de la commune, qui en est aujourd'hui le centre animé, avec ses commerces et ses immeubles le long de la route de Thonon.",
+        "Au bord du lac, la route d'Hermance dessert des propriétés avec accès à l'eau, et la Pointe-à-la-Bise abrite une réserve naturelle. Entre les deux, les quartiers de villas se sont étendus sur l'ancienne campagne.",
+        "Ce mélange se retrouve dans les serrures : cylindres d'immeuble et boîtes aux lettres à Vésenaz, multipoints et portails dans les quartiers de villas, vieilles portes en bois dans les noyaux villageois."
+      ]
+    },
+    "access": [
+      "Depuis Châtelaine, on traverse la ville puis on longe le lac par les quais jusqu'à Cologny, avant de rejoindre Vésenaz par la route de Thonon. Pour le bord du lac, on continue ensuite sur la route d'Hermance.",
+      "Plusieurs maisons se trouvent au bout de chemins privés qui partent de la route d'Hermance : donnez-nous le nom exact du chemin et le numéro du portail."
+    ],
+    "quartiers": [
+      {
+        "name": "Vésenaz",
+        "note": "Le centre commerçant, le long de la route de Thonon : immeubles, commerces, cabinets."
+      },
+      {
+        "name": "Collonge",
+        "note": "L'ancien village du plateau, avec l'église et la mairie."
+      },
+      {
+        "name": "Bellerive",
+        "note": "L'ancien village du bord du lac, maisons anciennes et propriétés."
+      },
+      {
+        "name": "Saint-Maurice",
+        "note": "Quartier résidentiel entre Vésenaz et Collonge."
+      },
+      {
+        "name": "Bord du lac (route d'Hermance)",
+        "note": "Propriétés avec accès au lac, portails et chemins privés."
+      },
+      {
+        "name": "La Pointe-à-la-Bise",
+        "note": "Réserve naturelle au bord du lac, entourée de villas."
+      }
+    ],
+    "services": {
+      "ouverture-de-porte": [
+        "À Vésenaz, dans les petits immeubles, une porte claquée se règle le plus souvent sans toucher au cylindre. Si la clé est restée sur la serrure côté intérieur, dites-le : la méthode n'est pas la même.",
+        "Pour une villa du bord du lac, pensez aux autres accès avant d'appeler : véranda, porte du garage, porte côté jardin. Si tout est fermé à clé, nous ouvrons l'accès qui demande le moins de dégâts, et la porte de garage ou le portail aussi si besoin."
+      ],
+      "changement-de-serrure": [
+        "Un locataire qui s'en va avec un double, une clé perdue sur la plage, une maison achetée sans savoir combien de clés existent : changer le cylindre coûte moins cher que l'inquiétude. Le prix vous est donné avant, devis gratuit.",
+        "Près du lac, l'humidité use les cylindres extérieurs plus vite. Une clé qui accroche est un signe à prendre au sérieux avant qu'elle ne casse dans la serrure."
+      ],
+      "apres-effraction": [
+        "Après un cambriolage, appelez d'abord le 117. Ensuite, nous remettons en état de fermer chaque porte touchée, y compris la porte de garage ou de service, souvent visée dans les villas.",
+        "Prenez des photos avant toute réparation ; nous vous remettons une facture détaillée pour votre assurance."
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Intervenez-vous à Vésenaz ?",
+        "a": "Oui. Vésenaz fait partie de Collonge-Bellerive, comme Collonge, Bellerive, Saint-Maurice et tout le bord du lac jusqu'à Corsier."
+      },
+      {
+        "q": "Ouvrez-vous une boîte aux lettres ou une cave d'immeuble ?",
+        "a": "Oui. Boîte aux lettres, cave, local à vélos, garage : nous ouvrons toutes les portes à serrure, sauf les voitures."
+      },
+      {
+        "q": "Combien coûte un serrurier à Collonge-Bellerive ?",
+        "a": "Le prix dépend de la porte et de la situation. Il vous est annoncé gratuitement au téléphone, avant tout déplacement, et il est le même la nuit et le week-end."
+      },
+      {
+        "q": "Ma maison est au bout d'un chemin privé : comment vous trouver de nuit ?",
+        "a": "Donnez le nom du chemin, le numéro du portail et, s'il y en a un, le code d'accès. Gardez votre téléphone allumé : nous vous appelons en approchant."
+      }
+    ]
+  },
+  {
+    "id": "vandoeuvres",
+    "metaTitle": "Serrurier à Vandœuvres (Chougny, Pressy) · 24h/24 | Nova",
+    "metaDescription": "Serrurier à Vandœuvres : village, Chougny, Pressy, Crest-d'El. Maisons et propriétés, devis gratuit, prix annoncé au téléphone avant de partir, 24h/24.",
+    "lead": "Petite commune de campagne entre Cologny et les Trois-Chêne, Vandœuvres est faite de maisons, de grandes propriétés et de hameaux. Nous y venons jour et nuit.",
+    "context": {
+      "title": "Vandœuvres : une commune de maisons et de hameaux",
+      "body": [
+        "Vandœuvres se trouve à l'est de la ville, entre Cologny, Chêne-Bougeries et Choulex. Elle compte peu d'immeubles : l'essentiel de la commune est fait de villas et de grandes propriétés, réparties entre le village, les hameaux et les champs.",
+        "Autour du village se trouvent les hameaux de Chougny, de Pressy et de Crest-d'El. Les maisons anciennes y ont souvent gardé leurs portes d'origine, tandis que les constructions plus récentes sont équipées de serrures multipoints et de portails.",
+        "Dans une commune aussi résidentielle, les demandes se ressemblent : une porte d'entrée fermée à clé, un portail bloqué, une clé perdue dont on ne sait pas qui l'a trouvée, ou une porte-fenêtre forcée pendant une absence."
+      ]
+    },
+    "access": [
+      "Depuis Châtelaine, on traverse la ville puis on rejoint Vandœuvres par Chêne-Bougeries ou par le haut de Cologny. Les hameaux sont reliés par des routes de campagne peu éclairées.",
+      "De nuit, une adresse dans un hameau est plus difficile à trouver : indiquez le nom exact du chemin, signalez un portail ou une allée, et laissez une lumière allumée si vous êtes sur place."
+    ],
+    "quartiers": [
+      {
+        "name": "Vandœuvres-Village",
+        "note": "Le centre de la commune, avec la mairie et les maisons anciennes."
+      },
+      {
+        "name": "Chougny",
+        "note": "Hameau à l'écart du village, entre champs et propriétés."
+      },
+      {
+        "name": "Pressy",
+        "note": "Hameau de maisons et de grandes propriétés."
+      },
+      {
+        "name": "Crest-d'El",
+        "note": "Hameau résidentiel de la commune."
+      },
+      {
+        "name": "La Capite (côté Vandœuvres)",
+        "note": "En limite de Cologny, villas le long de la route de la Capite."
+      }
+    ],
+    "services": {
+      "ouverture-de-porte": [
+        "Une porte de maison fermée à clé avec une serrure multipoint est plus longue à ouvrir qu'une porte claquée d'appartement. Avant d'appeler, vérifiez la porte du garage, la porte de service et les portes-fenêtres : un accès est parfois resté ouvert.",
+        "Un portail électrique ou à serrure qui ne s'ouvre plus peut aussi vous bloquer dehors. Nous ouvrons les portails, les garages et les caves, comme les portes d'entrée ; seules les voitures sont exclues."
+      ],
+      "changement-de-serrure": [
+        "Quand une maison change de propriétaire, il est rare de récupérer toutes les clés. Remplacer les cylindres des portes extérieures vous assure d'être le seul à pouvoir entrer.",
+        "Si vous voulez simplifier, nous regardons si une même clé peut ouvrir l'entrée, le garage et la porte de service. Le prix vous est donné avant : le devis est gratuit."
+      ],
+      "apres-effraction": [
+        "Dans une maison, l'effraction passe souvent par une porte-fenêtre ou une porte secondaire plutôt que par l'entrée. Après le passage de la police (117), nous refermons chaque accès endommagé pour que vous puissiez dormir sur place.",
+        "Nous prenons des photos des dégâts et vous remettons une facture détaillée pour votre déclaration de sinistre. La remise en état définitive fait l'objet d'un devis séparé."
+      ]
+    },
+    "faqs": [
+      {
+        "q": "Intervenez-vous dans les hameaux de Vandœuvres ?",
+        "a": "Oui : le village, Chougny, Pressy, Crest-d'El et la Capite côté Vandœuvres, comme toute la commune."
+      },
+      {
+        "q": "Mon portail ne s'ouvre plus : pouvez-vous venir ?",
+        "a": "Oui, si c'est la serrure du portail qui bloque. Nous ouvrons portails, garages, caves et portes d'entrée, sauf les voitures. Décrivez le portail au téléphone."
+      },
+      {
+        "q": "Faut-il payer pour le devis ?",
+        "a": "Non, le devis est gratuit. Le prix est annoncé au téléphone avant le déplacement, sans majoration la nuit ni le week-end."
+      },
+      {
+        "q": "Que préparer pour que l'ouverture se passe bien ?",
+        "a": "Un document qui prouve que vous habitez là (pièce d'identité à l'adresse, bail, facture) ou un voisin qui peut le confirmer. C'est une protection pour vous."
+      }
+    ]
   }
 ]

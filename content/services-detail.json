@@ -1,7 +1,7 @@
 [
   {
     "id": "ouverture-de-porte",
-    "lead": "Porte claquée, clés perdues, clé cassée dans la serrure : ouverture en douceur, sans abîmer la porte chaque fois que c'est possible. Dans tout le canton, jour et nuit.",
+    "lead": "Porte d'appartement ou de maison, garage, cave, portail, clé cassée dans la serrure : ouverture en douceur, sans abîmer la porte chaque fois que c'est possible. Dans tout le canton, jour et nuit.",
     "intro": [
       "Une porte qui ne s'ouvre plus, c'est rarement le bon moment. Vous appelez le 022 557 65 59 et c'est l'artisan qui répond — pas un standard. Vous décrivez la situation, il vous annonce le prix et le délai avant de se déplacer.",
       "Sur place, l'ouverture commence toujours par des techniques qui préservent la serrure : travail du pêne à la radio, crochetage, outils de contournement. Dans la grande majorité des cas, vous rentrez chez vous avec la même serrure et les mêmes clés. Quand ce n'est pas possible — cylindre cassé, serrure haute sécurité fermée à double tour — on vous explique pourquoi avant d'agir, et le prix d'un éventuel remplacement vous est donné avant.",
@@ -34,6 +34,14 @@
         "body": [
           "Une clé usée finit parfois par se casser dans le cylindre, souvent un matin de froid ou après des années de forçage. Ne tentez pas de la retirer avec une pince ou un trombone : vous risquez d'enfoncer le morceau plus loin et de bloquer le mécanisme.",
           "Le morceau se retire avec des extracteurs fins. Si le cylindre n'est pas endommagé, il continue à fonctionner avec un double de la clé. S'il l'est, nous le remplaçons sur place."
+        ]
+      },
+      {
+        "id": "garage-cave-portail",
+        "title": "Garage, cave, portail, local : toutes les portes, sauf les voitures",
+        "body": [
+          "Nous n'ouvrons pas que les portes d'entrée. Porte de garage, porte de cave ou de grenier, portail de jardin, boîte aux lettres, porte de service, local commercial ou bureau : dès qu'il y a une serrure et une porte, nous pouvons intervenir. Décrivez simplement ce qui est fermé au téléphone.",
+          "Seule exception : les véhicules. Nous n'ouvrons pas les voitures ; pour une voiture fermée avec les clés à l'intérieur, adressez-vous à votre assistance automobile ou à votre garage."
         ]
       },
       {
@@ -73,6 +81,10 @@
     ],
     "includes": [
       {
+        "k": "Devis gratuit",
+        "v": "Le prix est annoncé gratuitement au téléphone, avant tout déplacement. Sans engagement tant que vous n'avez pas dit oui."
+      },
+      {
         "k": "Déplacement compris",
         "v": "Dans tout le canton de Genève, jour, nuit, week-end et jours fériés."
       },
@@ -107,6 +119,10 @@
       {
         "q": "Allez-vous endommager ma porte ?",
         "a": "Nous commençons toujours par des techniques fines (radio, crochetage, contournement). On ne perce que si la serrure résiste vraiment — et dans ce cas, on vous explique pourquoi et on vous annonce le prix avant."
+      },
+      {
+        "q": "Ouvrez-vous aussi les garages, les caves et les portails ?",
+        "a": "Oui : porte de garage, cave, grenier, portail, boîte aux lettres, local commercial ou bureau. Nous ouvrons toutes les portes à serrure, sauf les voitures."
       },
       {
         "q": "Comment prouvez-vous que je suis bien chez moi ?",

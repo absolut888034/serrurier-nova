@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     default: `Serrurier Genève · 24h/24 · 7j/7 — Nova ★ ${GOOGLE_PROFILE.ratingDisplay}`,
     template: "%s | Serrurier Nova",
   },
-  description: `Serrurier à Genève 24h/24 : prix annoncé avant le déplacement, sans majoration la nuit. Artisan local à Vernier, ${GOOGLE_PROFILE.count} avis Google, ★ ${GOOGLE_PROFILE.ratingDisplay}. ☎ 022 557 65 59`,
+  description: `Serrurier à Genève 24h/24 : devis gratuit, prix annoncé avant le déplacement, sans majoration la nuit. Artisan local à Vernier, ${GOOGLE_PROFILE.count} avis Google, ★ ${GOOGLE_PROFILE.ratingDisplay}. ☎ 022 557 65 59`,
   keywords: [
     "serrurier Genève",
     "serrurier urgence Genève",

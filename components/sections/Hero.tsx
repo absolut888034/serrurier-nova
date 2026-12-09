@@ -192,7 +192,7 @@ export function Hero() {
                 transition: "border-color 0.2s ease, color 0.2s ease, background 0.2s ease",
               }}
             >
-              <span>Demander un devis</span>
+              <span>Devis gratuit</span>
               <span
                 aria-hidden="true"
                 style={{ transition: "transform 0.2s ease", display: "inline-block" }}
