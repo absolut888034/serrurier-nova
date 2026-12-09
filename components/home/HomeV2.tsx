@@ -368,7 +368,7 @@ export function HomeV2() {
       <section className="sec" aria-labelledby="artisan-title">
         <div className="wrap artisan">
           <div className="photo">
-            <Image src="/images/v2-camionnette.jpg" alt="Camionnette d'intervention équipée, portes ouvertes, garée dans une rue résidentielle du canton de Genève" fill sizes="(min-width: 980px) 50vw, 100vw" style={{ objectFit: "cover" }} />
+            <Image src="/images/v2-remise-cles.jpg" alt="Le serrurier remet les clés à une habitante, à la porte de son appartement à Genève" fill sizes="(min-width: 980px) 50vw, 100vw" style={{ objectFit: "cover" }} />
           </div>
           <div>
             <div className="eyebrow2"><b>07</b> L&apos;artisan</div>
