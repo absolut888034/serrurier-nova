@@ -6,7 +6,7 @@ import { notFound } from "next/navigation"
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
+import { PageHero } from "@/components/v2/PageHero"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
@@ -252,90 +252,18 @@ export default async function BlogPostPage({ params }: PageParams) {
           />
         )}
 
-        {/* HERO */}
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(2.5rem, 4vw, 3.5rem)",
-          }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.10), transparent 65%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative", maxWidth: 1000 }}>
-            <Breadcrumb
-              tone="dark"
-              items={[
-                { name: "Accueil", href: "/" },
-                { name: "Blog", href: "/blog" },
-                { name: post.title.length > 50 ? post.title.slice(0, 50) + "…" : post.title },
-              ]}
-            />
-
-            <div style={{ marginTop: "clamp(1.5rem, 2.5vw, 2.2rem)" }}>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.7rem",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "0.66rem",
-                  letterSpacing: "0.16em",
-                  textTransform: "uppercase",
-                  color: "var(--color-brass)",
-                  fontWeight: 600,
-                  marginBottom: "1.2rem",
-                }}
-              >
-                <span>{post.category}</span>
-                <span aria-hidden="true" style={{ color: "var(--color-silver-2)" }}>·</span>
-                <span style={{ color: "var(--color-silver-2)" }}>{post.dateDisplay}</span>
-                <span aria-hidden="true" style={{ color: "var(--color-silver-2)" }}>·</span>
-                <span style={{ color: "var(--color-silver-2)" }}>{post.readMinutes} min de lecture</span>
-              </div>
-
-              <h1
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 500,
-                  fontSize: "clamp(2rem, 4.4vw, 3.2rem)",
-                  lineHeight: 1.08,
-                  letterSpacing: "-0.025em",
-                  color: "var(--color-paper)",
-                  margin: 0,
-                  maxWidth: "26ch",
-                }}
-              >
-                {post.title}
-              </h1>
-
-              <p
-                style={{
-                  marginTop: "1.2rem",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "clamp(1.05rem, 1.4vw, 1.18rem)",
-                  color: "var(--color-silver)",
-                  lineHeight: 1.55,
-                  maxWidth: "62ch",
-                }}
-              >
-                {post.excerpt}
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumb={[
+            { name: "Accueil", href: "/" },
+            { name: "Blog", href: "/blog" },
+            { name: post.title.length > 50 ? post.title.slice(0, 50) + "…" : post.title },
+          ]}
+          kicker={`${post.category} · ${post.dateDisplay} · ${post.readMinutes} min de lecture`}
+          title={post.title}
+          lead={post.excerpt}
+          rating={false}
+          trust={false}
+        />
 
         {/* IMAGE */}
         {post.image && (
@@ -634,7 +562,7 @@ export default async function BlogPostPage({ params }: PageParams) {
           transform: translateY(-2px);
         }
         .faq-item summary::-webkit-details-marker { display: none; }
-        .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--color-vermillion) !important; }
+        .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--color-brass-deep) !important; }
       `}</style>
     </>
   )

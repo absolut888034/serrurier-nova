@@ -1,16 +1,14 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
-import { LiveDot } from "@/components/ui/LiveDot"
+import { PageHero } from "@/components/v2/PageHero"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
 import { ZONES, proximityColor } from "@/content/zones"
-import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT, GOOGLE_PROFILE } from "@/lib/schema"
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
   title: { absolute: "Locksmith Geneva 24/7 · English-speaking | Nova" },
@@ -151,7 +149,7 @@ export default function LocksmithEnglishPage() {
                 slug: "locksmith",
                 description:
                   "English-speaking 24/7 locksmith covering the entire canton of Geneva. Lockouts, lock replacements, post-burglary securing.",
-                image: "/images/hero-locksmith.png",
+                image: "/images/v2-hero-palier.jpg",
               }),
             ),
           }}
@@ -163,212 +161,25 @@ export default function LocksmithEnglishPage() {
           }}
         />
 
-        {/* HERO */}
-        <section
-          lang="en"
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
-          }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.12), transparent 65%)",
-              pointerEvents: "none",
+        <div lang="en">
+          <PageHero
+            breadcrumb={[
+              { name: "Home", href: "/" },
+              { name: "Locksmith Geneva" },
+            ]}
+            kicker="English-speaking · 24/7 · Geneva"
+            title={<>English-speaking locksmith in <span className="blk">Geneva, 24/7.</span></>}
+            lead="Locked out? Lost your keys? Broken cylinder? The same person who answers the phone is the one who comes to your door — with their tools, their name, and a price agreed in advance. Across the entire canton of Geneva."
+            rating={false}
+            trust={false}
+            image={{
+              src: "/images/v2-hero-palier.jpg",
+              alt: "English-speaking locksmith in Geneva opening an apartment door in a residential building",
+              tag: "Free quote",
+              caption: "Workshop · Vernier, Geneva",
             }}
           />
-
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb
-              tone="dark"
-              items={[
-                { name: "Home", href: "/" },
-                { name: "Locksmith Geneva" },
-              ]}
-            />
-
-            <div
-              className="lck-hero-grid"
-              style={{
-                marginTop: "clamp(1.8rem, 3vw, 2.6rem)",
-                display: "grid",
-                gridTemplateColumns: "1fr",
-                gap: "2rem",
-                alignItems: "center",
-              }}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.3rem" }}>
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignSelf: "flex-start",
-                    alignItems: "center",
-                    gap: "0.6rem",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.68rem",
-                    letterSpacing: "0.2em",
-                    textTransform: "uppercase",
-                    color: "var(--color-brass)",
-                    background: "rgba(201, 162, 74, 0.16)",
-                    border: "1px solid rgba(201, 162, 74, 0.4)",
-                    padding: "0.45rem 0.85rem",
-                    borderRadius: 999,
-                    fontWeight: 700,
-                  }}
-                >
-                  <LiveDot variant="red" size={7} />
-                  English-speaking · 24/7 · Geneva
-                </span>
-
-                <h1
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 500,
-                    fontSize: "clamp(2.2rem, 5vw, 4rem)",
-                    lineHeight: 1.04,
-                    letterSpacing: "-0.025em",
-                    color: "var(--color-paper)",
-                    margin: 0,
-                    maxWidth: "18ch",
-                  }}
-                >
-                  English-speaking locksmith in{" "}
-                  <em
-                    style={{
-                      fontStyle: "normal",
-                      fontVariationSettings: '"SOFT" 70',
-                      fontWeight: 400,
-                      color: "var(--color-brass)",
-                    }}
-                  >
-                    Geneva, 24/7.
-                  </em>
-                </h1>
-
-                <p
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "clamp(1.02rem, 1.5vw, 1.15rem)",
-                    color: "var(--color-silver)",
-                    lineHeight: 1.6,
-                    maxWidth: "58ch",
-                    margin: 0,
-                  }}
-                >
-                  Locked out? Lost your keys? Broken cylinder? The same person who answers the
-                  phone is the one who comes to your door — with their tools, their name, and a
-                  price agreed in advance. Across the entire canton of Geneva.
-                </p>
-
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "0.8rem",
-                    marginTop: "0.4rem",
-                  }}
-                >
-                  <a
-                    href={`tel:${CONTACT.phone}`}
-                    className="lck-cta-primary"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.8rem",
-                      padding: "1.1rem 1.8rem",
-                      background: "var(--color-vermillion)",
-                      color: "var(--color-paper)",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "clamp(1.15rem, 2vw, 1.5rem)",
-                      fontWeight: 600,
-                      fontVariantNumeric: "tabular-nums",
-                      borderRadius: 6,
-                      transition: "background 0.2s ease, transform 0.2s ease",
-                      boxShadow: "0 14px 32px -14px rgba(210, 58, 28, 0.55)",
-                    }}
-                  >
-                    <LiveDot variant="paper" size={9} />
-                    +41 22 557 65 59
-                  </a>
-
-                  <a
-                    href={`mailto:${CONTACT.email}?subject=Locksmith%20enquiry`}
-                    className="lck-cta-secondary"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      padding: "1.1rem 1.5rem",
-                      background: "transparent",
-                      color: "var(--color-silver)",
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.95rem",
-                      fontWeight: 500,
-                      border: "1px solid rgba(212, 216, 226, 0.28)",
-                      borderRadius: 6,
-                      transition: "border-color 0.2s ease, color 0.2s ease",
-                    }}
-                  >
-                    <span>Email enquiry</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-
-                <p
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.7rem",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: "var(--color-silver-2)",
-                    margin: "0.4rem 0 0",
-                  }}
-                >
-                  ★ {GOOGLE_PROFILE.rating.toFixed(1)} on Google · Price and arrival time confirmed by phone
-                </p>
-              </div>
-
-              {/* Image */}
-              <div
-                style={{
-                  position: "relative",
-                  borderRadius: 14,
-                  overflow: "hidden",
-                  background: "var(--color-navy-deep)",
-                  border: "1px solid rgba(212, 216, 226, 0.16)",
-                  boxShadow: "0 30px 60px -22px rgba(0,0,0,0.5)",
-                  aspectRatio: "4 / 3",
-                }}
-              >
-                <Image
-                  src="/images/hero-locksmith.png"
-                  alt="English-speaking locksmith in Geneva, intervention in a residential building"
-                  fill
-                  priority
-                  sizes="(min-width: 980px) 45vw, 100vw"
-                  style={{ objectFit: "cover" }}
-                />
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(180deg, rgba(6,9,20,0) 60%, rgba(6,9,20,0.7) 100%)",
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        </div>
 
         {/* TRUST POINTS */}
         <section
@@ -932,7 +743,7 @@ export default function LocksmithEnglishPage() {
         }
         .lck-service-link:hover .lck-service-cta { color: var(--color-brass-deep) !important; }
         .faq-item summary::-webkit-details-marker { display: none; }
-        .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--color-vermillion) !important; }
+        .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--color-brass-deep) !important; }
       `}</style>
     </>
   )

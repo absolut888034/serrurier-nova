@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 
-import "./home.css"
 import { SERVICES } from "@/content/services"
 import { METHOD_STEPS } from "@/content/methode"
 import { FAQ_ITEMS } from "@/content/faq"
@@ -9,24 +8,9 @@ import { REVIEWS } from "@/content/avis"
 import { ZONES } from "@/content/zones"
 import { CONTACT, GOOGLE_PROFILE, faqSchema } from "@/lib/schema"
 import { QuickContact } from "./QuickContact"
+import { PhoneIcon, WaIcon } from "@/components/v2/icons"
 
 const TEL = `tel:${CONTACT.phone}`
-
-function PhoneIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z" />
-    </svg>
-  )
-}
-
-function WaIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z" />
-    </svg>
-  )
-}
 
 const ALL_DOORS = ["Appartement", "Maison", "Garage", "Cave", "Portail", "Boîte aux lettres", "Local commercial", "Bureau"]
 

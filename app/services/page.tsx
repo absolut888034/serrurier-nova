@@ -3,13 +3,12 @@ import Link from "next/link"
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
+import { PageHero } from "@/components/v2/PageHero"
 import { ServiceCard } from "@/components/ui/ServiceCard"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { FinalCTA } from "@/components/sections/FinalCTA"
-import { LiveDot } from "@/components/ui/LiveDot"
 import { SERVICES } from "@/content/services"
-import { breadcrumbSchema, serviceListSchema, CONTACT } from "@/lib/schema"
+import { breadcrumbSchema, serviceListSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
   title: "Services de serrurerie à Genève",
@@ -77,173 +76,19 @@ export default function ServicesPage() {
           }}
         />
 
-        {/* HERO */}
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+        <PageHero
+          breadcrumb={[{ name: "Accueil", href: "/" }, { name: "Services" }]}
+          kicker="Services · 03 prestations · 24h/24"
+          title={<>Tout ce qu&apos;un <span className="blk">serrurier de confiance</span> doit savoir faire.</>}
+          lead="Trois prestations, un seul artisan. De l'urgence nocturne au dépannage après effraction, chaque intervention est menée du début à la fin par la même personne — celle qui décroche le téléphone."
+          secondary={{ label: "Voir les tarifs", href: "/tarifs" }}
+          image={{
+            src: "/images/v2-remise-cles.jpg",
+            alt: "Le serrurier remet les clés à une habitante, à la porte de son appartement à Genève",
+            tag: "Devis gratuit",
+            caption: "Un seul artisan, du début à la fin",
           }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.12), transparent 65%), radial-gradient(ellipse 50% 50% at 10% 90%, rgba(210, 58, 28, 0.06), transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb
-              items={[{ name: "Accueil", href: "/" }, { name: "Services" }]}
-              tone="dark"
-            />
-
-            <div
-              className="svc-hero-grid"
-              style={{
-                marginTop: "clamp(1.6rem, 3vw, 2.4rem)",
-                display: "grid",
-                gridTemplateColumns: "1fr",
-                gap: "1.5rem 2.5rem",
-                alignItems: "end",
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.9rem",
-                    color: "var(--color-silver-2)",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.7rem",
-                    letterSpacing: "0.18em",
-                    textTransform: "uppercase",
-                    fontWeight: 500,
-                    marginBottom: "1.1rem",
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: 28,
-                      height: 1,
-                      background: "var(--color-brass)",
-                      opacity: 0.85,
-                    }}
-                  />
-                  <span>Services · 03 prestations · 24h/24</span>
-                </div>
-
-                <h1
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 500,
-                    fontSize: "clamp(2.1rem, 5vw, 3.6rem)",
-                    lineHeight: 1.05,
-                    letterSpacing: "-0.025em",
-                    color: "var(--color-paper)",
-                    margin: 0,
-                    maxWidth: "20ch",
-                  }}
-                >
-                  Tout ce qu'un{" "}
-                  <em
-                    style={{
-                      fontStyle: "normal",
-                      fontVariationSettings: '"SOFT" 70',
-                      fontWeight: 400,
-                      color: "var(--color-brass)",
-                    }}
-                  >
-                    serrurier de confiance
-                  </em>{" "}
-                  doit savoir faire.
-                </h1>
-
-                <p
-                  style={{
-                    marginTop: "1.3rem",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "clamp(0.98rem, 1.4vw, 1.08rem)",
-                    color: "var(--color-silver)",
-                    lineHeight: 1.6,
-                    maxWidth: "58ch",
-                  }}
-                >
-                  Trois prestations, un seul artisan. De l'urgence nocturne au dépannage après
-                  effraction, chaque intervention est menée du début à la fin par la même
-                  personne — celle qui décroche le téléphone.
-                </p>
-              </div>
-
-              {/* Side phone card */}
-              <a
-                href={`tel:${CONTACT.phone}`}
-                className="svc-hero-phone"
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.6rem",
-                  padding: "1.4rem 1.6rem",
-                  background: "rgba(28, 37, 72, 0.55)",
-                  border: "1px solid rgba(212, 216, 226, 0.16)",
-                  borderRadius: 14,
-                  backdropFilter: "blur(8px)",
-                  WebkitBackdropFilter: "blur(8px)",
-                  transition: "border-color 0.2s ease, transform 0.2s ease",
-                  textDecoration: "none",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.66rem",
-                    letterSpacing: "0.16em",
-                    textTransform: "uppercase",
-                    color: "var(--color-brass)",
-                    fontWeight: 600,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                  }}
-                >
-                  <LiveDot variant="red" size={7} />
-                  Urgence · 24h/24
-                </span>
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontVariantNumeric: "tabular-nums",
-                    fontSize: "clamp(1.5rem, 2.6vw, 1.9rem)",
-                    color: "var(--color-paper)",
-                    fontWeight: 600,
-                    letterSpacing: "0.005em",
-                  }}
-                >
-                  022 557 65 59
-                </span>
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.82rem",
-                    color: "var(--color-silver-2)",
-                    lineHeight: 1.5,
-                  }}
-                >
-                  Répondu directement par l'artisan. Devis annoncé avant déplacement.
-                </span>
-              </a>
-            </div>
-          </div>
-        </section>
+        />
 
         {/* SERVICES GRID */}
         <section

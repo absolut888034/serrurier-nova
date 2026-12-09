@@ -157,3 +157,8 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
   }
   html { scroll-behavior: auto; }
 }
+
+/* Inner pages: align content headings with the « atelier » home (outside .hv blocks) */
+main h2:not(.hv *) { font-size: clamp(1.9rem, 3.6vw, 2.8rem) !important; line-height: 1.07 !important; letter-spacing: -0.028em !important; }
+main h2:not(.hv *) em { color: #9b7a2e !important; background: linear-gradient(transparent 62%, #f8f1e0 62%); padding: 0 0.08em; }
+main .on-dark h2 em { color: #c9a24a !important; background: none; padding: 0; }

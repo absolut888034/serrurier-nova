@@ -1,15 +1,13 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
-import { LiveDot } from "@/components/ui/LiveDot"
 import { CTABanner } from "@/components/sections/CTABanner"
-import { ContactForm } from "@/components/sections/ContactForm"
+import { QuickContact } from "@/components/home/QuickContact"
+import { PageHero } from "@/components/v2/PageHero"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
 import { SERVICES } from "@/content/services"
@@ -84,8 +82,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
 
   const zoneAnchor = service.slug === "depannage-apres-effraction" ? "apres-effraction" : service.slug
   const isUrgence = service.tag === "Urgence"
-  const accent = isUrgence ? "var(--color-vermillion)" : "var(--color-brass)"
-  const accentDeep = isUrgence ? "var(--color-vermillion-2)" : "var(--color-brass-deep)"
+    const accentDeep = "var(--color-brass-deep)"
 
   return (
     <>
@@ -125,282 +122,28 @@ export default async function ServiceDetailPage({ params }: PageParams) {
           }}
         />
 
-        {/* HERO */}
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3rem, 5.5vw, 4.5rem)",
+        <PageHero
+          breadcrumb={[
+            { name: "Accueil", href: "/" },
+            { name: "Services", href: "/services" },
+            { name: service.shortTitle + " " + service.shortSub },
+          ]}
+          kicker={`${service.tag} · ${service.shortTitle} ${service.shortSub}`}
+          title={<>{service.title} <span className="blk">à Genève</span></>}
+          lead={detail.lead}
+          facts={[
+            { k: "Délai", v: detail.meta.delay },
+            { k: "Engagement", v: detail.meta.guarantee },
+            { k: "Paiement", v: detail.meta.payment },
+          ]}
+          secondary={{ label: "Être rappelé", href: "#contact" }}
+          image={{
+            src: service.image,
+            alt: `${service.title} à Genève par Serrurier Nova, artisan serrurier joignable 24h/24`,
+            tag: "Devis gratuit",
+            caption: isUrgence ? "Urgence 24h/24" : "Sur rendez-vous ou en urgence",
           }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.12), transparent 65%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb
-              tone="dark"
-              items={[
-                { name: "Accueil", href: "/" },
-                { name: "Services", href: "/services" },
-                { name: service.shortTitle + " " + service.shortSub },
-              ]}
-            />
-
-            <div
-              className="svc-hero-grid"
-              style={{
-                marginTop: "clamp(1.8rem, 3vw, 2.6rem)",
-                display: "grid",
-                gridTemplateColumns: "1fr",
-                gap: "2rem",
-                alignItems: "stretch",
-              }}
-            >
-              {/* Text */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.3rem" }}>
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignSelf: "flex-start",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.62rem",
-                    letterSpacing: "0.22em",
-                    textTransform: "uppercase",
-                    color: accent,
-                    background: isUrgence
-                      ? "rgba(210, 58, 28, 0.14)"
-                      : "rgba(201, 162, 74, 0.18)",
-                    border: `1px solid ${isUrgence
-                      ? "rgba(210, 58, 28, 0.4)"
-                      : "rgba(201, 162, 74, 0.4)"}`,
-                    padding: "0.42rem 0.8rem",
-                    borderRadius: 999,
-                    fontWeight: 700,
-                  }}
-                >
-                  {service.tag} · {service.shortTitle} {service.shortSub}
-                </span>
-
-                <h1
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 500,
-                    fontSize: "clamp(2.05rem, 4.6vw, 3.5rem)",
-                    lineHeight: 1.06,
-                    letterSpacing: "-0.025em",
-                    color: "var(--color-paper)",
-                    margin: 0,
-                    maxWidth: "20ch",
-                  }}
-                >
-                  {service.title}{" "}
-                  <em
-                    style={{
-                      fontStyle: "normal",
-                      fontVariationSettings: '"SOFT" 70',
-                      fontWeight: 400,
-                      color: accent,
-                    }}
-                  >
-                    à Genève.
-                  </em>
-                </h1>
-
-                <p
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "clamp(1rem, 1.4vw, 1.12rem)",
-                    color: "var(--color-silver)",
-                    lineHeight: 1.6,
-                    maxWidth: "58ch",
-                    margin: 0,
-                  }}
-                >
-                  {detail.lead}
-                </p>
-
-                {/* Meta strip */}
-                <dl
-                  className="svc-meta"
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(3, 1fr)",
-                    gap: "0",
-                    margin: "0.4rem 0 0",
-                    borderTop: "1px solid rgba(212, 216, 226, 0.18)",
-                    borderBottom: "1px solid rgba(212, 216, 226, 0.18)",
-                  }}
-                >
-                  {[
-                    { k: "Délai", v: detail.meta.delay },
-                    { k: "Engagement", v: detail.meta.guarantee },
-                    { k: "Paiement", v: detail.meta.payment },
-                  ].map((m, i) => (
-                    <div
-                      key={m.k}
-                      style={{
-                        padding: "1rem 0.2rem 1rem 0",
-                        borderRight: i < 2 ? "1px solid rgba(212, 216, 226, 0.12)" : "none",
-                        paddingLeft: i === 0 ? 0 : "1rem",
-                      }}
-                    >
-                      <dt
-                        style={{
-                          fontFamily: "var(--font-mono)",
-                          fontSize: "0.6rem",
-                          letterSpacing: "0.16em",
-                          textTransform: "uppercase",
-                          color: "var(--color-silver-2)",
-                          fontWeight: 600,
-                          marginBottom: "0.3rem",
-                        }}
-                      >
-                        {m.k}
-                      </dt>
-                      <dd
-                        style={{
-                          fontFamily: "var(--font-body)",
-                          fontSize: "0.9rem",
-                          color: "var(--color-paper)",
-                          fontWeight: 500,
-                          margin: 0,
-                          lineHeight: 1.3,
-                        }}
-                      >
-                        {m.v}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-
-                {/* CTAs */}
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "0.8rem",
-                    marginTop: "0.4rem",
-                  }}
-                >
-                  <a
-                    href={`tel:${CONTACT.phone}`}
-                    className="svc-hero-cta-primary"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.7rem",
-                      padding: "1rem 1.5rem",
-                      background: "var(--color-vermillion)",
-                      color: "var(--color-paper)",
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.95rem",
-                      fontWeight: 600,
-                      borderRadius: 6,
-                      transition: "background 0.2s ease, transform 0.2s ease",
-                      boxShadow: "0 12px 28px -14px rgba(210, 58, 28, 0.55)",
-                    }}
-                  >
-                    <LiveDot variant="paper" size={8} />
-                    <span>
-                      Appeler ·{" "}
-                      <span style={{ fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>
-                        022 557 65 59
-                      </span>
-                    </span>
-                  </a>
-
-                  <Link
-                    href="/#contact"
-                    className="svc-hero-cta-secondary"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      padding: "1rem 1.4rem",
-                      background: "transparent",
-                      color: "var(--color-silver)",
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.95rem",
-                      fontWeight: 500,
-                      border: "1px solid rgba(212, 216, 226, 0.28)",
-                      borderRadius: 6,
-                      transition: "border-color 0.2s ease, color 0.2s ease",
-                    }}
-                  >
-                    <span>Devis gratuit</span>
-                    <span aria-hidden="true" className="svc-hero-arrow">→</span>
-                  </Link>
-                </div>
-              </div>
-
-              {/* Image */}
-              <div
-                style={{
-                  position: "relative",
-                  borderRadius: 14,
-                  overflow: "hidden",
-                  background: "var(--color-navy-deep)",
-                  border: "1px solid rgba(212, 216, 226, 0.16)",
-                  boxShadow: "0 30px 60px -22px rgba(0,0,0,0.5)",
-                  aspectRatio: "4 / 3",
-                }}
-              >
-                <Image
-                  src={service.image}
-                  alt={`${service.title} à Genève par Serrurier Nova, artisan serrurier joignable 24h/24`}
-                  fill
-                  priority
-                  sizes="(min-width: 980px) 45vw, 100vw"
-                  style={{ objectFit: "cover" }}
-                />
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(180deg, rgba(6,9,20,0) 60%, rgba(6,9,20,0.7) 100%)",
-                  }}
-                />
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    top: 10,
-                    left: 10,
-                    width: 22,
-                    height: 22,
-                    borderTop: `1.5px solid ${accent}`,
-                    borderLeft: `1.5px solid ${accent}`,
-                  }}
-                />
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    bottom: 10,
-                    right: 10,
-                    width: 22,
-                    height: 22,
-                    borderBottom: `1.5px solid ${accent}`,
-                    borderRight: `1.5px solid ${accent}`,
-                  }}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        />
 
         {/* INTRO PROSE */}
         <section
@@ -871,9 +614,9 @@ export default async function ServiceDetailPage({ params }: PageParams) {
                   fontWeight: 500,
                 }}
               >
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: accent, opacity: 0.75 }} />
+                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass)", opacity: 0.75 }} />
                 <span>FAQ · {String(detail.faqs.length).padStart(2, "0")} questions</span>
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: accent, opacity: 0.75 }} />
+                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass)", opacity: 0.75 }} />
               </div>
               <h2
                 style={{
@@ -1086,7 +829,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
           </div>
         </section>
 
-        <ContactForm />
+        <QuickContact num="" defaultType={service.slug === "ouverture-de-porte" ? "ouverture" : service.slug === "changement-de-serrure" ? "changement" : "effraction"} />
         <FinalCTA />
       </main>
 
@@ -1154,7 +897,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
         .faq-item summary:hover { padding-left: 0.5rem !important; }
         .faq-item[open] .faq-plus {
           transform: rotate(45deg);
-          color: var(--color-vermillion) !important;
+          color: var(--color-brass-deep) !important;
         }
       `}</style>
     </>

@@ -4,13 +4,12 @@ import Link from "next/link"
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
-import { LiveDot } from "@/components/ui/LiveDot"
+import { PageHero } from "@/components/v2/PageHero"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
 import { ZONES, ZONE_REGIONS } from "@/content/zones"
-import { breadcrumbSchema, CONTACT } from "@/lib/schema"
+import { breadcrumbSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
   title: "Communes desservies · canton de Genève",
@@ -44,96 +43,18 @@ export default function ZonesHubPage() {
           }}
         />
 
-        {/* HERO */}
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+        <PageHero
+          breadcrumb={[{ name: "Accueil", href: "/" }, { name: "Zones desservies" }]}
+          kicker={`Zones · ${ZONES.length} communes · Canton de Genève`}
+          title={<>Là où <span className="blk">nous intervenons.</span></>}
+          lead="Notre atelier est à Vernier (Châtelaine). De là, nous couvrons l'ensemble du canton de Genève, 24h/24 et 7j/7, sans majoration la nuit. Voici les communes qui ont leur page, regroupées par région — le délai exact vous est annoncé au téléphone, avant tout déplacement."
+          image={{
+            src: "/images/v2-camionnette.jpg",
+            alt: "Camionnette d'intervention du serrurier garée dans une rue résidentielle du canton de Genève",
+            tag: "Tout le canton",
+            caption: "Atelier · Châtelaine, Vernier",
           }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.12), transparent 65%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb tone="dark" items={[{ name: "Accueil", href: "/" }, { name: "Zones desservies" }]} />
-
-            <div style={{ marginTop: "clamp(1.8rem, 3vw, 2.4rem)", maxWidth: "70ch" }}>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.9rem",
-                  color: "var(--color-silver-2)",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.7rem",
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  fontWeight: 500,
-                  marginBottom: "1.1rem",
-                }}
-              >
-                <span
-                  aria-hidden="true"
-                  style={{ width: 28, height: 1, background: "var(--color-brass)", opacity: 0.85 }}
-                />
-                <span>Zones · {ZONES.length} communes · Canton de Genève</span>
-              </div>
-
-              <h1
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 500,
-                  fontSize: "clamp(2.1rem, 5vw, 3.6rem)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.025em",
-                  color: "var(--color-paper)",
-                  margin: 0,
-                  maxWidth: "20ch",
-                }}
-              >
-                Là où{" "}
-                <em
-                  style={{
-                    fontStyle: "normal",
-                    fontVariationSettings: '"SOFT" 70',
-                    fontWeight: 400,
-                    color: "var(--color-brass)",
-                  }}
-                >
-                  nous intervenons.
-                </em>
-              </h1>
-
-              <p
-                style={{
-                  marginTop: "1.3rem",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "clamp(1rem, 1.4vw, 1.1rem)",
-                  color: "var(--color-silver)",
-                  lineHeight: 1.6,
-                  maxWidth: "62ch",
-                }}
-              >
-                Notre atelier est à Vernier (Châtelaine). De là, nous couvrons l&apos;ensemble du canton
-                de Genève, 24h/24 et 7j/7, sans majoration la nuit. Voici les communes qui ont leur
-                page, regroupées par région — le délai exact vous est annoncé au téléphone, avant tout
-                déplacement.
-              </p>
-            </div>
-          </div>
-        </section>
+        />
 
         {/* COMMUNES BY REGION */}
         <section

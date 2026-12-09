@@ -5,7 +5,7 @@ import Link from "next/link"
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
+import { PageHero } from "@/components/v2/PageHero"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
 import { BLOG_POSTS } from "@/content/blog"
@@ -47,91 +47,14 @@ export default function BlogHubPage() {
           }}
         />
 
-        {/* HERO */}
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3rem, 5vw, 4rem)",
-          }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.12), transparent 65%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb tone="dark" items={[{ name: "Accueil", href: "/" }, { name: "Blog" }]} />
-
-            <div style={{ marginTop: "clamp(1.6rem, 3vw, 2.4rem)", maxWidth: "70ch" }}>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.9rem",
-                  color: "var(--color-silver-2)",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.7rem",
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  fontWeight: 500,
-                  marginBottom: "1.1rem",
-                }}
-              >
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass)", opacity: 0.85 }} />
-                <span>Blog · {BLOG_POSTS.length} articles</span>
-              </div>
-
-              <h1
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 500,
-                  fontSize: "clamp(2.1rem, 5vw, 3.5rem)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.025em",
-                  color: "var(--color-paper)",
-                  margin: 0,
-                  maxWidth: "20ch",
-                }}
-              >
-                Le serrurier qui{" "}
-                <em
-                  style={{
-                    fontStyle: "normal",
-                    fontVariationSettings: '"SOFT" 70',
-                    fontWeight: 400,
-                    color: "var(--color-brass)",
-                  }}
-                >
-                  prend le temps d'expliquer.
-                </em>
-              </h1>
-
-              <p
-                style={{
-                  marginTop: "1.2rem",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "clamp(1rem, 1.4vw, 1.1rem)",
-                  color: "var(--color-silver)",
-                  lineHeight: 1.6,
-                  maxWidth: "60ch",
-                }}
-              >
-                Conseils pratiques sur la serrurerie, la sécurité résidentielle et les bons
-                réflexes en cas d'urgence à Genève. Écrits par un artisan, pour des Genevois.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumb={[{ name: "Accueil", href: "/" }, { name: "Blog" }]}
+          kicker={`Conseils · ${BLOG_POSTS.length} articles`}
+          title={<>Le serrurier qui <span className="blk">prend le temps</span> d&apos;expliquer.</>}
+          lead="Conseils pratiques sur la serrurerie, la sécurité résidentielle et les bons réflexes en cas d'urgence à Genève. Écrits par un artisan, pour des Genevois."
+          rating={false}
+          trust={false}
+        />
 
         {/* FEATURED */}
         <section
@@ -204,7 +127,7 @@ export default function BlogHubPage() {
                       letterSpacing: "0.18em",
                       textTransform: "uppercase",
                       color: "var(--color-paper)",
-                      background: "var(--color-vermillion)",
+                      background: "var(--color-brass-deep)",
                       padding: "0.4rem 0.7rem",
                       borderRadius: 4,
                       fontWeight: 700,

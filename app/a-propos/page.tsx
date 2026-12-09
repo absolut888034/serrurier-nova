@@ -1,11 +1,9 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
-import { Slider } from "@/components/ui/Slider"
+import { PageHero } from "@/components/v2/PageHero"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
@@ -24,24 +22,6 @@ export const metadata: Metadata = {
     locale: "fr_CH",
   },
 }
-
-const ATELIER_SLIDES = [
-  {
-    src: "/images/apropos-atelier.png",
-    alt: "Atelier du serrurier Serrurier Nova à Genève, clés et cylindres organisés",
-    caption: "Atelier · Canton de Genève",
-  },
-  {
-    src: "/images/apropos-portrait.png",
-    alt: "Portrait de l'artisan serrurier Serrurier Nova",
-    caption: "L'artisan · Dix ans à Genève",
-  },
-  {
-    src: "/images/apropos-tools.png",
-    alt: "Outillage professionnel de serrurerie : crochets, picks, clés, cylindres",
-    caption: "Outillage non destructif",
-  },
-]
 
 const VALUES = [
   {
@@ -112,126 +92,27 @@ export default function AProposPage() {
           }}
         />
 
-        {/* HERO */}
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+        <PageHero
+          breadcrumb={[{ name: "Accueil", href: "/" }, { name: "À propos" }]}
+          kicker="À propos · L'artisan · Depuis 2014"
+          title={<>Un seul artisan. <span className="blk">Toute votre porte.</span></>}
+          lead={
+            <>
+              <p>
+                Serrurier Nova est une entreprise indépendante installée à Châtelaine, dans la commune de Vernier. Depuis
+                2014, le canton de Genève comme terrain de travail, et une seule règle : la personne qui répond au
+                téléphone est celle qui vient chez vous.
+              </p>
+              <p>Pas de centrale. Pas de sous-traitance. Pas de tarif gonflé la nuit. C&apos;est ce qui sépare un artisan d&apos;une plateforme.</p>
+            </>
+          }
+          image={{
+            src: "/images/v2-remise-cles.jpg",
+            alt: "Le serrurier remet les clés à une habitante, à la porte de son appartement à Genève",
+            tag: "Depuis 2014",
+            caption: "Atelier · Châtelaine, Vernier",
           }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.12), transparent 65%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb tone="dark" items={[{ name: "Accueil", href: "/" }, { name: "À propos" }]} />
-
-            <div
-              className="ap-hero-grid"
-              style={{
-                marginTop: "clamp(1.8rem, 3vw, 2.6rem)",
-                display: "grid",
-                gridTemplateColumns: "1fr",
-                gap: "2rem",
-                alignItems: "stretch",
-              }}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.3rem" }}>
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignSelf: "flex-start",
-                    alignItems: "center",
-                    gap: "0.6rem",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.66rem",
-                    letterSpacing: "0.22em",
-                    textTransform: "uppercase",
-                    color: "var(--color-brass)",
-                    background: "rgba(201, 162, 74, 0.16)",
-                    border: "1px solid rgba(201, 162, 74, 0.4)",
-                    padding: "0.45rem 0.85rem",
-                    borderRadius: 999,
-                    fontWeight: 700,
-                  }}
-                >
-                  À propos · L'artisan · Depuis 2014
-                </span>
-
-                <h1
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 500,
-                    fontSize: "clamp(2.1rem, 5vw, 3.7rem)",
-                    lineHeight: 1.05,
-                    letterSpacing: "-0.025em",
-                    color: "var(--color-paper)",
-                    margin: 0,
-                    maxWidth: "20ch",
-                  }}
-                >
-                  Un seul artisan.{" "}
-                  <em
-                    style={{
-                      fontStyle: "normal",
-                      fontVariationSettings: '"SOFT" 70',
-                      fontWeight: 400,
-                      color: "var(--color-brass)",
-                    }}
-                  >
-                    Toute votre porte.
-                  </em>
-                </h1>
-
-                <p
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "clamp(1.02rem, 1.5vw, 1.15rem)",
-                    color: "var(--color-silver)",
-                    lineHeight: 1.6,
-                    maxWidth: "58ch",
-                    margin: 0,
-                  }}
-                >
-                  Serrurier Nova est une entreprise indépendante installée à Châtelaine, dans la
-                  commune de Vernier. Depuis 2014, le canton de Genève comme terrain de
-                  travail, et une seule règle : la personne qui répond au téléphone est celle qui
-                  vient chez vous.
-                </p>
-
-                <p
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.92rem",
-                    color: "var(--color-silver-2)",
-                    lineHeight: 1.55,
-                    maxWidth: "55ch",
-                    margin: 0,
-                  }}
-                >
-                  Pas de centrale. Pas de sous-traitance. Pas de tarif gonflé la nuit. C'est ce
-                  qui sépare un artisan d'une plateforme.
-                </p>
-              </div>
-
-              {/* Atelier slider */}
-              <div style={{ display: "flex", flexDirection: "column", minHeight: 0 }}>
-                <Slider slides={ATELIER_SLIDES} interval={5500} fillHeight priority />
-              </div>
-            </div>
-          </div>
-        </section>
+        />
 
         {/* VALUES */}
         <section

@@ -1,18 +1,16 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
-import { LiveDot } from "@/components/ui/LiveDot"
+import { PageHero } from "@/components/v2/PageHero"
+import { QuickContact } from "@/components/home/QuickContact"
 import { CTABanner } from "@/components/sections/CTABanner"
-import { ContactForm } from "@/components/sections/ContactForm"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
 import { ZONES, proximityLabel, proximityColor } from "@/content/zones"
-import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT, GOOGLE_PROFILE } from "@/lib/schema"
+import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
   title: { absolute: "Serrurier urgence Genève · 24h/24, 7j/7 | Nova" },
@@ -132,7 +130,6 @@ const URGENCE_STEPS = [
 ] as const
 
 export default function SerrurierUrgencePage() {
-  const phoneDisplay = "022 557 65 59"
 
   return (
     <>
@@ -161,7 +158,7 @@ export default function SerrurierUrgencePage() {
                 path: "/serrurier-urgence-24h",
                 description:
                   "Intervention serrurerie d'urgence dans tout le canton de Genève, 24 heures sur 24, 7 jours sur 7. Délai et devis annoncés avant tout déplacement.",
-                image: "/images/svc-ouverture.png",
+                image: "/images/v2-urgence-nuit.jpg",
               }),
             ),
           }}
@@ -173,235 +170,27 @@ export default function SerrurierUrgencePage() {
           }}
         />
 
-        {/* HERO — VERMILLION URGENT */}
-        <section
-          style={{
-            background: "var(--color-navy-deep)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+        <PageHero
+          breadcrumb={[
+            { name: "Accueil", href: "/" },
+            { name: "Serrurier d'urgence 24h/24" },
+          ]}
+          kicker="Urgence · 24h/24 · 7j/7 · Canton de Genève"
+          title={<>Serrurier d&apos;urgence à Genève. Joignable directement, <span className="blk">jour et nuit.</span></>}
+          lead="Porte claquée, clés perdues, cylindre arraché ou après effraction. Un seul numéro, un seul artisan — celui qui répond au téléphone est celui qui vient chez vous. Tarifs identiques jour, nuit, week-end et jours fériés."
+          facts={[
+            { k: "Joignable", v: "24h/24, 7j/7" },
+            { k: "Prix", v: "Annoncé avant de partir" },
+            { k: "Nuit et week-end", v: "Sans majoration" },
+          ]}
+          secondary={{ label: "Être rappelé", href: "#contact" }}
+          image={{
+            src: "/images/v2-urgence-nuit.jpg",
+            alt: "Serrurier d'urgence ouvrant une porte d'appartement de nuit, sur un palier d'immeuble à Genève",
+            tag: "Urgence 24h/24",
+            caption: "Même tarif la nuit",
           }}
-        >
-          {/* Pulsing red gradient */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 60% 70% at 80% 20%, rgba(210, 58, 28, 0.16), transparent 65%), radial-gradient(ellipse 50% 50% at 10% 90%, rgba(201, 162, 74, 0.08), transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb
-              tone="dark"
-              items={[
-                { name: "Accueil", href: "/" },
-                { name: "Serrurier d'urgence 24h/24" },
-              ]}
-            />
-
-            <div
-              className="urg-hero-grid"
-              style={{
-                marginTop: "clamp(1.8rem, 3vw, 2.4rem)",
-                display: "grid",
-                gridTemplateColumns: "1fr",
-                gap: "2rem",
-                alignItems: "stretch",
-              }}
-            >
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.3rem" }}>
-                <span
-                  className="urg-pulse-badge"
-                  style={{
-                    display: "inline-flex",
-                    alignSelf: "flex-start",
-                    alignItems: "center",
-                    gap: "0.6rem",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.66rem",
-                    letterSpacing: "0.22em",
-                    textTransform: "uppercase",
-                    color: "var(--color-paper)",
-                    background: "var(--color-vermillion)",
-                    padding: "0.55rem 0.95rem",
-                    borderRadius: 999,
-                    fontWeight: 700,
-                  }}
-                >
-                  <LiveDot variant="paper" size={7} />
-                  Urgence · 24h/24 · 7j/7 · Canton de Genève
-                </span>
-
-                <h1
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 500,
-                    fontSize: "clamp(2.2rem, 5vw, 4rem)",
-                    lineHeight: 1.04,
-                    letterSpacing: "-0.025em",
-                    color: "var(--color-paper)",
-                    margin: 0,
-                    maxWidth: "18ch",
-                  }}
-                >
-                  Serrurier d'urgence à Genève.{" "}
-                  <em
-                    style={{
-                      fontStyle: "normal",
-                      fontVariationSettings: '"SOFT" 70',
-                      fontWeight: 400,
-                      color: "var(--color-brass)",
-                    }}
-                  >
-                    Joignable directement, jour et nuit.
-                  </em>
-                </h1>
-
-                <p
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "clamp(1.02rem, 1.5vw, 1.18rem)",
-                    color: "var(--color-silver)",
-                    lineHeight: 1.6,
-                    maxWidth: "58ch",
-                    margin: 0,
-                  }}
-                >
-                  Porte claquée, clés perdues, cylindre arraché ou après effraction. Un seul
-                  numéro, un seul artisan — celui qui répond au téléphone est celui qui vient chez
-                  vous. Tarifs identiques jour, nuit, week-end et jours fériés.
-                </p>
-
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "0.85rem",
-                    marginTop: "0.4rem",
-                  }}
-                >
-                  <a
-                    href={`tel:${CONTACT.phone}`}
-                    className="urg-cta-primary"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.8rem",
-                      padding: "1.2rem 2rem",
-                      background: "var(--color-vermillion)",
-                      color: "var(--color-paper)",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "clamp(1.2rem, 2.2vw, 1.65rem)",
-                      fontWeight: 600,
-                      letterSpacing: "0.01em",
-                      fontVariantNumeric: "tabular-nums",
-                      borderRadius: 6,
-                      transition: "background 0.2s ease, transform 0.2s ease",
-                      boxShadow: "0 14px 32px -14px rgba(210, 58, 28, 0.65)",
-                    }}
-                  >
-                    <LiveDot variant="paper" size={9} />
-                    {phoneDisplay}
-                  </a>
-
-                  <Link
-                    href="/#contact"
-                    className="urg-cta-secondary"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "0.5rem",
-                      padding: "1.2rem 1.5rem",
-                      background: "transparent",
-                      color: "var(--color-silver)",
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.95rem",
-                      fontWeight: 500,
-                      border: "1px solid rgba(212, 216, 226, 0.28)",
-                      borderRadius: 6,
-                      transition: "border-color 0.2s ease, color 0.2s ease",
-                    }}
-                  >
-                    <span>Formulaire si non-urgent</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-
-                <p
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.7rem",
-                    letterSpacing: "0.16em",
-                    textTransform: "uppercase",
-                    color: "var(--color-silver-2)",
-                    margin: "0.5rem 0 0",
-                  }}
-                >
-                  Répondu par le serrurier · ★ {GOOGLE_PROFILE.ratingDisplay} sur Google · Devis et délai annoncés avant déplacement
-                </p>
-              </div>
-
-              {/* Image */}
-              <div
-                style={{
-                  position: "relative",
-                  borderRadius: 14,
-                  overflow: "hidden",
-                  background: "var(--color-navy-deep)",
-                  border: "1px solid rgba(210, 58, 28, 0.25)",
-                  boxShadow: "0 30px 60px -22px rgba(210, 58, 28, 0.3)",
-                  aspectRatio: "4 / 3",
-                }}
-              >
-                <Image
-                  src="/images/svc-ouverture.png"
-                  alt="Serrurier d'urgence en intervention à Genève"
-                  fill
-                  priority
-                  sizes="(min-width: 980px) 45vw, 100vw"
-                  style={{ objectFit: "cover" }}
-                />
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(180deg, rgba(6,9,20,0) 50%, rgba(6,9,20,0.7) 100%)",
-                  }}
-                />
-                <div
-                  style={{
-                    position: "absolute",
-                    left: "1rem",
-                    bottom: "1rem",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "0.5rem",
-                    background: "rgba(210, 58, 28, 0.92)",
-                    color: "var(--color-paper)",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "0.66rem",
-                    letterSpacing: "0.16em",
-                    textTransform: "uppercase",
-                    fontWeight: 600,
-                    padding: "0.5rem 0.85rem",
-                    borderRadius: 4,
-                  }}
-                >
-                  <LiveDot variant="paper" size={7} />
-                  INTERVENTION EN COURS
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        />
 
         {/* DELAYS BY COMMUNE */}
         <section
@@ -436,9 +225,9 @@ export default function SerrurierUrgencePage() {
                   fontWeight: 500,
                 }}
               >
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-vermillion)", opacity: 0.75 }} />
+                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass-deep)", opacity: 0.75 }} />
                 <span>Couverture · {ZONES.length} communes</span>
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-vermillion)", opacity: 0.75 }} />
+                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass-deep)", opacity: 0.75 }} />
               </div>
               <h2
                 style={{
@@ -458,7 +247,7 @@ export default function SerrurierUrgencePage() {
                     fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
-                    color: "var(--color-vermillion)",
+                    color: "var(--color-brass-deep)",
                   }}
                 >
                   délai annoncé au téléphone.
@@ -487,7 +276,7 @@ export default function SerrurierUrgencePage() {
                 margin: 0,
                 padding: 0,
                 display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
+                gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
                 gap: "0.6rem",
                 maxWidth: 1000,
                 marginInline: "auto",
@@ -588,7 +377,7 @@ export default function SerrurierUrgencePage() {
                     fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
-                    color: "var(--color-vermillion)",
+                    color: "var(--color-brass-deep)",
                   }}
                 >
                   qui nous appellent.
@@ -613,7 +402,7 @@ export default function SerrurierUrgencePage() {
                   style={{
                     background: "var(--color-paper)",
                     border: "1px solid var(--color-hairline-dark)",
-                    borderLeft: "3px solid var(--color-vermillion)",
+                    borderLeft: "3px solid var(--color-brass)",
                     borderRadius: 12,
                     padding: "1.4rem 1.5rem 1.5rem",
                     display: "flex",
@@ -628,7 +417,7 @@ export default function SerrurierUrgencePage() {
                       fontSize: "0.66rem",
                       letterSpacing: "0.18em",
                       textTransform: "uppercase",
-                      color: "var(--color-vermillion)",
+                      color: "var(--color-brass-deep)",
                       fontWeight: 600,
                     }}
                   >
@@ -696,7 +485,7 @@ export default function SerrurierUrgencePage() {
                 }}
               >
                 La nuit, le dimanche,{" "}
-                <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-vermillion)" }}>
+                <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
                   un jour férié.
                 </em>
               </h2>
@@ -742,7 +531,7 @@ export default function SerrurierUrgencePage() {
                     padding: "1.1rem 1.2rem",
                   }}
                 >
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.78rem", color: "var(--color-vermillion)", fontWeight: 600, paddingTop: "0.15rem" }}>
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.78rem", color: "var(--color-brass-deep)", fontWeight: 600, paddingTop: "0.15rem" }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -793,9 +582,9 @@ export default function SerrurierUrgencePage() {
                   fontWeight: 500,
                 }}
               >
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-vermillion)", opacity: 0.75 }} />
+                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass-deep)", opacity: 0.75 }} />
                 <span>FAQ Urgence · 06 questions</span>
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-vermillion)", opacity: 0.75 }} />
+                <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass-deep)", opacity: 0.75 }} />
               </div>
               <h2
                 style={{
@@ -815,7 +604,7 @@ export default function SerrurierUrgencePage() {
                     fontStyle: "normal",
                     fontVariationSettings: '"SOFT" 70',
                     fontWeight: 400,
-                    color: "var(--color-vermillion)",
+                    color: "var(--color-brass-deep)",
                   }}
                 >
                   en urgence.
@@ -847,7 +636,7 @@ export default function SerrurierUrgencePage() {
                       style={{
                         fontFamily: "var(--font-mono)",
                         fontSize: "0.72rem",
-                        color: "var(--color-vermillion)",
+                        color: "var(--color-brass-deep)",
                         letterSpacing: "0.06em",
                         fontWeight: 600,
                       }}
@@ -900,7 +689,7 @@ export default function SerrurierUrgencePage() {
           </div>
         </section>
 
-        <ContactForm />
+        <QuickContact num="" defaultType="ouverture" />
         <FinalCTA />
       </main>
 
@@ -914,11 +703,12 @@ export default function SerrurierUrgencePage() {
             align-items: center !important;
           }
         }
+        .urg-delays > li, .urg-delays > li a { min-width: 0; overflow-wrap: anywhere; }
         @media (min-width: 540px) {
-          .urg-delays { grid-template-columns: repeat(3, 1fr) !important; }
+          .urg-delays { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
         }
         @media (min-width: 880px) {
-          .urg-delays { grid-template-columns: repeat(4, 1fr) !important; gap: 0.7rem !important; }
+          .urg-delays { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0.7rem !important; }
         }
         @media (min-width: 720px) {
           .urg-types { grid-template-columns: repeat(2, 1fr) !important; gap: 1.1rem !important; }
@@ -934,7 +724,7 @@ export default function SerrurierUrgencePage() {
           border-color: var(--color-brass) !important;
           color: var(--color-brass) !important;
         }
-        .urg-delay-link:hover { color: var(--color-vermillion) !important; }
+        .urg-delay-link:hover { color: var(--color-brass-deep) !important; }
         .urg-pulse-badge {
           animation: urg-pulse 2.4s ease-in-out infinite;
         }
@@ -946,7 +736,7 @@ export default function SerrurierUrgencePage() {
         .faq-item summary:hover { padding-left: 0.5rem !important; }
         .faq-item[open] .faq-plus {
           transform: rotate(45deg);
-          color: var(--color-vermillion) !important;
+          color: var(--color-brass-deep) !important;
         }
       `}</style>
     </>

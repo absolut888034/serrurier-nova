@@ -30,16 +30,27 @@ function Submit() {
 }
 
 /** Short call-back form for the home page (the full form stays on /contact). */
-export function QuickContact() {
+export function QuickContact({
+  num = "09",
+  id = "contact",
+  defaultType = "",
+  defaultVille = "",
+}: {
+  num?: string
+  id?: string
+  defaultType?: string
+  defaultVille?: string
+} = {}) {
   const [state, action] = useActionState(submitContact, INITIAL)
   const err = state.fieldErrors ?? {}
 
   return (
-    <section className="sec bg2" id="contact" aria-labelledby="contact-title">
+    <div className="hv">
+    <section className="sec bg2" id={id} aria-labelledby={`${id}-title`}>
       <div className="wrap qc">
         <div className="qc-call">
-          <div className="eyebrow2" style={{ color: "var(--h-brass)" }}><b>09</b> Contact</div>
-          <h2 id="contact-title">Le plus rapide : <span>appelez.</span></h2>
+          <div className="eyebrow2" style={{ color: "var(--h-brass)" }}>{num && <b>{num}</b>} Contact</div>
+          <h2 id={`${id}-title`}>Le plus rapide : <span>appelez.</span></h2>
           <p>Le serrurier répond lui-même, 24h/24. Devis gratuit et prix annoncé avant de partir.</p>
           <a href={`tel:${CONTACT.phone}`} className="qc-phone">022 557 65 59</a>
           <div className="qc-alt">
@@ -69,7 +80,7 @@ export function QuickContact() {
                 </label>
                 <label>
                   <span>Commune *</span>
-                  <input name="ville" list="qc-communes" autoComplete="address-level2" required aria-invalid={!!err.ville} />
+                  <input name="ville" list="qc-communes" defaultValue={defaultVille} autoComplete="address-level2" required aria-invalid={!!err.ville} />
                   <datalist id="qc-communes">
                     {COMMUNES.map((c) => <option key={c} value={c} />)}
                   </datalist>
@@ -77,7 +88,7 @@ export function QuickContact() {
                 </label>
                 <label>
                   <span>Intervention *</span>
-                  <select name="type" defaultValue="" required aria-invalid={!!err.type}>
+                  <select name="type" defaultValue={defaultType} required aria-invalid={!!err.type}>
                     <option value="" disabled>Choisir…</option>
                     {TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                   </select>
@@ -96,5 +107,6 @@ export function QuickContact() {
         </div>
       </div>
     </section>
+    </div>
   )
 }

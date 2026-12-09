@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Montserrat, Nunito_Sans, Spline_Sans_Mono } from "next/font/google"
 import "./globals.css"
+import "@/components/home/home.css"
 import { localBusinessSchema, GOOGLE_PROFILE } from "@/lib/schema"
 import { MobileCallBar } from "@/components/layout/MobileCallBar"
 

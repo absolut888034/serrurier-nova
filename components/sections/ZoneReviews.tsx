@@ -23,7 +23,7 @@ export function ZoneReviews({ zoneName, seed = 0 }: ZoneReviewsProps) {
   const selected = Array.from({ length: count }, (_, i) => REVIEWS[(start + i) % n])
 
   return (
-    <section
+    <section className="on-dark"
       style={{
         background: "var(--color-navy-3)",
         color: "var(--color-silver)",

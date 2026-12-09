@@ -13,7 +13,7 @@
     "dateDisplay": "22 avril 2026",
     "category": "Sécurité",
     "readMinutes": 6,
-    "image": "/images/svc-ouverture.png",
+    "image": "/images/v2-blog-devis.jpg",
     "body": [
       {
         "type": "p",
@@ -133,7 +133,7 @@
     "dateDisplay": "15 mars 2026",
     "category": "Urgence",
     "readMinutes": 5,
-    "image": "/images/methode-01-appel.png",
+    "image": "/images/v2-blog-porte-claquee.jpg",
     "body": [
       {
         "type": "p",
@@ -231,7 +231,7 @@
     "dateDisplay": "8 février 2026",
     "category": "Sécurité",
     "readMinutes": 7,
-    "image": "/images/svc-effraction.png",
+    "image": "/images/v2-svc-effraction.jpg",
     "body": [
       {
         "type": "p",

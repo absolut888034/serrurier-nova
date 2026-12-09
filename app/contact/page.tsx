@@ -4,9 +4,8 @@ import Link from "next/link"
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
+import { PageHero } from "@/components/v2/PageHero"
 import { LiveDot } from "@/components/ui/LiveDot"
-import { LiveTime } from "@/components/ui/LiveTime"
 import { ContactForm } from "@/components/sections/ContactForm"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
@@ -32,7 +31,7 @@ const CHANNELS = [
     value: "022 557 65 59",
     href: `tel:${CONTACT.phone}`,
     badge: "Le plus rapide",
-    badgeColor: "var(--color-vermillion)",
+    badgeColor: "var(--color-brass-deep)",
     pulse: "red" as const,
     note: "Répondu par le serrurier lui-même, jamais par un standard.",
   },
@@ -87,94 +86,19 @@ export default function ContactPage() {
           }}
         />
 
-        {/* HERO */}
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3rem, 5vw, 4rem)",
+        <PageHero
+          breadcrumb={[{ name: "Accueil", href: "/" }, { name: "Contact" }]}
+          kicker="Contact · 24h/24 · 7j/7"
+          title={<>Plusieurs façons de <span className="blk">nous joindre.</span></>}
+          lead="Téléphone pour les urgences, WhatsApp si vous voulez envoyer une photo, email pour un devis détaillé, formulaire si vous préférez écrire. Toutes les voies arrivent à la même personne — celle qui vient ensuite chez vous."
+          secondary={{ label: "Formulaire", href: "#contact" }}
+          image={{
+            src: "/images/v2-contact-appel.jpg",
+            alt: "Le serrurier répond au téléphone depuis sa camionnette, dans une rue de Genève",
+            tag: "Réponse directe",
+            caption: "L'artisan décroche lui-même",
           }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background:
-                "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.12), transparent 65%), radial-gradient(ellipse 50% 50% at 10% 90%, rgba(210, 58, 28, 0.06), transparent 70%)",
-              pointerEvents: "none",
-            }}
-          />
-
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb tone="dark" items={[{ name: "Accueil", href: "/" }, { name: "Contact" }]} />
-
-            <div style={{ marginTop: "clamp(1.6rem, 3vw, 2.4rem)", maxWidth: "75ch" }}>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.7rem",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.7rem",
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  color: "var(--color-silver-2)",
-                  fontWeight: 500,
-                  marginBottom: "1.1rem",
-                }}
-              >
-                <LiveDot variant="green" size={7} />
-                <span>
-                  Opérationnel · <LiveTime /> CET · 24h/24
-                </span>
-              </div>
-
-              <h1
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 500,
-                  fontSize: "clamp(2.1rem, 5vw, 3.6rem)",
-                  lineHeight: 1.05,
-                  letterSpacing: "-0.025em",
-                  color: "var(--color-paper)",
-                  margin: 0,
-                  maxWidth: "20ch",
-                }}
-              >
-                Plusieurs façons de{" "}
-                <em
-                  style={{
-                    fontStyle: "normal",
-                    fontVariationSettings: '"SOFT" 70',
-                    fontWeight: 400,
-                    color: "var(--color-brass)",
-                  }}
-                >
-                  nous joindre.
-                </em>
-              </h1>
-
-              <p
-                style={{
-                  marginTop: "1.3rem",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "clamp(1rem, 1.4vw, 1.12rem)",
-                  color: "var(--color-silver)",
-                  lineHeight: 1.6,
-                  maxWidth: "60ch",
-                }}
-              >
-                Téléphone pour les urgences, WhatsApp si vous voulez envoyer une photo, email
-                pour un devis détaillé, formulaire si vous préférez écrire. Toutes les voies
-                arrivent à la même personne — celle qui vient ensuite chez vous.
-              </p>
-            </div>
-          </div>
-        </section>
+        />
 
         {/* CHANNELS */}
         <section

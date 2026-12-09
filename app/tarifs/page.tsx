@@ -4,13 +4,12 @@ import Link from "next/link"
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
-import { LiveDot } from "@/components/ui/LiveDot"
+import { PageHero } from "@/components/v2/PageHero"
+import { QuickContact } from "@/components/home/QuickContact"
 import { CTABanner } from "@/components/sections/CTABanner"
-import { ContactForm } from "@/components/sections/ContactForm"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
-import { breadcrumbSchema, faqSchema, CONTACT } from "@/lib/schema"
+import { breadcrumbSchema, faqSchema } from "@/lib/schema"
 
 /*
  * TODO Mate: prix réels à publier (ex. ouverture porte claquée, porte fermée à
@@ -148,77 +147,13 @@ export default function TarifsPage() {
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema([...TARIFS_FAQS])) }} />
 
-        {/* HERO */}
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            position: "relative",
-            overflow: "hidden",
-            paddingTop: "clamp(2.5rem, 4.5vw, 4rem)",
-            paddingBottom: "clamp(3rem, 5.5vw, 4.5rem)",
-          }}
-        >
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: "radial-gradient(ellipse 55% 60% at 85% 15%, rgba(201, 162, 74, 0.12), transparent 65%)",
-              pointerEvents: "none",
-            }}
-          />
-          <div className="container" style={{ position: "relative" }}>
-            <Breadcrumb tone="dark" items={[{ name: "Accueil", href: "/" }, { name: "Tarifs" }]} />
-            <div style={{ marginTop: "clamp(1.8rem, 3vw, 2.6rem)", display: "flex", flexDirection: "column", gap: "1.3rem", maxWidth: 760 }}>
-              <h1
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 500,
-                  fontSize: "clamp(2.05rem, 4.6vw, 3.4rem)",
-                  lineHeight: 1.06,
-                  letterSpacing: "-0.025em",
-                  color: "var(--color-paper)",
-                  margin: 0,
-                }}
-              >
-                Prix d&apos;un serrurier à Genève :{" "}
-                <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass)" }}>
-                  annoncé avant de partir.
-                </em>
-              </h1>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "clamp(1rem, 1.4vw, 1.12rem)", color: "var(--color-silver)", lineHeight: 1.6, maxWidth: "60ch", margin: 0 }}>
-                Le prix d&apos;une intervention dépend de votre porte et de ce qui s&apos;est passé. Nous vous le donnons au
-                téléphone, déplacement compris, avant de nous déplacer — et il ne change pas la nuit, le week-end ni les jours
-                fériés.
-              </p>
-              <a
-                href={`tel:${CONTACT.phone}`}
-                className="tf-cta"
-                style={{
-                  alignSelf: "flex-start",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.7rem",
-                  padding: "1rem 1.5rem",
-                  background: "var(--color-vermillion)",
-                  color: "var(--color-paper)",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.95rem",
-                  fontWeight: 600,
-                  borderRadius: 6,
-                  boxShadow: "0 12px 28px -14px rgba(210, 58, 28, 0.55)",
-                }}
-              >
-                <LiveDot variant="paper" size={8} />
-                <span>
-                  Demander le prix ·{" "}
-                  <span style={{ fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" }}>022 557 65 59</span>
-                </span>
-              </a>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumb={[{ name: "Accueil", href: "/" }, { name: "Tarifs" }]}
+          kicker="Tarifs · Devis gratuit"
+          title={<>Prix d&apos;un serrurier à Genève : <span className="blk">annoncé avant de partir.</span></>}
+          lead="Le prix d'une intervention dépend de votre porte et de ce qui s'est passé. Nous vous le donnons au téléphone, déplacement compris, avant de nous déplacer — et il ne change pas la nuit, le week-end ni les jours fériés."
+          secondary={{ label: "Être rappelé", href: "#contact" }}
+        />
 
         {/* PRINCIPLES */}
         <section style={{ background: "var(--color-paper)", paddingBlock: "clamp(3.5rem, 6vw, 5rem)", borderTop: "1px solid var(--color-hairline-dark)" }}>
@@ -316,7 +251,7 @@ export default function TarifsPage() {
               }}
             >
               Les prix d&apos;appel{" "}
-              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-vermillion)" }}>
+              <em style={{ fontStyle: "normal", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
                 à se méfier.
               </em>
             </h2>
@@ -392,7 +327,7 @@ export default function TarifsPage() {
           </div>
         </section>
 
-        <ContactForm />
+        <QuickContact num="" />
         <FinalCTA />
       </main>
 
@@ -403,7 +338,7 @@ export default function TarifsPage() {
         @media (min-width: 1080px) { .tf-principles { grid-template-columns: repeat(3, 1fr) !important; } }
         .tf-cta:hover { background: var(--color-vermillion-2) !important; }
         .faq-item summary::-webkit-details-marker { display: none; }
-        .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--color-vermillion) !important; }
+        .faq-item[open] .faq-plus { transform: rotate(45deg); color: var(--color-brass-deep) !important; }
         @media (max-width: 640px) { .faq-item .faq-answer { padding-left: 0 !important; } }
       `}</style>
     </>
