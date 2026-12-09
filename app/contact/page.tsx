@@ -92,12 +92,6 @@ export default function ContactPage() {
           title={<>Plusieurs façons de <span className="blk">nous joindre.</span></>}
           lead="Téléphone pour les urgences, WhatsApp si vous voulez envoyer une photo, email pour un devis détaillé, formulaire si vous préférez écrire. Toutes les voies arrivent à la même personne — celle qui vient ensuite chez vous."
           secondary={{ label: "Formulaire", href: "#contact" }}
-          image={{
-            src: "/images/v2-contact-appel.jpg",
-            alt: "Le serrurier répond au téléphone depuis sa camionnette, dans une rue de Genève",
-            tag: "Réponse directe",
-            caption: "L'artisan décroche lui-même",
-          }}
         />
 
         {/* CHANNELS */}

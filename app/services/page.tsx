@@ -86,7 +86,7 @@ export default function ServicesPage() {
             src: "/images/v2-remise-cles.jpg",
             alt: "Le serrurier remet les clés à une habitante, à la porte de son appartement à Genève",
             tag: "Devis gratuit",
-            caption: "Un seul artisan, du début à la fin",
+            caption: "Clés remises en main propre",
           }}
         />
 

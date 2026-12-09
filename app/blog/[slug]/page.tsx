@@ -348,7 +348,7 @@ export default async function BlogPostPage({ params }: PageParams) {
                 </em>
               </h2>
 
-              <div style={{ borderTop: "2px solid var(--color-navy)" }}>
+              <div>
                 {post.faqs.map((item, i) => (
                   <details
                     key={item.q}

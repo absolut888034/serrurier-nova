@@ -304,7 +304,7 @@ export default function TarifsPage() {
                 les prix.
               </em>
             </h2>
-            <div style={{ borderTop: "2px solid var(--color-navy)" }}>
+            <div>
               {TARIFS_FAQS.map((item, i) => (
                 <details key={item.q} className="faq-item" style={{ borderBottom: "1px solid var(--color-hairline-dark)" }}>
                   <summary

@@ -8,7 +8,7 @@ import { PageHero } from "@/components/v2/PageHero"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
 import { ZONES, proximityColor } from "@/content/zones"
-import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema"
+import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT, GOOGLE_PROFILE } from "@/lib/schema"
 
 export const metadata: Metadata = {
   title: { absolute: "Locksmith Geneva 24/7 · English-speaking | Nova" },
@@ -178,7 +178,12 @@ export default function LocksmithEnglishPage() {
               tag: "Free quote",
               caption: "Workshop · Vernier, Geneva",
             }}
-          />
+          >
+            <p className="ph-note">
+              <a href={`mailto:${CONTACT.email}?subject=Locksmith%20enquiry`}>Email enquiry →</a>
+              <span>★ {GOOGLE_PROFILE.ratingDisplay.replace(",", ".")} on Google · Price and arrival time confirmed by phone</span>
+            </p>
+          </PageHero>
         </div>
 
         {/* TRUST POINTS */}
@@ -628,7 +633,7 @@ export default function LocksmithEnglishPage() {
               </em>
             </h2>
 
-            <div style={{ borderTop: "2px solid var(--color-navy)" }}>
+            <div>
               {FAQ_EN.map((item, i) => (
                 <details
                   key={item.q}

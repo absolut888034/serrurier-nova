@@ -394,3 +394,5 @@
   .hv .ph-facts > div { padding: 10px 12px; }
   .hv .ph-facts dd { font-size: 14px; }
 }
+.hv .ph-note { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: #aab1c4; }
+.hv .ph-note a { color: var(--h-brass); font-weight: 700; text-decoration: none; }

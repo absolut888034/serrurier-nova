@@ -43,6 +43,7 @@ export function QuickContact({
 } = {}) {
   const [state, action] = useActionState(submitContact, INITIAL)
   const err = state.fieldErrors ?? {}
+  const v = state.values ?? {}
 
   return (
     <div className="hv">
@@ -64,23 +65,23 @@ export function QuickContact({
           {state.status === "success" ? (
             <p className="qc-ok" role="status">{state.message}</p>
           ) : (
-            <form action={action} noValidate>
+            <form action={action} noValidate key={JSON.stringify(v)}>
               <input type="hidden" name="mode" value="rappel" />
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="qc-hp" />
               <div className="qc-grid">
                 <label>
                   <span>Nom *</span>
-                  <input name="nom" autoComplete="name" required aria-invalid={!!err.nom} />
+                  <input name="nom" defaultValue={v.nom ?? ""} autoComplete="name" required aria-invalid={!!err.nom} />
                   {err.nom && <em>{err.nom}</em>}
                 </label>
                 <label>
                   <span>Téléphone *</span>
-                  <input name="telephone" type="tel" autoComplete="tel" inputMode="tel" required aria-invalid={!!err.telephone} />
+                  <input name="telephone" defaultValue={v.telephone ?? ""} type="tel" autoComplete="tel" inputMode="tel" required aria-invalid={!!err.telephone} />
                   {err.telephone && <em>{err.telephone}</em>}
                 </label>
                 <label>
                   <span>Commune *</span>
-                  <input name="ville" list="qc-communes" defaultValue={defaultVille} autoComplete="address-level2" required aria-invalid={!!err.ville} />
+                  <input name="ville" list="qc-communes" defaultValue={v.ville ?? defaultVille} autoComplete="address-level2" required aria-invalid={!!err.ville} />
                   <datalist id="qc-communes">
                     {COMMUNES.map((c) => <option key={c} value={c} />)}
                   </datalist>
@@ -88,7 +89,7 @@ export function QuickContact({
                 </label>
                 <label>
                   <span>Intervention *</span>
-                  <select name="type" defaultValue={defaultType} required aria-invalid={!!err.type}>
+                  <select name="type" defaultValue={v.type ?? defaultType} required aria-invalid={!!err.type}>
                     <option value="" disabled>Choisir…</option>
                     {TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                   </select>
@@ -96,7 +97,7 @@ export function QuickContact({
                 </label>
                 <label className="qc-full">
                   <span>Message <small>(facultatif)</small></span>
-                  <textarea name="message" rows={3} placeholder="Porte claquée, clé cassée, marque de la serrure…" />
+                  <textarea name="message" defaultValue={v.message ?? ""} rows={3} placeholder="Porte claquée, clé cassée, marque de la serrure…" />
                 </label>
               </div>
               {state.status === "error" && <p className="qc-err" role="alert">{state.message}</p>}

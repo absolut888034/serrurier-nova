@@ -612,7 +612,7 @@ export default function SerrurierUrgencePage() {
               </h2>
             </div>
 
-            <div style={{ borderTop: "2px solid var(--color-navy)" }}>
+            <div>
               {URGENCE_FAQS.map((item, i) => (
                 <details
                   key={item.q}
@@ -703,7 +703,7 @@ export default function SerrurierUrgencePage() {
             align-items: center !important;
           }
         }
-        .urg-delays > li, .urg-delays > li a { min-width: 0; overflow-wrap: anywhere; }
+        .urg-delays > li, .urg-delays > li a { min-width: 0; overflow-wrap: break-word; }
         @media (min-width: 540px) {
           .urg-delays { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
         }

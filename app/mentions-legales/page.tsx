@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { StatusBar } from "@/components/layout/StatusBar"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
-import { Breadcrumb } from "@/components/ui/Breadcrumb"
+import { PageHero } from "@/components/v2/PageHero"
 
 import { breadcrumbSchema, CONTACT } from "@/lib/schema"
 
@@ -33,41 +33,14 @@ export default function MentionsLegalesPage() {
           }}
         />
 
-        <section
-          style={{
-            background: "var(--color-navy-3)",
-            color: "var(--color-silver)",
-            paddingTop: "clamp(2.5rem, 4vw, 3.5rem)",
-            paddingBottom: "clamp(2.5rem, 4vw, 3.5rem)",
-          }}
-        >
-          <div className="container">
-            <Breadcrumb tone="dark" items={[{ name: "Accueil", href: "/" }, { name: "Mentions légales" }]} />
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 500,
-                fontSize: "clamp(1.8rem, 4vw, 2.8rem)",
-                lineHeight: 1.08,
-                letterSpacing: "-0.025em",
-                color: "var(--color-paper)",
-                margin: "1.5rem 0 0",
-              }}
-            >
-              Mentions{" "}
-              <em
-                style={{
-                  fontStyle: "normal",
-                  fontVariationSettings: '"SOFT" 70',
-                  fontWeight: 400,
-                  color: "var(--color-brass)",
-                }}
-              >
-                légales.
-              </em>
-            </h1>
-          </div>
-        </section>
+        <PageHero
+          breadcrumb={[{ name: "Accueil", href: "/" }, { name: "Mentions légales" }]}
+          kicker="Informations légales"
+          title={<>Mentions <span className="blk">légales.</span></>}
+          lead="Qui édite ce site, qui l'héberge, et comment nous contacter."
+          rating={false}
+          trust={false}
+        />
 
         <article
           style={{

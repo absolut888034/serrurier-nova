@@ -644,7 +644,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
               </h2>
             </div>
 
-            <div style={{ borderTop: "2px solid var(--color-navy)" }}>
+            <div>
               {detail.faqs.map((item, i) => (
                 <details
                   key={item.q}

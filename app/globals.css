@@ -159,6 +159,14 @@ img, svg, video { display: block; max-width: 100%; height: auto; }
 }
 
 /* Inner pages: align content headings with the « atelier » home (outside .hv blocks) */
-main h2:not(.hv *) { font-size: clamp(1.9rem, 3.6vw, 2.8rem) !important; line-height: 1.07 !important; letter-spacing: -0.028em !important; }
-main h2:not(.hv *) em { color: #9b7a2e !important; background: linear-gradient(transparent 62%, #f8f1e0 62%); padding: 0 0.08em; }
-main .on-dark h2 em { color: #c9a24a !important; background: none; padding: 0; }
+main h2:not(.hv *):not(article *) { font-size: clamp(1.9rem, 3.6vw, 2.8rem) !important; line-height: 1.07 !important; letter-spacing: -0.028em !important; }
+main h2:not(.hv *):not(article *) em { color: #9b7a2e !important; background: linear-gradient(transparent 62%, #f8f1e0 62%); padding: 0 0.08em; }
+main .on-dark h2:not(.hv *):not(article *) em { color: #c9a24a !important; background: none !important; padding: 0 !important; }
+
+/* FAQ lists on inner pages: card accordions like the home */
+main .faq-item { background: #fff; border: 1px solid #e4e6ec !important; border-radius: 14px; padding: 0 20px !important; margin-bottom: 12px; transition: border-color .2s, box-shadow .2s; }
+main .faq-item[open] { border-color: #d9c48f !important; box-shadow: 0 14px 30px -24px rgba(18,23,43,.4); }
+main .faq-item summary { padding-top: 18px !important; padding-bottom: 18px !important; }
+main .faq-item summary:hover { padding-left: 0 !important; }
+main .faq-item summary > span:nth-child(2) { font-weight: 800 !important; }
+main .faq-item .faq-plus { color: #9b7a2e !important; }

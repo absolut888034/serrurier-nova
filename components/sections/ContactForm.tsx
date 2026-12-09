@@ -59,6 +59,7 @@ function SubmitButton() {
 export function ContactForm() {
   const [state, formAction] = useActionState(submitContact, INITIAL)
   const errs = state.fieldErrors ?? {}
+  const v = state.values ?? {}
 
   return (
     <section
@@ -324,7 +325,7 @@ export function ContactForm() {
           </aside>
 
           {/* FORM */}
-          <form action={formAction} noValidate className="cf-form" style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
+          <form action={formAction} noValidate key={JSON.stringify(v)} className="cf-form" style={{ display: "flex", flexDirection: "column", gap: "1.1rem" }}>
             {/* Honeypot */}
             <input
               type="text"
@@ -340,6 +341,7 @@ export function ContactForm() {
                 <input
                   id="nom"
                   name="nom"
+                  defaultValue={v.nom ?? ""}
                   type="text"
                   autoComplete="name"
                   required
@@ -353,6 +355,7 @@ export function ContactForm() {
                 <input
                   id="telephone"
                   name="telephone"
+                  defaultValue={v.telephone ?? ""}
                   type="tel"
                   autoComplete="tel"
                   required
@@ -368,6 +371,7 @@ export function ContactForm() {
               <input
                 id="email"
                 name="email"
+                  defaultValue={v.email ?? ""}
                 type="email"
                 autoComplete="email"
                 placeholder="marc@exemple.ch"
@@ -409,6 +413,7 @@ export function ContactForm() {
                 <input
                   id="adresse"
                   name="adresse"
+                  defaultValue={v.adresse ?? ""}
                   type="text"
                   autoComplete="street-address"
                   required
@@ -424,6 +429,7 @@ export function ContactForm() {
                   <input
                     id="npa"
                     name="npa"
+                  defaultValue={v.npa ?? ""}
                     type="text"
                     inputMode="numeric"
                     pattern="1[0-2][0-9]{2}"
@@ -440,6 +446,7 @@ export function ContactForm() {
                   <input
                     id="ville"
                     name="ville"
+                  defaultValue={v.ville ?? ""}
                     type="text"
                     autoComplete="address-level2"
                     required
@@ -474,6 +481,7 @@ export function ContactForm() {
                 <input
                   id="acces"
                   name="acces"
+                  defaultValue={v.acces ?? ""}
                   type="text"
                   placeholder="3e étage · code B1492 · sonnette « Rossi »"
                   className="cf-input"
@@ -486,7 +494,7 @@ export function ContactForm() {
                 id="type"
                 name="type"
                 required
-                defaultValue=""
+                defaultValue={v.type ?? ""}
                 className="cf-input cf-select"
                 aria-invalid={errs.type ? "true" : undefined}
                 aria-describedby={errs.type ? "type-error" : undefined}
@@ -512,7 +520,7 @@ export function ContactForm() {
                       name="urgence"
                       value={u.value}
                       required
-                      defaultChecked={i === 0}
+                      defaultChecked={v.urgence ? v.urgence === u.value : i === 0}
                     />
                     <span className="cf-urgence-body">
                       <span className="cf-urgence-label">{u.label}</span>
@@ -527,6 +535,7 @@ export function ContactForm() {
               <textarea
                 id="message"
                 name="message"
+                  defaultValue={v.message ?? ""}
                 rows={4}
                 placeholder="Porte claquée, marque de la serrure si connue, étage…"
                 className="cf-input cf-textarea"

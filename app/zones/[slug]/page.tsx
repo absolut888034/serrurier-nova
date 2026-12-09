@@ -177,7 +177,7 @@ export default async function ZoneDetailPage({ params }: PageParams) {
           secondary={{ label: "Être rappelé", href: "#contact" }}
           image={{
             src: "/images/v2-arrivee-immeuble.jpg",
-            alt: `Le serrurier arrive devant l'entrée d'un immeuble, en fin de journée, ${az}`,
+            alt: "Le serrurier arrive devant l'entrée d'un immeuble résidentiel, en fin de journée",
             tag: "Devis gratuit",
             caption: "Depuis l'atelier de Châtelaine",
           }}
@@ -413,7 +413,7 @@ export default async function ZoneDetailPage({ params }: PageParams) {
               Questions fréquentes <em style={accentEm}>{az}</em>
             </h2>
 
-            <div style={{ borderTop: "2px solid var(--color-navy)" }}>
+            <div>
               {detail.faqs.map((item, i) => (
                 <details key={item.q} className="faq-item" style={{ borderBottom: "1px solid var(--color-hairline-dark)" }}>
                   <summary

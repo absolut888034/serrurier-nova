@@ -15,6 +15,8 @@ export interface ContactState {
   status: "idle" | "success" | "error"
   message: string
   fieldErrors?: Partial<Record<FieldKey, string>>
+  /** Submitted values, sent back on error so the form can show them again (React resets forms after an action). */
+  values?: Record<string, string>
 }
 
 export async function submitContact(
@@ -57,6 +59,7 @@ export async function submitContact(
       status: "error",
       message: "Quelques champs sont à vérifier.",
       fieldErrors,
+      values: { nom, telephone, email, adresse, npa, ville, acces, type, urgence, message },
     }
   }
 
@@ -65,6 +68,7 @@ export async function submitContact(
 
   const sendFailed: ContactState = {
     status: "error",
+    values: fields,
     message:
       "L'envoi n'a pas fonctionné. Appelez directement le 022 557 65 59, ou écrivez sur WhatsApp au 076 475 08 81.",
   }
