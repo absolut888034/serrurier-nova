@@ -37,7 +37,7 @@ Web SEO multi-página + programmatic SEO para una cerrajería 24/7 en Vernier (c
 - **UI**: shadcn/ui solo cuando aporte; preferir componentes propios para SEO/perf
 - **Content**: datos en `content/*.json`, validados con Zod en `content/schema.ts` (ver «Contenido y portal NexaLab»)
 - **Imágenes**: `next/image` con assets locales en `public/images/`
-- **Fuentes**: `next/font` con Fraunces (Google) + Switzer (Fontshare) + Geist Mono (Google)
+- **Fuentes**: `next/font/google` con Nunito Sans + Montserrat + Spline Sans Mono
 - **Hosting**: Vercel (cuenta de Mate, el desarrollador original), conectado al repo GitHub `absolut888034/serrurier-nova` (el dueño es colaborador). Cada push a `main` despliega. Dominio en Hostinger (cuenta del dueño), DNS apuntando a Vercel
 - **Schema**: JSON-LD `LocalBusiness`, `Service`, `FAQPage`, `BreadcrumbList`. ❌ Sin `aggregateRating` ni `Review` (avis del negocio sobre sí mismo: Google no muestra estrellas y la cifra se desfasa; retirados el 09/12/2026). Las avis se muestran en la página, no en JSON-LD
 
@@ -61,13 +61,13 @@ Web SEO multi-página + programmatic SEO para una cerrajería 24/7 en Vernier (c
 --green:      #5f8a3d;  /* operational live indicator */
 ```
 
-## Tipografía
+## Tipografía (rediseño «atelier» del 09/12/2026, inspirado en mika74.fr)
 
 | Rol | Familia | Uso |
 |---|---|---|
-| Display | Fraunces (var, axes opsz + SOFT) | H1–H3, números editoriales. Italic con SOFT 70 solo para emphasis |
-| Body | Switzer | UI, párrafos, navegación |
-| Mono | Geist Mono | Teléfonos, precios, tiempos, ticker — todos con `font-variant-numeric: tabular-nums` |
+| Display | Nunito Sans (600–900) | H1–H3 en peso 800, cifras grandes. Sin itálicas |
+| Body | Montserrat (400–700) | UI, párrafos, navegación |
+| Mono | Spline Sans Mono | Teléfonos, eyebrows, ticket de tarifas — con `font-variant-numeric: tabular-nums` |
 
 ## Estructura de la web
 
@@ -169,8 +169,11 @@ Lo que sigue es el orden histórico de construcción, como referencia. Los cambi
 
 ## Decisiones de diseño cerradas
 
+- ✅ **Rediseño «atelier» (09/12/2026, aprobado por el dueño)**: home en `components/home/HomeV2.tsx` + `components/home/home.css` (clases bajo `.hv`). Fondo blanco/gris claro, navy + latón del logo, titulares Nunito Sans 800 con palabra resaltada en latón. Secciones: barra de confianza (4 puntos), servicios, puertas, método, tarifas (ticket + comparativa sin cifras), zonas (18 comunas en tuiles con punto de proximidad), avis (tarjeta Google + 10 avis en carrusel), FAQ, contacto corto `QuickContact.tsx` (modo «rappel» en `app/actions/contact.ts`). Las páginas interiores solo han heredado las fuentes; su restyling queda pendiente.
+- ✅ Fotos: set `public/images/v2-*.jpg` (nano_banana_2, puertas europeas con manilla y cilindro de perfil, nunca pomos americanos). ❌ Retirada la foto de taller/établi (el dueño: «no representa nada, muy IA»).
+
 - ❌ **NO** editorial-Swiss abstracto (Fraunces italic dominante, numeración 01/02 protagónica). Rechazado dos veces por el usuario.
-- ✅ Aesthetic: oficio premium suizo, base navy del logo + plata + brass
+- ✅ Aesthetic: oficio premium suizo, base navy del logo + brass (ver rediseño «atelier» arriba; sustituye la versión oscura Fraunces)
 - ✅ Imágenes: documental realista con **`nano_banana_2`** (Higgsfield). NUNCA `soul_location` (calidad inferior, manos deformadas).
 - ✅ Service cards: imagen 4:3 con título mayúsculas + línea brass + tag píldora + descripción (estilo de la referencia que el usuario compartió)
 - ✅ Hero: split texto + foto documental del cerrajero
