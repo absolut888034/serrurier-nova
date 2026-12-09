@@ -68,8 +68,8 @@ export function Header() {
         .hd-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 11px; font-family: var(--font-body); font-weight: 700; font-size: 14.5px; white-space: nowrap; transition: transform .15s, background .2s; }
         .hd-btn:hover { transform: translateY(-1px); }
         .hd-btn svg { width: 17px; height: 17px; flex: none; }
-        .hd-wa { background: #1faa55; color: #fff; }
-        .hd-wa:hover { background: #22bc5e; }
+        .hd-wa { background: #15803d; color: #fff; }
+        .hd-wa:hover { background: #166534; }
         .hd-call { background: var(--color-brass); color: #0e1428; font-variant-numeric: tabular-nums; }
         .hd-call:hover { background: #d6b25f; }
         @media (max-width: 1180px) { .hd-nav { display: none; } }

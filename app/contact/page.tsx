@@ -321,7 +321,7 @@ export default function ContactPage() {
                   borderRadius: 8,
                 }}
               >
-                <strong style={{ color: "var(--color-green)" }}>Aucune majoration</strong> les
+                <strong style={{ color: "#3d6b22" }}>Aucune majoration</strong> les
                 nuits, dimanches ou jours fériés. Mêmes tarifs 24h/24, 365 jours par an.
               </p>
             </div>

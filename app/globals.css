@@ -23,7 +23,7 @@
 
   /* Acentos */
   --color-brass:       #c9a24a;
-  --color-brass-deep:  #9b7a2e;
+  --color-brass-deep:  #7d6224; /* darkened from #9b7a2e: small text >= 4.5:1 on light bg */
   --color-vermillion:  #d23a1c;
   --color-vermillion-2:#b53117;
   --color-green:       #5f8a3d;
@@ -169,4 +169,10 @@ main .faq-item[open] { border-color: #d9c48f !important; box-shadow: 0 14px 30px
 main .faq-item summary { padding-top: 18px !important; padding-bottom: 18px !important; }
 main .faq-item summary:hover { padding-left: 0 !important; }
 main .faq-item summary > span:nth-child(2) { font-weight: 800 !important; }
-main .faq-item .faq-plus { color: #9b7a2e !important; }
+main .faq-item .faq-plus { color: #7d6224 !important; }
+
+/* Footer column titles are h2 (heading order) but keep their small label look */
+footer h2.ft-h { font-weight: 600 !important; letter-spacing: 0.16em !important; margin-top: 0; line-height: 1.4; }
+
+/* Decorative watermark numbers drawn via CSS so they are not read as low-contrast text */
+.wm-num::after { content: attr(data-n); }

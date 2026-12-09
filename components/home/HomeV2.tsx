@@ -9,6 +9,7 @@ import { ZONES } from "@/content/zones"
 import { CONTACT, GOOGLE_PROFILE, faqSchema } from "@/lib/schema"
 import { QuickContact } from "./QuickContact"
 import { PhoneIcon, WaIcon } from "@/components/v2/icons"
+import { GMini, GoogleWordmark, Stars } from "@/components/v2/GoogleMarks"
 
 const TEL = `tel:${CONTACT.phone}`
 
@@ -279,13 +280,11 @@ export function HomeV2() {
               </h2>
             </div>
             <div className="gcard">
-              <div className="g-logo" aria-hidden="true">
-                <span style={{ color: "#4285F4" }}>G</span><span style={{ color: "#EA4335" }}>o</span><span style={{ color: "#FBBC05" }}>o</span><span style={{ color: "#4285F4" }}>g</span><span style={{ color: "#34A853" }}>l</span><span style={{ color: "#EA4335" }}>e</span>
-              </div>
+              <GoogleWordmark className="g-logo" />
               <div className="g-score">
                 <b>{GOOGLE_PROFILE.ratingDisplay}</b>
                 <div>
-                  <span className="g-stars" aria-hidden="true">★★★★★</span>
+                  <Stars className="g-stars" />
                   <small>{GOOGLE_PROFILE.count} avis sur Google</small>
                 </div>
               </div>
@@ -305,9 +304,9 @@ export function HomeV2() {
                         <b>{r.author}</b>
                         <small>{r.date}</small>
                       </div>
-                      <span className="g-mini" aria-hidden="true">G</span>
+                      <GMini className="g-mini" />
                     </div>
-                    <div className="stars" aria-label={`${r.rating} sur 5`}>{"★".repeat(r.rating)}</div>
+                    <Stars n={r.rating} className="stars" label={`${r.rating} sur 5`} />
                     <blockquote>{r.body}</blockquote>
                   </figure>
                 ))}

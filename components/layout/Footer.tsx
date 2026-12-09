@@ -93,7 +93,8 @@ export function Footer() {
 
           {/* Contact col */}
           <div>
-            <h4
+            <h2
+              className="ft-h"
               style={{
                 fontFamily: "var(--font-body)",
                 fontSize: "0.68rem",
@@ -105,7 +106,7 @@ export function Footer() {
               }}
             >
               Contact
-            </h4>
+            </h2>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
               <li>
                 <a
@@ -154,7 +155,8 @@ export function Footer() {
 
           {/* Services col */}
           <div>
-            <h4
+            <h2
+              className="ft-h"
               style={{
                 fontFamily: "var(--font-body)",
                 fontSize: "0.68rem",
@@ -166,7 +168,7 @@ export function Footer() {
               }}
             >
               Services
-            </h4>
+            </h2>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "0.55rem" }}>
               {SERVICES_LINKS.map((s) => (
                 <li key={s.href}>
@@ -184,7 +186,8 @@ export function Footer() {
 
           {/* Zones col */}
           <div>
-            <h4
+            <h2
+              className="ft-h"
               style={{
                 fontFamily: "var(--font-body)",
                 fontSize: "0.68rem",
@@ -196,7 +199,7 @@ export function Footer() {
               }}
             >
               Zones
-            </h4>
+            </h2>
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "0.55rem" }}>
               {ZONES_LINKS.map((z) => (
                 <li key={z.href}>

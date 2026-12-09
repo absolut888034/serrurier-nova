@@ -197,6 +197,8 @@ export default function AProposPage() {
                 >
                   <span
                     aria-hidden="true"
+                    className="wm-num"
+                    data-n={String(i + 1).padStart(2, "0")}
                     style={{
                       position: "absolute",
                       top: "0.4rem",
@@ -212,7 +214,6 @@ export default function AProposPage() {
                       letterSpacing: "-0.04em",
                     }}
                   >
-                    {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3
                     style={{
