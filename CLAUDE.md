@@ -8,11 +8,11 @@ Web SEO multi-página + programmatic SEO para una cerrajería 24/7 en Vernier (c
 - **El dueño trabaja desde claude.ai/code (sesiones en la nube), no en local, y no toca GitHub.** Flujo: haces el cambio → `npm run build` debe pasar → commit y push de tu rama. **Publicación automática**: el workflow `.github/workflows/auto-publish.yml` compila cada rama empujada y, si compila, la fusiona en `main` (Vercel publica en www.serruriernova.ch). Dile en una frase, en su idioma, que el cambio estará en línea en unos 3 minutos. **No** le pidas que pulse Create PR ni que vaya a GitHub.
 - Como todo lo que empujas se publica, confirma con él antes de cambios grandes (explica el plan primero) y nunca empujes trabajo a medias.
 - Vercel (plan Hobby) despliega commits de colaboradores solo porque el repo es **público**. No lo hagas privado. Nunca subas claves ni datos privados al repo: los secretos van en las variables de entorno de Vercel.
-- **Publicar = merge/push a `main`.** No uses `npx vercel --prod`.
+- **Publicar = merge/push a `main`.** Nunca `npx vercel --prod` (ni tú ni el dueño): publica código que no está en git y el siguiente push lo borra. Pasó el 27/11/2026 (auditoría SEO desplegada por CLI desde una copia local); se recuperó desde Vercel el 09/12/2026. El brief de esa auditoría está en `docs/audits/`.
 - Antes de dar el cambio por terminado: `npm run build` debe pasar sin errores.
 - Haz commits pequeños con mensajes claros. Si trabajas en local, `git pull` al empezar.
 - Para deshacer: `git revert` del commit en tu rama y push (se publica solo). En urgencia, Mate puede usar Instant Rollback en Vercel.
-- El formulario de contacto envía con Resend si existe `RESEND_API_KEY` en Vercel (cuenta Resend creada con serruriernova@gmail.com, sin dominio verificado → solo puede enviar a esa dirección).
+- El formulario de contacto envía con Resend; sin `RESEND_API_KEY` en Vercel muestra un error con el teléfono (antes decía «Merci» y perdía el mensaje) (cuenta Resend creada con serruriernova@gmail.com, sin dominio verificado → solo puede enviar a esa dirección).
 - **URL base canónica: `https://www.serruriernova.ch`** en metadata, sitemap, robots, JSON-LD y OG. Nunca reintroducir `serruriernovageneve.ch` en el código (en 2026 eso desindexó el sitio en Google).
 
 ## El negocio
@@ -26,7 +26,7 @@ Web SEO multi-página + programmatic SEO para una cerrajería 24/7 en Vernier (c
 | WhatsApp / móvil | +41 76 475 08 81 |
 | Email | serruriernova@gmail.com |
 | Disponibilidad | 24h/24 — 7j/7 |
-| Google Business | 5,0 ★ · 8 avis · « Ouvert 24h/24 » |
+| Google Business | 4,9 ★ · 36 avis (09/12/2026) · « Ouvert 24h/24 ». La nota y el número se cambian solo en `GOOGLE_PROFILE` (`lib/schema.ts`) |
 | Idioma web | **Solo francés (Suisse romande)** — no español, no inglés |
 
 ## Stack técnico
