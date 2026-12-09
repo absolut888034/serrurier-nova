@@ -6,12 +6,11 @@ import { SERVICES } from "@/content/services"
 import { METHOD_STEPS } from "@/content/methode"
 import { FAQ_ITEMS } from "@/content/faq"
 import { REVIEWS } from "@/content/avis"
-import { ZONES, ZONE_REGIONS } from "@/content/zones"
+import { ZONES } from "@/content/zones"
 import { CONTACT, GOOGLE_PROFILE, faqSchema } from "@/lib/schema"
-import { ContactForm } from "@/components/sections/ContactForm"
+import { QuickContact } from "./QuickContact"
 
 const TEL = `tel:${CONTACT.phone}`
-const ZONE_NAME = Object.fromEntries(ZONES.map((z) => [z.slug, z.shortName ?? z.name]))
 
 function PhoneIcon() {
   return (
@@ -31,12 +30,15 @@ function WaIcon() {
 
 const ALL_DOORS = ["Appartement", "Maison", "Garage", "Cave", "Portail", "Boîte aux lettres", "Local commercial", "Bureau"]
 
-const PRICE_RULES = [
-  { k: "01 · Devis", t: "Gratuit et sans engagement", v: "Au téléphone ou par écrit (SMS, WhatsApp, e-mail). Vous décidez ensuite si nous venons." },
-  { k: "02 · Prix", t: "Annoncé avant de partir", v: "Vous connaissez le prix, déplacement compris, avant que l'artisan se mette en route." },
-  { k: "03 · Nuit", t: "Même tarif 24h/24", v: "Pas de majoration la nuit, le week-end ni les jours fériés." },
-  { k: "04 · Paiement", t: "Carte, TWINT, espèces", v: "Ou sur facture. Facture détaillée remise sur place, utile pour l'assurance." },
+const COMPARE = [
+  { k: "Devis", nova: "Gratuit, sans engagement", them: "Souvent payant ou flou" },
+  { k: "Prix", nova: "Annoncé avant de partir", them: "Découvert sur place" },
+  { k: "Nuit et week-end", nova: "Même tarif", them: "Majoré" },
+  { k: "Interlocuteur", nova: "L'artisan lui-même", them: "Une centrale d'appel" },
+  { k: "Facture", nova: "Détaillée, remise sur place", them: "Pas toujours" },
 ]
+
+const PROX_LABEL = { immediate: "Voisinage de l'atelier", near: "Proche de Vernier", canton: "Reste du canton" } as const
 
 const TRUST_CHECKS = [
   { k: "Le prix avant le déplacement", v: "Annoncé au téléphone, déplacement compris, et identique la nuit et le week-end." },
@@ -54,7 +56,9 @@ const initials = (name: string) =>
     .toUpperCase()
 
 export function HomeV2() {
-  const reviews = REVIEWS.filter((r) => r.body.length > 60).slice(0, 6)
+  const half = Math.ceil(REVIEWS.length / 2)
+  const rowA = REVIEWS.slice(0, half)
+  const rowB = REVIEWS.slice(half)
 
   return (
     <div className="hv">
@@ -115,11 +119,10 @@ export function HomeV2() {
 
       <div className="trust">
         <ul className="wrap">
-          <li>Devis gratuit</li>
-          <li>Prix annoncé avant de partir</li>
-          <li>Même tarif la nuit et le week-end</li>
-          <li>Carte · TWINT · espèces</li>
-          <li>Artisan indépendant depuis 2014</li>
+          <li><span aria-hidden="true">✎</span><div><b>Devis gratuit</b><small>sans engagement</small></div></li>
+          <li><span aria-hidden="true">✓</span><div><b>Prix annoncé</b><small>avant de partir</small></div></li>
+          <li><span aria-hidden="true">☾</span><div><b>Même tarif</b><small>nuit, week-end, fériés</small></div></li>
+          <li><span aria-hidden="true">▣</span><div><b>Carte · TWINT</b><small>espèces ou facture</small></div></li>
         </ul>
       </div>
 
@@ -202,93 +205,131 @@ export function HomeV2() {
             </h2>
             <p className="sub">À Genève, certaines plateformes annoncent un prix bas puis facturent bien plus sur place. Chez nous, c&apos;est l&apos;inverse.</p>
           </div>
-          <div className="prices">
-            {PRICE_RULES.map((p) => (
-              <div key={p.k} className="price">
-                <div className="k">{p.k}</div>
-                <h3>{p.t}</h3>
-                <p>{p.v}</p>
+          <div className="tarif-grid">
+            <div className="ticket" aria-label="Notre engagement prix">
+              <div className="ticket-top">
+                <span>Votre appel</span>
+                <span>24h/24</span>
               </div>
-            ))}
-          </div>
-          <div className="center">
-            <Link href="/tarifs" className="btn btn-navy">Comment nous fixons le prix →</Link>
+              <ul>
+                <li><span>Devis</span><b>Gratuit</b></li>
+                <li><span>Prix de l&apos;intervention</span><b>Annoncé au tél.</b></li>
+                <li><span>Déplacement</span><b>Compris dans le prix</b></li>
+                <li><span>Majoration nuit / week-end</span><b>Aucune</b></li>
+                <li><span>Paiement</span><b>Carte · TWINT · espèces</b></li>
+              </ul>
+              <div className="ticket-total"><span>Surprise sur la facture</span><b>0</b></div>
+              <a href={TEL} className="btn btn-brass" style={{ width: "100%" }}><PhoneIcon /> Demander le prix</a>
+            </div>
+            <div className="compare">
+              <div className="compare-row compare-head">
+                <span />
+                <span className="c-nova">Serrurier Nova</span>
+                <span className="c-them">Plateforme opaque</span>
+              </div>
+              {COMPARE.map((c) => (
+                <div key={c.k} className="compare-row">
+                  <span className="c-k">{c.k}</span>
+                  <span className="c-nova"><i aria-hidden="true">✓</i>{c.nova}</span>
+                  <span className="c-them"><i aria-hidden="true">✕</i>{c.them}</span>
+                </div>
+              ))}
+              <Link href="/tarifs" className="compare-link">Comment nous fixons le prix →</Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ─── 04 ZONES ─── */}
       <section className="sec bg2" id="zones" aria-labelledby="zones-title">
-        <div className="wrap">
-          <div className="head">
+        <div className="wrap zones2">
+          <div className="zones-side">
             <div className="eyebrow2"><b>04</b> Zones desservies</div>
             <h2 className="t" id="zones-title">
               Tout le <span className="hl">canton de Genève</span>
             </h2>
-            <p className="sub">Depuis notre atelier de Châtelaine, de jour comme de nuit. Le délai vous est annoncé au téléphone, avec le prix.</p>
-          </div>
-          <div className="zone-grid">
-            <div className="regions">
-              {ZONE_REGIONS.map((r) => (
-                <div key={r.title} className="region">
-                  <h3>{r.title}</h3>
-                  <ul>
-                    {r.communes.map((c) => (
-                      <li key={c.slug}>
-                        <Link href={`/zones/${c.slug}`}>{ZONE_NAME[c.slug] ?? c.slug}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            <p className="sub" style={{ margin: "16px 0 0" }}>
+              Depuis notre atelier de Châtelaine, de jour comme de nuit. Le délai vous est annoncé au téléphone, avec le prix.
+            </p>
+            <ul className="legend" aria-label="Légende">
+              {(Object.keys(PROX_LABEL) as (keyof typeof PROX_LABEL)[]).map((k) => (
+                <li key={k}><i className={`dot ${k}`} aria-hidden="true" />{PROX_LABEL[k]}</li>
               ))}
-            </div>
-            <aside className="base" aria-label="Notre atelier">
-              <div style={{ position: "relative", aspectRatio: "4 / 3", borderRadius: 12, overflow: "hidden" }}>
-                <Image src="/images/v2-camionnette.jpg" alt="Camionnette d'intervention du serrurier dans une rue du canton de Genève" fill sizes="(min-width: 980px) 30vw, 100vw" style={{ objectFit: "cover" }} />
+            </ul>
+            <div className="base-mini">
+              <div>
+                <b>Atelier · 1219 Vernier</b>
+                <span>Chemin De-Maisonneuve 12D · 24h/24, 7j/7</span>
+                <a href={GOOGLE_PROFILE.url} target="_blank" rel="noopener">Itinéraire →</a>
               </div>
-              <h3>L&apos;atelier, à Vernier</h3>
-              <div className="line">📍 Chemin De-Maisonneuve 12D, 1219 Vernier</div>
-              <div className="line">🕑 24h/24 · 7j/7, jours fériés compris</div>
-              <a href={GOOGLE_PROFILE.url} target="_blank" rel="noopener" className="btn btn-brass">Itinéraire →</a>
-            </aside>
+            </div>
           </div>
-          <div className="center">
-            <Link href="/zones" className="btn btn-line">Toutes les communes →</Link>
+          <div className="zones-main">
+            <ul className="towns">
+              {[...ZONES].sort((a, b) => a.order - b.order).map((z) => (
+                <li key={z.slug}>
+                  <Link href={`/zones/${z.slug}`} className="town">
+                    <i className={`dot ${z.proximity}`} aria-hidden="true" />
+                    <span>{z.shortName ?? z.name}</span>
+                    <em aria-hidden="true">→</em>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="towns-foot">
+              <span>Votre commune n&apos;est pas dans la liste ? Nous couvrons tout le canton : appelez.</span>
+              <Link href="/zones" className="btn btn-line">Toutes les zones →</Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ─── 05 AVIS ─── */}
-      <section className="sec" id="avis" aria-labelledby="avis-title">
+      <section className="sec avis2" id="avis" aria-labelledby="avis-title">
         <div className="wrap">
-          <div className="head">
-            <div className="eyebrow2"><b>05</b> Avis clients</div>
-            <h2 className="t" id="avis-title">
-              Ce qu&apos;en disent <span className="hl">nos clients</span>
-            </h2>
-            <div className="rev-head">
-              <span className="rev-score">{GOOGLE_PROFILE.ratingDisplay}</span>
-              <span className="rev-stars" aria-hidden="true">★★★★★</span>
-              <a href={GOOGLE_PROFILE.url} target="_blank" rel="noopener" className="prose" style={{ fontWeight: 600, color: "var(--h-navy)" }}>
-                {GOOGLE_PROFILE.count} avis sur Google →
-              </a>
+          <div className="avis-top">
+            <div>
+              <div className="eyebrow2"><b>05</b> Avis clients</div>
+              <h2 className="t" id="avis-title">
+                Ce qu&apos;en disent <span className="hl">nos clients</span>
+              </h2>
+            </div>
+            <div className="gcard">
+              <div className="g-logo" aria-hidden="true">
+                <span style={{ color: "#4285F4" }}>G</span><span style={{ color: "#EA4335" }}>o</span><span style={{ color: "#FBBC05" }}>o</span><span style={{ color: "#4285F4" }}>g</span><span style={{ color: "#34A853" }}>l</span><span style={{ color: "#EA4335" }}>e</span>
+              </div>
+              <div className="g-score">
+                <b>{GOOGLE_PROFILE.ratingDisplay}</b>
+                <div>
+                  <span className="g-stars" aria-hidden="true">★★★★★</span>
+                  <small>{GOOGLE_PROFILE.count} avis sur Google</small>
+                </div>
+              </div>
+              <a href={GOOGLE_PROFILE.url} target="_blank" rel="noopener" className="btn btn-navy">Lire tous les avis</a>
             </div>
           </div>
-          <div className="reviews">
-            {reviews.map((r) => (
-              <figure key={r.author + r.date} className="review" style={{ margin: 0 }}>
-                <div className="stars" aria-label={`${r.rating} sur 5`}>{"★".repeat(r.rating)}</div>
-                <blockquote>« {r.body} »</blockquote>
-                <figcaption className="who">
-                  <span className="av" aria-hidden="true">{initials(r.author)}</span>
-                  <span>
-                    {r.author}
-                    <small>Avis Google · {r.date}</small>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+        </div>
+        <div className="marquee" aria-label="Avis Google">
+          {[rowA, rowB].map((row, i) => (
+            <div key={i} className={`mq-row${i ? " rev" : ""}`}>
+              <div className="mq-track">
+                {[...row, ...row].map((r, j) => (
+                  <figure key={`${r.author}-${j}`} className="mq-card" aria-hidden={j >= row.length ? true : undefined}>
+                    <div className="mq-head">
+                      <span className="av" aria-hidden="true">{initials(r.author)}</span>
+                      <div>
+                        <b>{r.author}</b>
+                        <small>{r.date}</small>
+                      </div>
+                      <span className="g-mini" aria-hidden="true">G</span>
+                    </div>
+                    <div className="stars" aria-label={`${r.rating} sur 5`}>{"★".repeat(r.rating)}</div>
+                    <blockquote>{r.body}</blockquote>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -343,7 +384,7 @@ export function HomeV2() {
       <section className="sec" aria-labelledby="artisan-title">
         <div className="wrap artisan">
           <div className="photo">
-            <Image src="/images/v2-atelier.jpg" alt="Établi de l'atelier de serrurerie à Vernier : clés, cylindres et machine à reproduire les clés" fill sizes="(min-width: 980px) 50vw, 100vw" style={{ objectFit: "cover" }} />
+            <Image src="/images/v2-camionnette.jpg" alt="Camionnette d'intervention équipée, portes ouvertes, garée dans une rue résidentielle du canton de Genève" fill sizes="(min-width: 980px) 50vw, 100vw" style={{ objectFit: "cover" }} />
           </div>
           <div>
             <div className="eyebrow2"><b>07</b> L&apos;artisan</div>
@@ -387,7 +428,7 @@ export function HomeV2() {
         </div>
       </section>
 
-      <ContactForm />
+      <QuickContact />
 
       {/* ─── CTA ─── */}
       <section className="cta-band" aria-labelledby="cta-title">

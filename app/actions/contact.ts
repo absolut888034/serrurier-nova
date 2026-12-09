@@ -32,6 +32,8 @@ export async function submitContact(
   const urgence = String(formData.get("urgence") ?? "").trim()
   const message = String(formData.get("message") ?? "").trim()
   const honeypot = String(formData.get("website") ?? "").trim()
+  // Short "call me back" form (home page): address and urgency are asked on the phone.
+  const rappel = formData.get("mode") === "rappel"
 
   if (honeypot) {
     return { status: "success", message: "Merci, votre demande a bien été envoyée." }
@@ -43,12 +45,12 @@ export async function submitContact(
     fieldErrors.telephone = "Numéro de téléphone invalide."
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     fieldErrors.email = "Email invalide."
-  if (adresse.length < 4) fieldErrors.adresse = "Indiquez la rue et le numéro."
-  if (!/^1[0-2][0-9]{2}$/.test(npa))
+  if (!rappel && adresse.length < 4) fieldErrors.adresse = "Indiquez la rue et le numéro."
+  if (!rappel && !/^1[0-2][0-9]{2}$/.test(npa))
     fieldErrors.npa = "NPA genevois (1200–1299)."
   if (ville.length < 2) fieldErrors.ville = "Indiquez la commune."
   if (!type) fieldErrors.type = "Choisissez un type d'intervention."
-  if (!urgence) fieldErrors.urgence = "Précisez le niveau d'urgence."
+  if (!rappel && !urgence) fieldErrors.urgence = "Précisez le niveau d'urgence."
 
   if (Object.keys(fieldErrors).length > 0) {
     return {
@@ -81,10 +83,10 @@ export async function submitContact(
     `Nom : ${nom}`,
     `Téléphone : ${telephone}`,
     `Email : ${email || "—"}`,
-    `Adresse : ${adresse}, ${npa} ${ville}`,
+    rappel ? `Commune : ${ville} (demande de rappel — adresse à demander)` : `Adresse : ${adresse}, ${npa} ${ville}`,
     `Accès / étage : ${acces || "—"}`,
     `Type d'intervention : ${type}`,
-    `Urgence : ${urgence}`,
+    `Urgence : ${urgence || "—"}`,
     "",
     "Message :",
     message || "—",
@@ -97,7 +99,7 @@ export async function submitContact(
         from: "Site Serrurier Nova <onboarding@resend.dev>",
         to: [process.env.CONTACT_TO_EMAIL || "serruriernova@gmail.com"],
         reply_to: email || undefined,
-        subject: `Nouvelle demande du site — ${type} — ${nom} (${ville})`,
+        subject: `${rappel ? "Rappel demandé" : "Nouvelle demande du site"} — ${type} — ${nom} (${ville})`,
         text: lines.join("\n"),
       }),
     })
