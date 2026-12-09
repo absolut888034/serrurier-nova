@@ -8,7 +8,7 @@ Web SEO multi-página + programmatic SEO para una cerrajería 24/7 en Vernier (c
 - **El dueño trabaja desde claude.ai/code (sesiones en la nube), no en local, y no toca GitHub.** Flujo: haces el cambio → `npm run build` debe pasar → commit y push de tu rama. **Publicación automática**: el workflow `.github/workflows/auto-publish.yml` compila cada rama empujada y, si compila, la fusiona en `main` (Vercel publica en www.serruriernova.ch). Dile en una frase, en su idioma, que el cambio estará en línea en unos 3 minutos. **No** le pidas que pulse Create PR ni que vaya a GitHub.
 - Como todo lo que empujas se publica, confirma con él antes de cambios grandes (explica el plan primero) y nunca empujes trabajo a medias.
 - Vercel (plan Hobby) despliega commits de colaboradores solo porque el repo es **público**. No lo hagas privado. Nunca subas claves ni datos privados al repo: los secretos van en las variables de entorno de Vercel.
-- **Publicar = merge/push a `main`.** Nunca `npx vercel --prod` (ni tú ni el dueño): publica código que no está en git y el siguiente push lo borra. Pasó el 27/11/2026 (auditoría SEO desplegada por CLI desde una copia local); se recuperó desde Vercel el 09/12/2026. El brief de esa auditoría está en `docs/audits/`.
+- **Publicar = merge/push a `main`.** Nunca `npx vercel --prod` (ni tú ni el dueño): publica código que no está en git y el siguiente push lo borra. Pasó el 27/11/2026 (auditoría SEO desplegada por CLI desde una copia local); se recuperó desde Vercel el 09/12/2026. El brief de esa auditoría no está en el repo (datos privados; repo público).
 - Antes de dar el cambio por terminado: `npm run build` debe pasar sin errores.
 - Haz commits pequeños con mensajes claros. Si trabajas en local, `git pull` al empezar.
 - Para deshacer: `git revert` del commit en tu rama y push (se publica solo). En urgencia, Mate puede usar Instant Rollback en Vercel.
@@ -21,7 +21,7 @@ Web SEO multi-página + programmatic SEO para una cerrajería 24/7 en Vernier (c
 |---|---|
 | Nombre comercial | Serrurier Nova Genève |
 | Fundación | 2014 |
-| Base | Chem. De-Maisonneuve 12D, 1219 Châtelaine (Vernier) |
+| Base | Chemin De-Maisonneuve 12D, 1219 Vernier (quartier Châtelaine) — usar «1219 Vernier» en todas partes, como la ficha Google |
 | Teléfono principal | +41 22 557 65 59 |
 | WhatsApp / móvil | +41 76 475 08 81 |
 | Email | serruriernova@gmail.com |
@@ -77,7 +77,8 @@ Web SEO multi-página + programmatic SEO para una cerrajería 24/7 en Vernier (c
 /services/[slug]                     Página de servicio (10)
 /zones/                              Hub de zonas
 /zones/[slug]                        Página de comuna (12 → 45)
-/services/[slug]-a-[zone]            Matriz servicio × zona (top combos)
+/services/[slug]-a-[zone]            ❌ RETIRADA (27.11.2026): 301 → /zones/[zone]#[servicio] en next.config.ts. No recrear.
+/tarifs                              Cómo se fija el precio (sin cifras hasta que Mate las valide)
 /blog/                               Hub blog
 /blog/[slug]                         Artículo blog (10 inicial)
 /tarifs                              Tabla de precios (diferenciador)
@@ -99,7 +100,7 @@ El cerrajero ofrece únicamente estos tres servicios:
 
 ## Comunas
 
-La lista real está en `content/zones.ts` (+ textos en `content/zones-detail.json`, con el slug en `id`). Para añadir una comuna: entrada en ambos archivos con `proximity` correcta. Objetivo a largo plazo: las 45 comunas del cantón.
+La lista real está en `content/zones.ts` (+ textos en `content/zones-detail.json`, con el slug en `id`). Para añadir una comuna: entrada en ambos archivos con `proximity` correcta. Cada comuna con texto propio (habitat, quartiers, accès, cas typiques): nunca texto plantilla con el nombre cambiado (parecido 5-gramas < 25 %). Objetivo a largo plazo: las 45 comunas del cantón.
 
 ## Blog inicial (10 artículos prioritarios)
 
@@ -174,6 +175,13 @@ Lo que sigue es el orden histórico de construcción, como referencia. Los cambi
 - ✅ Ticker animado de últimas intervenciones (al usuario le gusta)
 - ✅ Logo del cliente en header + footer (escudo navy 60px alto)
 - ✅ Status bar superior con hora live Ginebra + estado operacional
+
+### Auditoría SEO 27.11.2026 — decisiones de Mate
+
+- Servicios reales: **solo** ouverture de porte, changement de serrure/cylindre, dépannage après effraction.
+- Confirmado: 24h/24 **sin majoration** nuit/week-end/férié · precio anunciado antes de desplazarse · pago carte/TWINT/espèces/facture · **habla inglés**.
+- NO confirmado (no escribir): trabajo con régies, certificaciones, seguro RC, garantías de piezas, plazos tipo «sous 48 h», estadísticas («9 cas sur 10»), nombre del artesano.
+- Sin página para Satigny, Confignon ni Pays de Gex.
 
 ## Reglas de contenido fuertes (no romper)
 
