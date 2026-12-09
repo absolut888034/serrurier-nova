@@ -40,7 +40,7 @@ const CHANNELS = [
     k: "WhatsApp · SMS",
     sub: "Pour envoyer des photos · 24h/24",
     value: "076 475 08 81",
-    href: "tel:+41764750881",
+    href: CONTACT.whatsapp,
     badge: "Avec photos",
     badgeColor: "var(--color-brass-deep)",
     pulse: "green" as const,

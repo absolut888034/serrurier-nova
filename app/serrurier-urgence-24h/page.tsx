@@ -12,7 +12,7 @@ import { ContactForm } from "@/components/sections/ContactForm"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
 import { ZONES, proximityLabel, proximityColor } from "@/content/zones"
-import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT } from "@/lib/schema"
+import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT, GOOGLE_PROFILE } from "@/lib/schema"
 
 export const metadata: Metadata = {
   title: { absolute: "Serrurier urgence Genève · 24h/24, 7j/7 | Nova" },
@@ -343,7 +343,7 @@ export default function SerrurierUrgencePage() {
                     margin: "0.5rem 0 0",
                   }}
                 >
-                  Répondu par le serrurier · ★ 5,0 sur Google · Devis et délai annoncés avant déplacement
+                  Répondu par le serrurier · ★ {GOOGLE_PROFILE.ratingDisplay} sur Google · Devis et délai annoncés avant déplacement
                 </p>
               </div>
 

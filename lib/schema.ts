@@ -13,9 +13,9 @@ const EMAIL = "serruriernova@gmail.com"
  *  Update `count` here when the profile gains reviews (shown in UI + JSON-LD). */
 export const GOOGLE_PROFILE = {
   url: "https://www.google.com/maps?cid=11879900429991715778",
-  rating: 5.0,
-  ratingDisplay: "5,0",
-  count: 33,
+  rating: 4.9,
+  ratingDisplay: "4,9",
+  count: 36, // profil Google au 09.12.2026
 } as const
 
 export function localBusinessSchema() {
@@ -277,4 +277,6 @@ export const CONTACT = {
   phone: PHONE,
   phoneDisplay: PHONE_DISPLAY,
   email: EMAIL,
+  /** WhatsApp sur le mobile 076 475 08 81 (ouvre l'app, pas un appel). */
+  whatsapp: "https://wa.me/41764750881",
 }

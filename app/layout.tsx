@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Fraunces, Geist_Mono, Inter_Tight } from "next/font/google"
 import "./globals.css"
 import { localBusinessSchema, GOOGLE_PROFILE } from "@/lib/schema"
+import { MobileCallBar } from "@/components/layout/MobileCallBar"
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -26,10 +27,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.serruriernova.ch"),
   title: {
-    default: "Serrurier Genève · 24h/24 · 7j/7 — Nova ★ 5,0",
+    default: `Serrurier Genève · 24h/24 · 7j/7 — Nova ★ ${GOOGLE_PROFILE.ratingDisplay}`,
     template: "%s | Serrurier Nova",
   },
-  description: `Serrurier à Genève 24h/24 : prix annoncé avant le déplacement, sans majoration la nuit. Artisan local à Vernier, ${GOOGLE_PROFILE.count} avis 5★. ☎ 022 557 65 59`,
+  description: `Serrurier à Genève 24h/24 : prix annoncé avant le déplacement, sans majoration la nuit. Artisan local à Vernier, ${GOOGLE_PROFILE.count} avis Google, ★ ${GOOGLE_PROFILE.ratingDisplay}. ☎ 022 557 65 59`,
   keywords: [
     "serrurier Genève",
     "serrurier urgence Genève",
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "Serrurier Nova Genève",
     title: "Serrurier Genève · 24h/24 · 7j/7",
     description:
-      "Serrurier à Genève, 24h/24 et 7j/7 dans tout le canton. ★ 5,0 sur Google. Devis annoncé avant déplacement.",
+      `Serrurier à Genève, 24h/24 et 7j/7 dans tout le canton. ★ ${GOOGLE_PROFILE.ratingDisplay} sur Google. Devis annoncé avant déplacement.`,
     images: [
       {
         url: "/images/hero-locksmith.png",
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Serrurier Genève · 24h/24 — Nova",
-    description: "Serrurier joignable directement 24h/24 dans tout le canton. ★ 5,0 sur Google.",
+    description: `Serrurier joignable directement 24h/24 dans tout le canton. ★ ${GOOGLE_PROFILE.ratingDisplay} sur Google.`,
   },
   robots: {
     index: true,
@@ -106,6 +107,7 @@ export default function RootLayout({
           Aller au contenu principal
         </a>
         {children}
+        <MobileCallBar />
       </body>
     </html>
   )

@@ -1,11 +1,12 @@
 import Image from "next/image"
 import Link from "next/link"
 import { LiveDot } from "@/components/ui/LiveDot"
+import { GOOGLE_PROFILE } from "@/lib/schema"
 
 const STATS = [
   { k: "Disponibilité", v: "24", unit: "h/24" },
   { k: "Semaine", v: "7", unit: "j/7" },
-  { k: "Note Google", v: "5,0", unit: "/5" },
+  { k: "Note Google", v: GOOGLE_PROFILE.ratingDisplay, unit: "/5" },
   { k: "Communes", v: "45", unit: "/45" },
 ] as const
 

@@ -230,7 +230,7 @@ export function ContactForm() {
             <div style={{ height: 1, background: "rgba(212, 216, 226, 0.18)", position: "relative" }} />
 
             <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "0.95rem" }}>
-              <ChannelRow label="WhatsApp · SMS" value="076 475 08 81" href="tel:+41764750881" />
+              <ChannelRow label="WhatsApp · SMS" value="076 475 08 81" href={CONTACT.whatsapp} />
               <ChannelRow label="Email" value={CONTACT.email} href={`mailto:${CONTACT.email}`} />
               <ChannelRow label="Zone" value="Tout le canton de Genève" />
               <ChannelRow label="Délai" value="Annoncé au téléphone" />

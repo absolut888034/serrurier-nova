@@ -66,7 +66,7 @@ export function Avis() {
             }}
           >
             <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass)", opacity: 0.7 }} />
-            <span>Avis · 5,0 ★ sur Google</span>
+            <span>Avis · {GOOGLE_PROFILE.ratingDisplay} ★ sur Google</span>
             <span aria-hidden="true" style={{ width: 28, height: 1, background: "var(--color-brass)", opacity: 0.7 }} />
           </div>
 
@@ -119,7 +119,7 @@ export function Avis() {
                 letterSpacing: "-0.02em",
               }}
             >
-              5,0
+              {GOOGLE_PROFILE.ratingDisplay}
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.2rem" }}>
               <span

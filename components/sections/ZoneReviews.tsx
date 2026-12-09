@@ -96,7 +96,7 @@ export function ZoneReviews({ zoneName, seed = 0 }: ZoneReviewsProps) {
               whiteSpace: "nowrap",
             }}
           >
-            <span style={{ color: "var(--color-brass)", fontSize: "0.95rem" }}>★ 5,0</span>
+            <span style={{ color: "var(--color-brass)", fontSize: "0.95rem" }}>★ {GOOGLE_PROFILE.ratingDisplay}</span>
             <span>· {GOOGLE_PROFILE.count} avis Google →</span>
           </a>
         </div>
@@ -111,7 +111,7 @@ export function ZoneReviews({ zoneName, seed = 0 }: ZoneReviewsProps) {
             maxWidth: "60ch",
           }}
         >
-          Note parfaite de {GOOGLE_PROFILE.ratingDisplay} ★ sur {GOOGLE_PROFILE.count} avis Google vérifiés — le même artisan
+          Note de {GOOGLE_PROFILE.ratingDisplay} ★ sur {GOOGLE_PROFILE.count} avis Google vérifiés — le même artisan
           intervient {zoneName.startsWith("Le ") ? `au ${zoneName.slice(3)}` : `à ${zoneName}`} et dans tout le canton.
         </p>
 

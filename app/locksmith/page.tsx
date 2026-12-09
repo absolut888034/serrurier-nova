@@ -10,7 +10,7 @@ import { LiveDot } from "@/components/ui/LiveDot"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
 import { ZONES, proximityColor } from "@/content/zones"
-import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT } from "@/lib/schema"
+import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT, GOOGLE_PROFILE } from "@/lib/schema"
 
 export const metadata: Metadata = {
   title: { absolute: "Locksmith Geneva 24/7 · English-speaking | Nova" },
@@ -332,7 +332,7 @@ export default function LocksmithEnglishPage() {
                     margin: "0.4rem 0 0",
                   }}
                 >
-                  ★ 5.0 on Google · 30-min average response · Price quoted before travel
+                  ★ {GOOGLE_PROFILE.rating.toFixed(1)} on Google · Price and arrival time confirmed by phone
                 </p>
               </div>
 
