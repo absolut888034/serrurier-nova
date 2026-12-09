@@ -5,7 +5,7 @@
     "shortTitle": "Ouverture",
     "shortSub": "de porte",
     "tag": "Urgence",
-    "description": "Porte claquée, clés oubliées, serrure bloquée. Ouverture fine et sans destruction dans 9 cas sur 10.",
+    "description": "Porte claquée, clés oubliées, serrure bloquée. Ouverture fine, sans abîmer la serrure chaque fois que c'est possible.",
     "image": "/images/svc-ouverture.png"
   },
   {
@@ -23,7 +23,7 @@
     "shortTitle": "Après",
     "shortSub": "effraction",
     "tag": "Urgence",
-    "description": "Sécurisation immédiate, constat photographique pour l'assurance, devis de remise en état. Mise en sécurité le soir même.",
+    "description": "Sécurisation immédiate, constat photographique pour l'assurance, devis de remise en état. La porte ferme de nouveau à la fin de l'intervention.",
     "image": "/images/svc-effraction.png"
   }
 ]

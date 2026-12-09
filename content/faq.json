@@ -15,19 +15,14 @@
     "a": "Visa, Mastercard, American Express, TWINT, espèces et facture. Facture remise immédiatement, conforme aux exigences des assurances et régies."
   },
   {
-    "id": "proposez-vous-une-reduction-pour-les-personnes-a",
-    "q": "Proposez-vous une réduction pour les personnes âgées ?",
-    "a": "Oui. Les personnes âgées (retraités AVS) et les bénéficiaires de l'Hospice général profitent de 20 % de réduction sur toutes nos interventions. Signalez-le au téléphone : la réduction est déduite du prix annoncé avant tout déplacement."
-  },
-  {
     "id": "que-faire-si-ma-porte-a-ete-forcee",
     "q": "Que faire si ma porte a été forcée ?",
-    "a": "Appelez avant de toucher à quoi que ce soit. Nous arrivons rapidement, sécurisons l'accès, prenons les photos nécessaires pour votre constat d'assurance, et établissons un devis de remise en état. Mise en sécurité le soir même, remplacement définitif sous 48 h."
+    "a": "Appelez avant de toucher à quoi que ce soit. Si la police n'est pas encore venue, appelez d'abord le 117. Ensuite, nous sécurisons l'accès, prenons les photos nécessaires pour votre dossier d'assurance et établissons un devis de remise en état. À la fin de l'intervention, la porte ferme de nouveau."
   },
   {
-    "id": "travaillez-vous-avec-les-assurances-et-les-regie",
-    "q": "Travaillez-vous avec les assurances et les régies ?",
-    "a": "Oui. Facture détaillée systématique avec photos avant/après si nécessaire. Travail régulier avec les principales régies du canton."
+    "id": "votre-facture-est-elle-acceptee-par-les-assurances",
+    "q": "Votre facture est-elle acceptée par les assurances ?",
+    "a": "Vous recevez une facture détaillée sur place, avec les photos prises avant l'intervention en cas d'effraction. C'est le document que demandent en général les assurances ménage. Si vous êtes locataire, transmettez-la aussi à votre gérance."
   },
   {
     "id": "comment-etre-sur-de-ne-pas-tomber-sur-un-faux-se",

@@ -226,7 +226,60 @@
               "maxLength": 1500
             }
           },
-          "situations": {
+          "cases": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,60}$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                },
+                "body": {
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1500
+                  }
+                },
+                "link": {
+                  "type": "object",
+                  "properties": {
+                    "href": {
+                      "type": "string",
+                      "pattern": "^\\/[a-z0-9/#?=&_-]{0,200}$"
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 160
+                    }
+                  },
+                  "required": [
+                    "href",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "body"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "method": {
             "maxItems": 12,
             "type": "array",
             "items": {
@@ -272,6 +325,15 @@
                 "v"
               ],
               "additionalProperties": false
+            }
+          },
+          "pricing": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1500
             }
           },
           "meta": {
@@ -339,8 +401,10 @@
           "id",
           "lead",
           "intro",
-          "situations",
+          "cases",
+          "method",
           "includes",
+          "pricing",
           "meta",
           "faqs",
           "ctaTitle",
@@ -363,13 +427,47 @@
             "type": "string",
             "pattern": "^[a-z0-9][a-z0-9-]{0,60}$"
           },
+          "metaTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
+          "metaDescription": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 170
+          },
           "lead": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 300
+            "maxLength": 400
           },
-          "intro": {
-            "minItems": 1,
+          "context": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "body": {
+                "minItems": 1,
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1500
+                }
+              }
+            },
+            "required": [
+              "title",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          "access": {
             "maxItems": 6,
             "type": "array",
             "items": {
@@ -391,38 +489,69 @@
                 },
                 "note": {
                   "type": "string",
-                  "maxLength": 200
+                  "maxLength": 300
+                },
+                "heading": {
+                  "type": "string",
+                  "maxLength": 120
+                },
+                "body": {
+                  "maxItems": 6,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1500
+                  }
                 }
               },
               "required": [
-                "name"
+                "name",
+                "note"
               ],
               "additionalProperties": false
             }
           },
-          "specifics": {
-            "maxItems": 12,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "k": {
+          "services": {
+            "type": "object",
+            "properties": {
+              "ouverture-de-porte": {
+                "minItems": 1,
+                "maxItems": 4,
+                "type": "array",
+                "items": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 120
-                },
-                "v": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 600
+                  "maxLength": 1500
                 }
               },
-              "required": [
-                "k",
-                "v"
-              ],
-              "additionalProperties": false
-            }
+              "changement-de-serrure": {
+                "minItems": 1,
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1500
+                }
+              },
+              "apres-effraction": {
+                "minItems": 1,
+                "maxItems": 4,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1500
+                }
+              }
+            },
+            "required": [
+              "ouverture-de-porte",
+              "changement-de-serrure",
+              "apres-effraction"
+            ],
+            "additionalProperties": false
           },
           "faqs": {
             "maxItems": 12,
@@ -447,21 +576,18 @@
               ],
               "additionalProperties": false
             }
-          },
-          "pitch": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 200
           }
         },
         "required": [
           "id",
+          "metaTitle",
+          "metaDescription",
           "lead",
-          "intro",
+          "context",
+          "access",
           "quartiers",
-          "specifics",
-          "faqs",
-          "pitch"
+          "services",
+          "faqs"
         ],
         "additionalProperties": false
       }
@@ -486,10 +612,39 @@
             "minLength": 1,
             "maxLength": 120
           },
+          "seoTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 70
+          },
           "excerpt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 200
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 800
+          },
+          "serviceLink": {
+            "type": "object",
+            "properties": {
+              "href": {
+                "type": "string",
+                "pattern": "^\\/[a-z0-9/#?=&_-]{0,200}$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160
+              }
+            },
+            "required": [
+              "href",
+              "label"
+            ],
+            "additionalProperties": false
           },
           "date": {
             "type": "string",

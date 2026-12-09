@@ -2,7 +2,13 @@
   {
     "id": "comment-reconnaitre-un-faux-serrurier",
     "title": "Comment reconnaître un faux serrurier à Genève",
+    "seoTitle": "Reconnaître un faux serrurier à Genève",
+    "serviceLink": {
+      "href": "/tarifs",
+      "label": "Nos tarifs : comment nous annonçons le prix avant de partir"
+    },
     "excerpt": "Quatre signes d'alerte pour démasquer une centrale d'arnaque avant qu'elle ne déplace un « technicien » chez vous. Et la bonne méthode pour appeler un vrai artisan.",
+    "summary": "Les annonces « serrurier urgence Genève » en tête de Google cachent souvent des plateformes téléphoniques qui sous-traitent l'intervention et gonflent la facture sur place. L'article décrit leur mode opératoire, les quatre signaux d'alerte à repérer dès l'appel (pas de prix avant déplacement, numéro inhabituel, aucune adresse dans le canton, espèces uniquement) et ce qu'un vrai serrurier fait autrement. À lire avant d'en avoir besoin.",
     "date": "2026-04-22",
     "dateDisplay": "22 avril 2026",
     "category": "Sécurité",
@@ -116,7 +122,13 @@
   {
     "id": "porte-claquee-que-faire",
     "title": "Porte claquée à Genève : que faire dans les dix premières minutes",
+    "seoTitle": "Porte claquée à Genève : que faire ?",
+    "serviceLink": {
+      "href": "/services/ouverture-de-porte#porte-claquee",
+      "label": "Ouverture d'une porte claquée : notre méthode"
+    },
     "excerpt": "Vous êtes sorti, la porte s'est refermée. Voici les bons gestes avant d'appeler, et ce qu'un serrurier fait à votre place pour ouvrir sans tout casser.",
+    "summary": "La porte claquée est l'urgence serrurerie la plus courante. Tout se joue sur une différence : la porte est-elle seulement claquée, ou fermée à clé ? L'article explique pourquoi cela change la méthode et le prix, les cinq gestes utiles avant d'appeler (une autre entrée ouverte, un double chez un voisin, la gérance et son service de nuit…), ce que fait le serrurier sur place et s'il faut changer la serrure ensuite.",
     "date": "2026-03-15",
     "dateDisplay": "15 mars 2026",
     "category": "Urgence",
@@ -208,7 +220,13 @@
   {
     "id": "cambriolage-points-faibles-porte",
     "title": "Cambriolage à Genève : 5 points faibles d'une porte d'entrée",
+    "seoTitle": "Cambriolage : 5 points faibles d'une porte",
+    "serviceLink": {
+      "href": "/services/depannage-apres-effraction",
+      "label": "Dépannage après effraction à Genève"
+    },
     "excerpt": "Ce que les cambrioleurs cherchent en moins de trois minutes — et comment renforcer chaque faiblesse sans transformer votre entrée en bunker.",
+    "summary": "Une porte d'entrée cède rarement par où l'on croit. L'article passe en revue ses cinq points faibles — le cylindre, la fermeture sur un seul point, la gâche, les paumelles et le cadre — et, pour chacun, ce qui le rend vulnérable et comment le renforcer de façon proportionnée. Avec une dernière partie sur ce qu'il faut faire si vous avez déjà été cambriolé.",
     "date": "2026-02-08",
     "dateDisplay": "8 février 2026",
     "category": "Sécurité",
@@ -285,11 +303,11 @@
       },
       {
         "type": "p",
-        "content": "La première chose, c'est de ne toucher à rien et d'appeler la police au 117 — les traces (empreintes, ADN, traces d'outils) sont précieuses. Une fois le constat fait, le serrurier intervient en deux temps : mise en sécurité immédiate le soir même (pose d'une serrure provisoire, blocage du dormant), puis remplacement définitif sous 48 heures avec passage en niveau de sécurité supérieur."
+        "content": "La première chose, c'est de ne toucher à rien et d'appeler la police au 117 — les traces (empreintes, ADN, traces d'outils) sont précieuses. Une fois le constat fait, le serrurier intervient en deux temps : d'abord la mise en sécurité (cylindre neuf ou fermeture provisoire), pour que la porte ferme de nouveau ; puis la remise en état définitive, avec si besoin un cylindre plus résistant. Notre page dépannage après effraction détaille chaque étape."
       },
       {
         "type": "callout",
-        "content": "À Genève, un audit complet de votre porte d'entrée peut être fait gratuitement par téléphone : appelez le 022 557 65 59 et décrivez votre porte. Vous saurez en cinq minutes quels sont vos vrais points faibles, et combien coûte chaque amélioration."
+        "content": "Vous vous demandez si votre cylindre est vulnérable ? Appelez le 022 557 65 59 et décrivez votre porte : nous vous dirons si un changement de cylindre est utile, et à quel prix, avant tout déplacement."
       }
     ],
     "faqs": [

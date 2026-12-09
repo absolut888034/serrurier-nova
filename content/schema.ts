@@ -52,14 +52,29 @@ export const ServiceSchema = z
   })
   .strict()
 
+const internalLink = z
+  .object({ href: z.string().regex(/^\/[a-z0-9/#?=&_-]{0,200}$/), label: text(160) })
+  .strict()
+
 export const ServiceDetailSchema = z
   .object({
     /** Slug du service (même id que dans services.json). */
     id,
     lead: text(300),
     intro: z.array(text(1500)).min(1).max(6),
-    situations: z.array(kv).max(12),
+    /** Cas fréquents : chacun devient un H3 avec ancre (#<id>). */
+    cases: z
+      .array(
+        z
+          .object({ id, title: text(120), body: z.array(text(1500)).min(1).max(6), link: internalLink.optional() })
+          .strict(),
+      )
+      .max(12),
+    /** Déroulé de l'intervention, de l'appel à la facture. */
+    method: z.array(kv).max(12),
     includes: z.array(kv).max(12),
+    /** Comment le prix est fixé (jamais de délai d'arrivée chiffré). */
+    pricing: z.array(text(1500)).max(6),
     meta: z.object({ delay: text(120), guarantee: text(120), payment: text(160) }).strict(),
     faqs: z.array(qa).max(12),
     ctaTitle: text(120),
@@ -67,16 +82,42 @@ export const ServiceDetailSchema = z
   })
   .strict()
 
+const paragraphs = (max: number) => z.array(text(1500)).min(1).max(max)
+
 export const ZoneDetailSchema = z
   .object({
     /** Slug de la commune (même id que dans zones.ts). */
     id,
-    lead: text(300),
-    intro: z.array(text(1500)).min(1).max(6),
-    quartiers: z.array(z.object({ name: text(80), note: z.string().max(200).optional() }).strict()).max(30),
-    specifics: z.array(kv).max(12),
+    /** <title> complet, 60 caractères maximum, marque incluse une fois. */
+    metaTitle: text(70),
+    /** Meta description, 160 caractères maximum. */
+    metaDescription: text(170),
+    lead: text(400),
+    /** Contexte local : habitat, situations typiques. Texte propre à la commune, jamais recyclé. */
+    context: z.object({ title: text(120), body: paragraphs(6) }).strict(),
+    /** Accès depuis l'atelier de Châtelaine : routes et ponts, jamais de minutes. */
+    access: z.array(text(1500)).max(6),
+    quartiers: z
+      .array(
+        z
+          .object({
+            name: text(80),
+            note: z.string().max(300),
+            heading: z.string().max(120).optional(),
+            body: z.array(text(1500)).max(6).optional(),
+          })
+          .strict(),
+      )
+      .max(30),
+    /** Angle local sur chacun des trois services (les clés sont aussi les ancres de la page). */
+    services: z
+      .object({
+        "ouverture-de-porte": paragraphs(4),
+        "changement-de-serrure": paragraphs(4),
+        "apres-effraction": paragraphs(4),
+      })
+      .strict(),
     faqs: z.array(qa).max(12),
-    pitch: text(200),
   })
   .strict()
 
@@ -87,7 +128,13 @@ export const BlogPostSchema = z
     /** Slug de l'article : /blog/<id>. */
     id,
     title: text(120),
+    /** <title> si « titre | Serrurier Nova » dépasse 60 caractères. */
+    seoTitle: z.string().min(1).max(70).optional(),
     excerpt: text(200),
+    /** Paragraphe plus long affiché sur la page /blog. */
+    summary: z.string().min(1).max(800).optional(),
+    /** Lien vers la section de service correspondante, en fin d'article. */
+    serviceLink: internalLink.optional(),
     date: isoDay,
     dateDisplay: text(40),
     category: z.enum(BLOG_CATEGORIES),
