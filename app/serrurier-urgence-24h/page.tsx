@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       "Joignable directement, 24h/24 et 7j/7 dans tout le canton. Devis et délai annoncés avant déplacement.",
     type: "website",
     locale: "fr_CH",
-    images: ["/images/svc-ouverture.png"],
+    images: ["/images/og-serrurier-nova.jpg"],
   },
   keywords: [
     "serrurier urgence Genève",

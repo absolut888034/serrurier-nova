@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { preload } from "react-dom"
 import Link from "next/link"
 import { LiveDot } from "@/components/ui/LiveDot"
 import { GOOGLE_PROFILE } from "@/lib/schema"
@@ -10,7 +11,11 @@ const STATS = [
   { k: "Communes", v: "45", unit: "/45" },
 ] as const
 
+// Poster = LCP element. Small static WebP (the 10 MB source PNG made LCP ~54 s).
+const HERO_POSTER = "/images/hero-locksmith-poster.webp"
+
 export function Hero() {
+  preload(HERO_POSTER, { as: "image", fetchPriority: "high", type: "image/webp" })
   return (
     <section
       style={{
@@ -308,7 +313,7 @@ export function Hero() {
               loop
               playsInline
               preload="metadata"
-              poster="/images/hero-locksmith.png"
+              poster={HERO_POSTER}
               aria-hidden="true"
               tabIndex={-1}
               style={{
@@ -324,7 +329,6 @@ export function Hero() {
                 src="/images/hero-locksmith.png"
                 alt="Serrurier d'urgence Nova en intervention dans un immeuble à Genève, intervention 24h/24"
                 fill
-                priority
                 sizes="(max-width: 980px) 100vw, 55vw"
                 style={{ objectFit: "cover" }}
               />

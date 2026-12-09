@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { REVIEWS } from "@/content/avis"
-import { reviewListSchema, GOOGLE_PROFILE } from "@/lib/schema"
+import { GOOGLE_PROFILE } from "@/lib/schema"
 
 function initials(name: string) {
   return name
@@ -23,22 +23,7 @@ export function Avis() {
         borderTop: "1px solid var(--color-hairline-dark)",
       }}
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            reviewListSchema(
-              REVIEWS.map((r) => ({
-                author: r.author,
-                body: r.body,
-                rating: r.rating,
-                datePublished: r.isoDate,
-                location: r.location,
-              })),
-            ),
-          ),
-        }}
-      />
+      {/* No Review JSON-LD: Google ignores self-serving reviews of a LocalBusiness (audit 09.12.2026). */}
 
       <div className="container">
         {/* Header with rating block */}

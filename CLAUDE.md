@@ -39,7 +39,7 @@ Web SEO multi-página + programmatic SEO para una cerrajería 24/7 en Vernier (c
 - **Imágenes**: `next/image` con assets locales en `public/images/`
 - **Fuentes**: `next/font` con Fraunces (Google) + Switzer (Fontshare) + Geist Mono (Google)
 - **Hosting**: Vercel (cuenta de Mate, el desarrollador original), conectado al repo GitHub `absolut888034/serrurier-nova` (el dueño es colaborador). Cada push a `main` despliega. Dominio en Hostinger (cuenta del dueño), DNS apuntando a Vercel
-- **Schema**: JSON-LD `LocalBusiness`, `Service`, `FAQPage`, `BreadcrumbList`, `Review`
+- **Schema**: JSON-LD `LocalBusiness`, `Service`, `FAQPage`, `BreadcrumbList`. ❌ Sin `aggregateRating` ni `Review` (avis del negocio sobre sí mismo: Google no muestra estrellas y la cifra se desfasa; retirados el 09/12/2026). Las avis se muestran en la página, no en JSON-LD
 
 ## Paleta (derivada del logo navy del cliente)
 
@@ -247,6 +247,8 @@ Single-context. Contexte de projet dans `CLAUDE.md` + `docs/*.md` (pas de `CONTE
 |---|---|
 | `logo.png` | Logo del cliente (navy shield, 1:1) |
 | `hero-locksmith.png` | Hero principal (16:9, cerrajero en hallway nocturno) |
+| `hero-locksmith-poster.webp` | Póster del vídeo del hero (1280 px, 45 KB). Es el elemento LCP: nunca poner un PNG bruto en `poster` (con el PNG de 10 MB el LCP era 54 s) |
+| `og-serrurier-nova.jpg` | Imagen OG/redes 1200×630 (75 KB) |
 | `svc-ouverture.png` | Servicio: manos picking cerradura (4:3) |
 | `svc-changement.png` | Servicio: macro cilindro + destornillador (4:3) |
 | `svc-securisation.png` | Servicio: instalando placa de seguridad (4:3) |

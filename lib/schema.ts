@@ -96,13 +96,6 @@ export function localBusinessSchema() {
     ],
     knowsLanguage: ["fr", "en"],
     slogan: "Le serrurier de confiance à Genève, 24h/24",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: GOOGLE_PROFILE.rating.toFixed(1),
-      reviewCount: String(GOOGLE_PROFILE.count),
-      bestRating: "5",
-      worstRating: "1",
-    },
     // TODO Mate: ajouter local.ch / search.ch et réseaux sociaux s'ils existent.
     sameAs: [GOOGLE_PROFILE.url],
     hasOfferCatalog: {
@@ -213,7 +206,7 @@ export function articleSchema(a: ArticleSchemaInput) {
     description: a.description,
     datePublished: a.datePublished,
     dateModified: a.dateModified ?? a.datePublished,
-    image: a.image ? `${SITE_URL}${a.image}` : `${SITE_URL}/images/hero-locksmith.png`,
+    image: a.image ? `${SITE_URL}${a.image}` : `${SITE_URL}/images/og-serrurier-nova.jpg`,
     articleSection: a.category,
     author: {
       "@type": "Organization",

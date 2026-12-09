@@ -227,7 +227,7 @@ export default function AProposPage() {
 
               {/* Atelier slider */}
               <div style={{ display: "flex", flexDirection: "column", minHeight: 0 }}>
-                <Slider slides={ATELIER_SLIDES} interval={5500} fillHeight />
+                <Slider slides={ATELIER_SLIDES} interval={5500} fillHeight priority />
               </div>
             </div>
           </div>

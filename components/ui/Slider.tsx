@@ -14,11 +14,14 @@ export function Slider({
   interval = 5000,
   aspect = "3 / 2",
   fillHeight = false,
+  priority = false,
 }: {
   slides: SlideItem[]
   interval?: number
   aspect?: string
   fillHeight?: boolean
+  /** Preload the first slide — only when the slider is above the fold. */
+  priority?: boolean
 }) {
   const [index, setIndex] = useState(0)
   const paused = useRef(false)
@@ -72,7 +75,7 @@ export function Slider({
             fill
             sizes="(min-width: 980px) 50vw, 100vw"
             style={{ objectFit: "cover" }}
-            priority={i === 0}
+            priority={priority && i === 0}
           />
           <div
             aria-hidden="true"

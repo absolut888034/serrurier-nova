@@ -55,9 +55,9 @@ export const metadata: Metadata = {
       `Serrurier à Genève, 24h/24 et 7j/7 dans tout le canton. ★ ${GOOGLE_PROFILE.ratingDisplay} sur Google. Devis annoncé avant déplacement.`,
     images: [
       {
-        url: "/images/hero-locksmith.png",
-        width: 1920,
-        height: 1080,
+        url: "/images/og-serrurier-nova.jpg",
+        width: 1200,
+        height: 630,
         alt: "Serrurier Nova Genève — Joignable 24h/24",
       },
     ],

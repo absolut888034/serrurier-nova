@@ -29,7 +29,7 @@ export const metadata: Metadata = {
       "English-speaking locksmith in Geneva. Lockouts, lock changes, post-burglary. Direct line to the locksmith, 24/7 across the canton.",
     type: "website",
     locale: "en_GB",
-    images: ["/images/hero-locksmith.png"],
+    images: ["/images/og-serrurier-nova.jpg"],
   },
   keywords: [
     "locksmith Geneva",
