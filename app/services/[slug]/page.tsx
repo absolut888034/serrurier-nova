@@ -11,12 +11,10 @@ import { LiveDot } from "@/components/ui/LiveDot"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { ContactForm } from "@/components/sections/ContactForm"
 import { FinalCTA } from "@/components/sections/FinalCTA"
-import { ServiceZoneMatrix } from "@/components/page/ServiceZoneMatrix"
 
 import { SERVICES } from "@/content/services"
 import { SERVICE_DETAILS } from "@/content/services-detail"
 import { ZONES } from "@/content/zones"
-import { ZONE_DETAILS } from "@/content/zones-detail"
 import {
   breadcrumbSchema,
   faqSchema,
@@ -28,63 +26,35 @@ interface PageParams {
   params: Promise<{ slug: string }>
 }
 
-/** Slugs de services proposés en matrice service × zone (haute valeur SEO). */
-const MATRIX_SERVICES = [
-  "ouverture-de-porte",
-  "changement-de-serrure",
-  "depannage-apres-effraction",
-] as const
-
-function parseMatrixSlug(slug: string) {
-  for (const svc of MATRIX_SERVICES) {
-    const prefix = `${svc}-a-`
-    if (slug.startsWith(prefix)) {
-      const zoneSlug = slug.slice(prefix.length)
-      const zone = ZONES.find((z) => z.slug === zoneSlug)
-      const service = SERVICES.find((s) => s.slug === svc)
-      const serviceDetail = SERVICE_DETAILS[svc]
-      const zoneDetail = ZONE_DETAILS[zoneSlug]
-      if (zone && service && serviceDetail && zoneDetail) {
-        return { service, zone, serviceDetail, zoneDetail }
-      }
-    }
-  }
-  return null
-}
+/** Former service × commune slugs are 301-redirected in next.config.ts. */
+export const dynamicParams = false
 
 export function generateStaticParams() {
-  const base = SERVICES.map((s) => ({ slug: s.slug }))
-  const matrix = MATRIX_SERVICES.flatMap((svc) =>
-    ZONES.map((z) => ({ slug: `${svc}-a-${z.slug}` })),
-  )
-  return [...base, ...matrix]
+  return SERVICES.map((s) => ({ slug: s.slug }))
+}
+
+const svcH2: React.CSSProperties = {
+  fontFamily: "var(--font-display)",
+  fontWeight: 500,
+  fontSize: "clamp(1.7rem, 3.2vw, 2.4rem)",
+  letterSpacing: "-0.022em",
+  lineHeight: 1.1,
+  color: "var(--color-ink)",
+  margin: 0,
+  maxWidth: "26ch",
+}
+
+const svcProse: React.CSSProperties = {
+  fontFamily: "var(--font-body)",
+  fontSize: "1rem",
+  color: "var(--color-ink-2)",
+  lineHeight: 1.68,
+  margin: 0,
+  maxWidth: "66ch",
 }
 
 export async function generateMetadata({ params }: PageParams): Promise<Metadata> {
   const { slug } = await params
-
-  const matrix = parseMatrixSlug(slug)
-  if (matrix) {
-    const { service, zone, serviceDetail } = matrix
-    return {
-      title: `${service.title} à ${zone.name} · 24h/24 · 7j/7`,
-      description: `${serviceDetail.lead} ${zone.name} desservi 24h/24 et 7j/7 — délai et devis annoncés au téléphone avant déplacement. ★ 5,0 sur Google.`,
-      alternates: { canonical: `/services/${slug}` },
-      openGraph: {
-        title: `${service.title} à ${zone.name}`,
-        description: serviceDetail.lead,
-        type: "website",
-        locale: "fr_CH",
-        images: [service.image],
-      },
-      keywords: [
-        `${service.shortTitle.toLowerCase()} ${service.shortSub.toLowerCase()} ${zone.name}`,
-        `serrurier ${zone.name}`,
-        `${service.title.toLowerCase()} ${zone.name}`,
-        `serrurier urgence ${zone.name}`,
-      ],
-    }
-  }
 
   const service = SERVICES.find((s) => s.slug === slug)
   const detail = SERVICE_DETAILS[slug]
@@ -107,55 +77,12 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
 export default async function ServiceDetailPage({ params }: PageParams) {
   const { slug } = await params
 
-  // Matrix service × zone page detection
-  const matrix = parseMatrixSlug(slug)
-  if (matrix) {
-    return (
-      <>
-        <StatusBar />
-        <Header />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              breadcrumbSchema([
-                { name: "Accueil", url: "/" },
-                { name: "Services", url: "/services" },
-                { name: matrix.service.title, url: `/services/${matrix.service.slug}` },
-                { name: matrix.zone.name, url: `/services/${slug}` },
-              ]),
-            ),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
-              serviceSchema({
-                name: `${matrix.service.title} à ${matrix.zone.name}`,
-                slug,
-                description: matrix.serviceDetail.lead,
-                image: matrix.service.image,
-              }),
-            ),
-          }}
-        />
-        <ServiceZoneMatrix
-          service={matrix.service}
-          zone={matrix.zone}
-          serviceDetail={matrix.serviceDetail}
-          zoneDetail={matrix.zoneDetail}
-        />
-        <Footer />
-      </>
-    )
-  }
-
   const service = SERVICES.find((s) => s.slug === slug)
   const detail = SERVICE_DETAILS[slug]
 
   if (!service || !detail) notFound()
 
+  const zoneAnchor = service.slug === "depannage-apres-effraction" ? "apres-effraction" : service.slug
   const isUrgence = service.tag === "Urgence"
   const accent = isUrgence ? "var(--color-vermillion)" : "var(--color-brass)"
   const accentDeep = isUrgence ? "var(--color-vermillion-2)" : "var(--color-brass-deep)"
@@ -317,7 +244,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
                 >
                   {[
                     { k: "Délai", v: detail.meta.delay },
-                    { k: "Garantie", v: detail.meta.guarantee },
+                    { k: "Engagement", v: detail.meta.guarantee },
                     { k: "Paiement", v: detail.meta.payment },
                   ].map((m, i) => (
                     <div
@@ -415,35 +342,6 @@ export default async function ServiceDetailPage({ params }: PageParams) {
                     <span aria-hidden="true" className="svc-hero-arrow">→</span>
                   </Link>
                 </div>
-
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    flexWrap: "wrap",
-                    gap: "0.5rem",
-                    marginTop: "1rem",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.76rem",
-                    color: "var(--color-silver-2)",
-                  }}
-                >
-                  <span style={{ textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 500 }}>
-                    Ligne directe · WhatsApp
-                  </span>
-                  <span aria-hidden="true" style={{ opacity: 0.4 }}>—</span>
-                  <a
-                    href={`tel:${CONTACT.mobile}`}
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontVariantNumeric: "tabular-nums",
-                      color: "var(--color-silver)",
-                      fontWeight: 500,
-                    }}
-                  >
-                    076 475 08 81
-                  </a>
-                </div>
               </div>
 
               {/* Image */}
@@ -460,7 +358,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
               >
                 <Image
                   src={service.image}
-                  alt={`${service.title} à Genève par Serrurier Nova — ${service.tag === "Urgence" ? "Intervention 24h/24" : "Service certifié"}`}
+                  alt={`${service.title} à Genève par Serrurier Nova, artisan serrurier joignable 24h/24`}
                   fill
                   priority
                   sizes="(min-width: 980px) 45vw, 100vw"
@@ -579,7 +477,7 @@ export default async function ServiceDetailPage({ params }: PageParams) {
           `}</style>
         </section>
 
-        {/* SITUATIONS */}
+        {/* FREQUENT CASES — long-form, each with an anchor */}
         <section
           style={{
             background: "var(--color-paper-2)",
@@ -588,129 +486,122 @@ export default async function ServiceDetailPage({ params }: PageParams) {
             borderTop: "1px solid var(--color-hairline-dark)",
           }}
         >
-          <div className="container">
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                textAlign: "center",
-                gap: "0.9rem",
-                marginBottom: "clamp(2rem, 3.5vw, 2.8rem)",
-              }}
-            >
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.9rem",
-                  color: "var(--color-steel)",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.7rem",
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  fontWeight: 500,
-                }}
-              >
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: accent, opacity: 0.75 }} />
-                <span>Cas d'usage · {String(detail.situations.length).padStart(2, "0")} situations</span>
-                <span aria-hidden="true" style={{ width: 28, height: 1, background: accent, opacity: 0.75 }} />
-              </div>
-              <h2
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontWeight: 500,
-                  fontSize: "clamp(1.7rem, 3.2vw, 2.4rem)",
-                  letterSpacing: "-0.022em",
-                  lineHeight: 1.1,
-                  color: "var(--color-ink)",
-                  margin: 0,
-                  maxWidth: "24ch",
-                }}
-              >
-                Dans quel cas{" "}
-                <em
-                  style={{
-                    fontStyle: "italic",
-                    fontVariationSettings: '"SOFT" 70',
-                    fontWeight: 400,
-                    color: accentDeep,
-                  }}
-                >
-                  nous appeler.
-                </em>
-              </h2>
-            </div>
+          <div className="container" style={{ maxWidth: 960, marginInline: "auto" }}>
+            <h2 style={{ ...svcH2, marginBottom: "1.2rem" }}>
+              Les cas{" "}
+              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
+                les plus fréquents.
+              </em>
+            </h2>
 
-            <ul
-              className="svc-situations"
-              style={{
-                listStyle: "none",
-                margin: 0,
-                padding: 0,
-                display: "grid",
-                gridTemplateColumns: "1fr",
-                gap: "1rem",
-              }}
-            >
-              {detail.situations.map((s, i) => (
-                <li
-                  key={s.k}
+            <nav aria-label="Cas traités" style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginBottom: "2.2rem" }}>
+              {detail.cases.map((c) => (
+                <a
+                  key={c.id}
+                  href={`#${c.id}`}
+                  className="svc-case-chip"
                   style={{
-                    background: "var(--color-paper)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    minHeight: 44,
+                    padding: "0.5rem 0.95rem",
                     border: "1px solid var(--color-hairline-dark)",
-                    borderRadius: 12,
-                    padding: "1.3rem 1.5rem 1.4rem",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "0.4rem",
-                    position: "relative",
-                    overflow: "hidden",
+                    borderRadius: 999,
+                    background: "var(--color-paper)",
+                    fontFamily: "var(--font-body)",
+                    fontSize: "0.86rem",
+                    fontWeight: 500,
+                    color: "var(--color-ink)",
                   }}
                 >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      position: "absolute",
-                      top: 12,
-                      right: 14,
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "0.66rem",
-                      letterSpacing: "0.12em",
-                      color: accent,
-                      fontWeight: 600,
-                      opacity: 0.85,
-                    }}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  {c.title.split(" : ")[0]}
+                </a>
+              ))}
+            </nav>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "2.4rem" }}>
+              {detail.cases.map((c) => (
+                <article key={c.id} id={c.id} style={{ scrollMarginTop: 100 }}>
                   <h3
                     style={{
                       fontFamily: "var(--font-display)",
-                      fontSize: "1.18rem",
+                      fontSize: "clamp(1.2rem, 2vw, 1.45rem)",
                       fontWeight: 600,
                       letterSpacing: "-0.012em",
                       color: "var(--color-ink)",
-                      margin: 0,
-                      paddingRight: "2.5rem",
+                      margin: "0 0 0.7rem",
                     }}
                   >
-                    {s.k}
+                    {c.title}
                   </h3>
-                  <p
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.92rem",
-                      color: "var(--color-ink-2)",
-                      lineHeight: 1.6,
-                      margin: 0,
-                    }}
-                  >
-                    {s.v}
-                  </p>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
+                    {c.body.map((p, i) => (
+                      <p key={i} style={svcProse}>
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                  {c.link && (
+                    <Link
+                      href={c.link.href}
+                      style={{
+                        display: "inline-block",
+                        marginTop: "0.8rem",
+                        fontFamily: "var(--font-body)",
+                        fontSize: "0.9rem",
+                        fontWeight: 600,
+                        color: "var(--color-navy)",
+                        borderBottom: "1.5px solid var(--color-brass)",
+                        paddingBottom: 2,
+                      }}
+                    >
+                      {c.link.label} →
+                    </Link>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* METHOD */}
+        <section
+          style={{
+            background: "var(--color-paper)",
+            paddingTop: "clamp(3.5rem, 6vw, 5rem)",
+            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+            borderTop: "1px solid var(--color-hairline-dark)",
+          }}
+        >
+          <div className="container">
+            <h2 style={{ ...svcH2, marginBottom: "1.8rem" }}>
+              Comment se déroule{" "}
+              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
+                l&apos;intervention.
+              </em>
+            </h2>
+            <ol className="svc-method" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "1fr", gap: "1rem" }}>
+              {detail.method.map((m, i) => (
+                <li
+                  key={m.k}
+                  style={{
+                    background: "var(--color-paper-2)",
+                    border: "1px solid var(--color-hairline-dark)",
+                    borderRadius: 12,
+                    padding: "1.2rem 1.3rem",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.4rem",
+                  }}
+                >
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", color: accentDeep, fontWeight: 600 }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.1rem", fontWeight: 600, color: "var(--color-ink)", margin: 0 }}>{m.k}</h3>
+                  <p style={{ ...svcProse, fontSize: "0.92rem" }}>{m.v}</p>
                 </li>
               ))}
-            </ul>
+            </ol>
           </div>
         </section>
 
@@ -839,6 +730,99 @@ export default async function ServiceDetailPage({ params }: PageParams) {
                       {it.v}
                     </p>
                   </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* PRICING — how the price is set (no amounts until Mate validates them) */}
+        <section
+          style={{
+            background: "var(--color-paper-2)",
+            paddingTop: "clamp(3.5rem, 6vw, 5rem)",
+            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+            borderTop: "1px solid var(--color-hairline-dark)",
+          }}
+        >
+          <div className="container" style={{ maxWidth: 960, marginInline: "auto" }}>
+            <h2 style={{ ...svcH2, marginBottom: "1.2rem" }}>
+              Comment le prix{" "}
+              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
+                est fixé.
+              </em>
+            </h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.9rem" }}>
+              {detail.pricing.map((p, i) => (
+                <p key={i} style={svcProse}>
+                  {p}
+                </p>
+              ))}
+            </div>
+            <Link
+              href="/tarifs"
+              style={{
+                display: "inline-flex",
+                marginTop: "1.2rem",
+                fontFamily: "var(--font-body)",
+                fontSize: "0.9rem",
+                fontWeight: 600,
+                color: "var(--color-navy)",
+                borderBottom: "1.5px solid var(--color-brass)",
+                paddingBottom: 2,
+              }}
+            >
+              Nos tarifs : comment nous annonçons le prix →
+            </Link>
+          </div>
+        </section>
+
+        {/* ZONES — links to the matching section of each commune page */}
+        <section
+          style={{
+            background: "var(--color-paper)",
+            paddingTop: "clamp(3rem, 5vw, 4rem)",
+            paddingBottom: "clamp(3rem, 5vw, 4rem)",
+            borderTop: "1px solid var(--color-hairline-dark)",
+          }}
+        >
+          <div className="container">
+            <h2 style={{ ...svcH2, marginBottom: "0.8rem" }}>
+              {service.title}{" "}
+              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: accentDeep }}>
+                dans votre commune.
+              </em>
+            </h2>
+            <p style={{ ...svcProse, marginBottom: "1.5rem" }}>
+              Depuis notre atelier de Châtelaine (Vernier), nous intervenons dans tout le canton de Genève. Chaque page de commune
+              décrit les situations les plus courantes sur place.
+            </p>
+            <ul className="svc-zones" style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem" }}>
+              {ZONES.map((z) => (
+                <li key={z.slug}>
+                  <Link
+                    href={`/zones/${z.slug}#${zoneAnchor}`}
+                    className="svc-other-link"
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      minHeight: 44,
+                      padding: "0.7rem 1rem",
+                      background: "var(--color-paper-2)",
+                      border: "1px solid var(--color-hairline-dark)",
+                      borderRadius: 8,
+                      fontFamily: "var(--font-body)",
+                      fontSize: "0.92rem",
+                      fontWeight: 500,
+                      color: "var(--color-ink)",
+                    }}
+                  >
+                    {z.name}
+                    <span aria-hidden="true" style={{ color: "var(--color-brass-deep)" }}>
+                      →
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -1117,13 +1101,16 @@ export default async function ServiceDetailPage({ params }: PageParams) {
           }
         }
         @media (min-width: 720px) {
-          .svc-situations { grid-template-columns: repeat(2, 1fr) !important; gap: 1.1rem !important; }
           .svc-includes { grid-template-columns: repeat(2, 1fr) !important; }
           .svc-other { grid-template-columns: repeat(2, 1fr) !important; }
+          .svc-method { grid-template-columns: repeat(2, 1fr) !important; }
+          .svc-zones { grid-template-columns: repeat(3, 1fr) !important; }
         }
         @media (min-width: 1080px) {
-          .svc-situations { grid-template-columns: repeat(3, 1fr) !important; }
+          .svc-method { grid-template-columns: repeat(4, 1fr) !important; }
+          .svc-zones { grid-template-columns: repeat(5, 1fr) !important; }
         }
+        .svc-case-chip:hover { border-color: var(--color-brass) !important; }
         @media (max-width: 640px) {
           .faq-item .faq-answer { padding-left: 0 !important; }
         }

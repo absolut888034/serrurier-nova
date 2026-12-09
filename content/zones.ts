@@ -38,6 +38,55 @@ export const ZONES: Zone[] = [
   { slug: "troinex",         name: "Troinex",            proximity: "canton",    order: 15, lat: 46.1550, lng: 6.1540 },
 ]
 
+/** Regions used to group communes on the /zones hub (geography, not delays). */
+export const ZONE_REGIONS: { title: string; intro: string; communes: { slug: string; line: string }[] }[] = [
+  {
+    title: "Ville de Genève",
+    intro: "Le centre, sur les deux rives du Rhône.",
+    communes: [
+      { slug: "geneve", line: "Plainpalais, Eaux-Vives, Champel, Servette, Pâquis… immeubles anciens et portes en bois massif." },
+    ],
+  },
+  {
+    title: "Rive droite : ouest et nord",
+    intro: "Le secteur de notre atelier de Châtelaine, jusqu'au lac.",
+    communes: [
+      { slug: "vernier", line: "Notre commune : Châtelaine, Le Lignon, Aïre, Les Avanchets, Vernier-Village." },
+      { slug: "meyrin", line: "La Cité, Les Vergers, Meyrin-Village et la zone du CERN." },
+      { slug: "grand-saconnex", line: "Entre l'aéroport et le quartier des organisations internationales." },
+      { slug: "versoix", line: "Au nord du canton, au bord du lac." },
+    ],
+  },
+  {
+    title: "Sud-ouest",
+    intro: "De l'autre côté du Rhône, entre la ville et la campagne genevoise.",
+    communes: [
+      { slug: "lancy", line: "Petit-Lancy, Grand-Lancy et le nouveau quartier de Pont-Rouge." },
+      { slug: "onex", line: "Grands ensembles de la Cité Nouvelle et quartiers de villas." },
+      { slug: "bernex", line: "Commune étendue, entre villages et quartiers résidentiels." },
+    ],
+  },
+  {
+    title: "Rive gauche : sud",
+    intro: "Entre l'Arve et la frontière, des vieilles rues de Carouge aux villas du pied du Salève.",
+    communes: [
+      { slug: "carouge", line: "Le Vieux-Carouge, ses maisons basses et ses cours intérieures." },
+      { slug: "plan-les-ouates", line: "Quartiers résidentiels et zone industrielle." },
+      { slug: "veyrier", line: "Commune résidentielle au pied du Salève, beaucoup de villas." },
+      { slug: "troinex", line: "Petite commune aux hameaux anciens, entre Veyrier et Plan-les-Ouates." },
+    ],
+  },
+  {
+    title: "Trois-Chêne",
+    intro: "L'est du canton, de l'autre côté de la ville par rapport à Vernier.",
+    communes: [
+      { slug: "chene-bougeries", line: "Conches, le vieux village et de nombreuses villas." },
+      { slug: "chene-bourg", line: "Petite commune dense, autour de la gare du Léman Express." },
+      { slug: "thonex", line: "Villette, Belle-Terre et des quartiers résidentiels, à l'est du canton." },
+    ],
+  },
+]
+
 /** Étiquette publique non-engageante par tier de proximité. */
 export function proximityLabel(p: Proximity): string {
   if (p === "immediate") return "Voisinage immédiat"

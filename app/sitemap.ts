@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { SERVICES } from "@/content/services"
 import { ZONES } from "@/content/zones"
+import { BLOG_POSTS } from "@/content/blog"
 
 const BASE_URL = "https://www.serruriernova.ch"
 
@@ -12,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/services`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/zones`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/serrurier-urgence-24h`, lastModified: now, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${BASE_URL}/tarifs`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE_URL}/locksmith`, lastModified: now, changeFrequency: "monthly", priority: 0.85 },
     { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${BASE_URL}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
@@ -34,20 +36,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }))
 
-  // Top service × zone combos (programmatic SEO)
-  const matrixCombos = [
-    "ouverture-de-porte",
-    "changement-de-serrure",
-    "depannage-apres-effraction",
-  ]
-  const matrixPages: MetadataRoute.Sitemap = matrixCombos.flatMap((svc) =>
-    ZONES.map((z) => ({
-      url: `${BASE_URL}/services/${svc}-a-${z.slug}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-  )
+  const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.map((p) => ({
+    url: `${BASE_URL}/blog/${p.slug}`,
+    lastModified: new Date(p.date),
+    changeFrequency: "yearly",
+    priority: 0.6,
+  }))
 
-  return [...staticPages, ...servicePages, ...zonePages, ...matrixPages]
+  return [...staticPages, ...servicePages, ...zonePages, ...blogPages]
 }

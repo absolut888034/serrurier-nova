@@ -96,10 +96,10 @@ export function ZoneMapClient({ activeSlug, onActiveChange }: Props) {
         maxBoundsViscosity={0.95}
         style={{ width: "100%", height: "100%" }}
       >
-        <TileLayer
-          url="https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png"
-          subdomains={["a", "b", "c", "d"]}
-        />
+        {/* CARTO basemaps now require a paid API key for commercial use (Nov 2026),
+            so we use the standard OpenStreetMap tiles, toned down with a CSS filter.
+            OSM tile policy: low traffic + visible attribution (see corner below). */}
+        <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxNativeZoom={19} />
 
         {ZONES.map((zone) => (
           <Marker
@@ -172,7 +172,15 @@ export function ZoneMapClient({ activeSlug, onActiveChange }: Props) {
           borderRadius: 2,
         }}
       >
-        © OpenStreetMap · CARTO
+        ©{" "}
+        <a
+          href="https://www.openstreetmap.org/copyright"
+          target="_blank"
+          rel="noopener"
+          style={{ color: "inherit", textDecoration: "underline" }}
+        >
+          contributeurs OpenStreetMap
+        </a>
       </div>
 
       <style>{`
@@ -188,7 +196,9 @@ export function ZoneMapClient({ activeSlug, onActiveChange }: Props) {
           outline: none;
         }
         .zone-map-wrap .leaflet-tile-pane {
-          filter: sepia(8%) saturate(82%) brightness(1.02) contrast(0.97);
+          /* Muted "paper" look on top of the colourful OSM style */
+          filter: grayscale(1) sepia(18%) brightness(1.06) contrast(0.86);
+          opacity: 0.85;
         }
         .zone-map-wrap .leaflet-marker-icon { cursor: pointer; }
 

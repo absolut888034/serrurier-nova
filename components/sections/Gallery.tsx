@@ -144,8 +144,8 @@ export function Gallery() {
               lineHeight: 1.6,
             }}
           >
-            Captures réelles du quotidien : porte claquée à 23 h, cylindre A2P remplacé en quinze
-            minutes, gâche renforcée posée au millimètre. Sans mise en scène.
+            Le quotidien du métier : porte claquée à 23 h, cylindre remplacé, gâche réglée au
+            millimètre.
           </p>
         </div>
 

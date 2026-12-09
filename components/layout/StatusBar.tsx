@@ -1,5 +1,6 @@
 import { LiveDot } from "@/components/ui/LiveDot"
 import { LiveTime } from "@/components/ui/LiveTime"
+import { GOOGLE_PROFILE } from "@/lib/schema"
 
 export function StatusBar() {
   return (
@@ -38,7 +39,7 @@ export function StatusBar() {
           style={{ display: "flex", gap: "1.5rem", color: "var(--color-silver-2)" }}
         >
           <span>Vernier · 1219</span>
-          <span>5,0 ★ · 8 avis Google</span>
+          <span>{GOOGLE_PROFILE.ratingDisplay} ★ · {GOOGLE_PROFILE.count} avis Google</span>
           <span>Joignable 24h/24</span>
         </div>
       </div>

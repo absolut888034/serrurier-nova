@@ -87,37 +87,6 @@ export function FinalCTA() {
 
         <p
           style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "0.6rem",
-            fontFamily: "var(--font-body)",
-            fontSize: "0.78rem",
-            color: "var(--color-silver-2)",
-            margin: 0,
-          }}
-        >
-          <span style={{ textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 500 }}>
-            Ligne directe · WhatsApp
-          </span>
-          <span aria-hidden="true" style={{ opacity: 0.4 }}>—</span>
-          <a
-            href="tel:+41764750881"
-            style={{
-              fontFamily: "var(--font-mono)",
-              fontVariantNumeric: "tabular-nums",
-              color: "var(--color-silver)",
-              fontWeight: 500,
-              fontSize: "0.92rem",
-            }}
-          >
-            076 475 08 81
-          </a>
-        </p>
-
-        <p
-          style={{
             fontFamily: "var(--font-body)",
             fontSize: "0.72rem",
             letterSpacing: "0.16em",

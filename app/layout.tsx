@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { Fraunces, Geist_Mono, Inter_Tight } from "next/font/google"
 import "./globals.css"
-import { localBusinessSchema } from "@/lib/schema"
+import { localBusinessSchema, GOOGLE_PROFILE } from "@/lib/schema"
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -27,10 +27,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.serruriernova.ch"),
   title: {
     default: "Serrurier Genève · 24h/24 · 7j/7 — Nova ★ 5,0",
-    template: "%s · Serrurier Nova Genève",
+    template: "%s | Serrurier Nova",
   },
-  description:
-    "Serrurier à Genève, 24h/24 et 7j/7 dans tout le canton. ★ 5,0 sur Google · Devis annoncé avant tout déplacement · ☎ 022 557 65 59.",
+  description: `Serrurier à Genève 24h/24 : prix annoncé avant le déplacement, sans majoration la nuit. Artisan local à Vernier, ${GOOGLE_PROFILE.count} avis 5★. ☎ 022 557 65 59`,
   keywords: [
     "serrurier Genève",
     "serrurier urgence Genève",

@@ -9,10 +9,10 @@ import { Slider } from "@/components/ui/Slider"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { FinalCTA } from "@/components/sections/FinalCTA"
 
-import { breadcrumbSchema } from "@/lib/schema"
+import { breadcrumbSchema, GOOGLE_PROFILE } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "À propos · L'artisan derrière Serrurier Nova Genève",
+  title: "À propos · artisan serrurier à Vernier",
   description:
     "Un seul artisan, dix ans de métier à Genève. Pas de centrale, pas de sous-traitance. Découvrez l'histoire et la méthode de Serrurier Nova.",
   alternates: { canonical: "/a-propos" },
@@ -54,7 +54,7 @@ const VALUES = [
   },
   {
     k: "Outils non destructifs en priorité",
-    v: "Dans neuf cas sur dix, votre serrure reste utilisable après notre passage. Le perçage est le dernier recours, toujours annoncé avant. La porte qui se ferme à clé après notre intervention vaut mieux qu'une serrure cassée et remplacée à la va-vite.",
+    v: "Dans la grande majorité des cas, votre serrure reste utilisable après notre passage. Le perçage est le dernier recours, toujours annoncé avant. La porte qui se ferme à clé après notre intervention vaut mieux qu'une serrure cassée et remplacée à la va-vite.",
   },
   {
     k: "Tarifs identiques jour et nuit",
@@ -62,38 +62,23 @@ const VALUES = [
   },
 ]
 
-const TIMELINE = [
-  {
-    year: "2014",
-    event: "Premières interventions",
-    body: "Installation à Châtelaine (Vernier). Premiers dépannages d'urgence chez les voisins, comme artisan indépendant.",
-  },
-  {
-    year: "2016",
-    event: "Certifications Kaba & Fichet",
-    body: "Formation et habilitations chez les principaux constructeurs suisses et européens.",
-  },
-  {
-    year: "2018",
-    event: "Régies & assurances",
-    body: "Mandats récurrents avec les principales régies genevoises. Facturation conforme aux assurances habitations du canton.",
-  },
-  {
-    year: "2020",
-    event: "Couverture cantonale complète",
-    body: "Les 45 communes du canton de Genève desservies 24h/24 et 7j/7. Stock élargi pour intervention sans aller-retour.",
-  },
-  {
-    year: "2023",
-    event: "Spécialisation urgence 24h/24",
-    body: "Recentrage du métier sur l'ouverture de porte, le changement de serrure et le dépannage après effraction — les trois prestations qui demandent un vrai artisan à toute heure.",
-  },
-  {
-    year: "2026",
-    event: "Refonte digitale",
-    body: "Nouvelle présence en ligne pour offrir aux Genevois la même transparence que sur place.",
-  },
-] as const
+/**
+ * Verifiable facts only (audit T6: helps AI assistants and Google cite the business).
+ * TODO Mate: nom de l'artisan + photo, assurance RC professionnelle (compagnie),
+ * formations éventuelles — à ajouter seulement si c'est vérifiable.
+ */
+const FACTS: { k: string; v: string }[] = [
+  { k: "Activité", v: "Serrurier, artisan indépendant (entreprise individuelle)" },
+  { k: "Depuis", v: "2014" },
+  { k: "Atelier", v: "Chemin De-Maisonneuve 12D, 1219 Vernier (Châtelaine)" },
+  { k: "Zone", v: "Tout le canton de Genève" },
+  { k: "Prestations", v: "Ouverture de porte, changement de serrure et de cylindre, dépannage après effraction" },
+  { k: "Disponibilité", v: "24h/24, 7j/7, sans majoration la nuit, le week-end et les jours fériés" },
+  { k: "Prix", v: "Annoncé au téléphone avant tout déplacement" },
+  { k: "Paiement", v: "Carte, TWINT, espèces ou facture — facture détaillée remise sur place" },
+  { k: "Langues", v: "Français, anglais" },
+  { k: "Téléphone", v: "022 557 65 59 · WhatsApp 076 475 08 81" },
+]
 
 export default function AProposPage() {
   return (
@@ -220,7 +205,7 @@ export default function AProposPage() {
                   }}
                 >
                   Serrurier Nova est une entreprise indépendante installée à Châtelaine, dans la
-                  commune de Vernier. Dix ans de métier, le canton de Genève comme terrain de
+                  commune de Vernier. Depuis 2014, le canton de Genève comme terrain de
                   travail, et une seule règle : la personne qui répond au téléphone est celle qui
                   vient chez vous.
                 </p>
@@ -236,8 +221,7 @@ export default function AProposPage() {
                   }}
                 >
                   Pas de centrale. Pas de sous-traitance. Pas de tarif gonflé la nuit. C'est ce
-                  qui sépare un artisan d'une plateforme — et c'est aussi pourquoi nos clients
-                  reviennent.
+                  qui sépare un artisan d'une plateforme.
                 </p>
               </div>
 
@@ -384,7 +368,7 @@ export default function AProposPage() {
           </div>
         </section>
 
-        {/* TIMELINE */}
+        {/* FACTS — "fiche d'identité" */}
         <section
           style={{
             background: "var(--color-paper-2)",
@@ -406,7 +390,7 @@ export default function AProposPage() {
                 textAlign: "center",
               }}
             >
-              Dix ans{" "}
+              Serrurier Nova{" "}
               <em
                 style={{
                   fontStyle: "italic",
@@ -415,101 +399,61 @@ export default function AProposPage() {
                   color: "var(--color-brass-deep)",
                 }}
               >
-                en quelques dates.
+                en bref.
               </em>
             </h2>
 
-            <ol
-              style={{
-                listStyle: "none",
-                margin: 0,
-                padding: 0,
-                position: "relative",
-              }}
-            >
-              {/* Vertical line */}
-              <span
-                aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  top: 8,
-                  bottom: 8,
-                  left: "5.5rem",
-                  width: 1,
-                  background: "var(--color-hairline-dark)",
-                }}
-                className="ap-timeline-line"
-              />
-
-              {TIMELINE.map((t, i) => (
-                <li
-                  key={t.year}
+            <dl style={{ margin: 0, borderTop: "2px solid var(--color-navy)" }}>
+              {FACTS.map((f) => (
+                <div
+                  key={f.k}
+                  className="ap-fact"
                   style={{
-                    position: "relative",
-                    paddingLeft: "7.5rem",
-                    paddingBottom: i === TIMELINE.length - 1 ? 0 : "2rem",
+                    display: "grid",
+                    gridTemplateColumns: "1fr",
+                    gap: "0.2rem 1.5rem",
+                    padding: "0.95rem 0",
+                    borderBottom: "1px solid var(--color-hairline-dark)",
                   }}
-                  className="ap-timeline-item"
                 >
-                  <span
-                    aria-hidden="true"
+                  <dt
                     style={{
-                      position: "absolute",
-                      left: "calc(5.5rem - 6px)",
-                      top: 12,
-                      width: 13,
-                      height: 13,
-                      borderRadius: "50%",
-                      background: "var(--color-paper)",
-                      border: "2px solid var(--color-brass)",
-                      boxShadow: "0 0 0 3px var(--color-paper-2)",
-                    }}
-                  />
-                  <span
-                    style={{
-                      position: "absolute",
-                      left: 0,
-                      top: 8,
-                      fontFamily: "var(--font-display)",
-                      fontStyle: "italic",
-                      fontVariationSettings: '"SOFT" 70',
-                      fontSize: "1.6rem",
-                      fontWeight: 500,
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.7rem",
+                      letterSpacing: "0.14em",
+                      textTransform: "uppercase",
                       color: "var(--color-brass-deep)",
-                      width: "4.5rem",
-                      textAlign: "right",
-                    }}
-                  >
-                    {t.year}
-                  </span>
-                  <h3
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "1.2rem",
                       fontWeight: 600,
-                      letterSpacing: "-0.012em",
-                      color: "var(--color-ink)",
-                      margin: "0 0 0.35rem",
+                      paddingTop: "0.2rem",
                     }}
                   >
-                    {t.event}
-                  </h3>
-                  <p
-                    style={{
-                      fontFamily: "var(--font-body)",
-                      fontSize: "0.95rem",
-                      color: "var(--color-ink-2)",
-                      lineHeight: 1.6,
-                      margin: 0,
-                      maxWidth: "55ch",
-                    }}
-                  >
-                    {t.body}
-                  </p>
-                </li>
+                    {f.k}
+                  </dt>
+                  <dd style={{ margin: 0, fontFamily: "var(--font-body)", fontSize: "1rem", color: "var(--color-ink)", lineHeight: 1.5 }}>
+                    {f.v}
+                  </dd>
+                </div>
               ))}
-            </ol>
+              <div
+                className="ap-fact"
+                style={{ display: "grid", gridTemplateColumns: "1fr", gap: "0.2rem 1.5rem", padding: "0.95rem 0", borderBottom: "1px solid var(--color-hairline-dark)" }}
+              >
+                <dt style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-brass-deep)", fontWeight: 600, paddingTop: "0.2rem" }}>
+                  Avis Google
+                </dt>
+                <dd style={{ margin: 0, fontFamily: "var(--font-body)", fontSize: "1rem", color: "var(--color-ink)", lineHeight: 1.5 }}>
+                  <a href={GOOGLE_PROFILE.url} target="_blank" rel="noopener" style={{ textDecoration: "underline", textDecorationColor: "var(--color-brass)", textUnderlineOffset: 3 }}>
+                    {GOOGLE_PROFILE.ratingDisplay} ★ sur {GOOGLE_PROFILE.count} avis
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
+          <style>{`
+            @media (min-width: 640px) {
+              .ap-fact { grid-template-columns: 10rem 1fr !important; }
+            }
+          `}</style>
         </section>
 
         <CTABanner
@@ -536,12 +480,6 @@ export default function AProposPage() {
         }
         @media (min-width: 720px) {
           .ap-values { grid-template-columns: repeat(2, 1fr) !important; gap: 1.5rem !important; }
-        }
-        @media (max-width: 640px) {
-          .ap-timeline-line { left: 0.65rem !important; }
-          .ap-timeline-item { padding-left: 2.2rem !important; }
-          .ap-timeline-item > span:nth-child(2) { position: static !important; width: auto !important; text-align: left !important; display: block !important; margin-bottom: 0.25rem !important; font-size: 1.3rem !important; }
-          .ap-timeline-item > span[aria-hidden="true"]:first-child { left: calc(0.65rem - 6px) !important; }
         }
       `}</style>
     </>

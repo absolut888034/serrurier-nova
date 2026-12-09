@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { REVIEWS } from "@/content/avis"
-import { reviewListSchema } from "@/lib/schema"
+import { reviewListSchema, GOOGLE_PROFILE } from "@/lib/schema"
 
 function initials(name: string) {
   return name
@@ -144,7 +144,7 @@ export function Avis() {
                   fontWeight: 600,
                 }}
               >
-                13 avis · Google
+                {GOOGLE_PROFILE.count} avis · Google
               </span>
             </div>
           </div>
@@ -323,7 +323,7 @@ export function Avis() {
           }}
         >
           <Link
-            href="https://www.google.com/search?q=Serrurier+Nova+Geneve"
+            href={GOOGLE_PROFILE.url}
             target="_blank"
             rel="noopener"
             style={{
@@ -337,7 +337,7 @@ export function Avis() {
               paddingBottom: 3,
             }}
           >
-            Voir les 13 avis sur Google →
+            Voir les {GOOGLE_PROFILE.count} avis sur Google →
           </Link>
         </div>
       </div>

@@ -15,9 +15,9 @@ import { ZONES, proximityLabel, proximityColor } from "@/content/zones"
 import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "Serrurier d'urgence à Genève · 24h/24 · 7j/7",
+  title: { absolute: "Serrurier urgence Genève · 24h/24, 7j/7 | Nova" },
   description:
-    "Serrurier d'urgence à Genève, disponible 24h/24, 7j/7 dans tout le canton. Porte claquée, clés perdues, effraction. Devis et délai annoncés avant tout déplacement. ☎ 022 557 65 59.",
+    "Serrurier d'urgence à Genève 24h/24, 7j/7 : porte claquée, clés perdues, effraction. Prix annoncé avant de partir, même tarif la nuit. ☎ 022 557 65 59",
   alternates: { canonical: "/serrurier-urgence-24h" },
   openGraph: {
     title: "Serrurier d'urgence à Genève · 24h/24",
@@ -57,7 +57,7 @@ const URGENCE_TYPES = [
   },
   {
     k: "Effraction · cambriolage",
-    v: "Mise en sécurité immédiate, photos pour assurance, remplacement définitif sous 48 h.",
+    v: "Après le constat de police (117) : mise en sécurité de la porte, photos pour l'assurance, devis de remise en état.",
     icon: "⚠",
   },
   {
@@ -87,7 +87,7 @@ const URGENCE_FAQS = [
   },
   {
     q: "Vous travaillez avec mon assurance habitation ?",
-    a: "Oui. Notre facture est conforme aux exigences habituelles : libellé détaillé, photos avant/après si nécessaire, identification des pièces remplacées. La grande majorité des assurances genevoises remboursent (sous réserve de votre franchise).",
+    a: "Vous recevez une facture détaillée (pièces, main-d'œuvre, photos avant intervention en cas d'effraction). C'est le document que demandent en général les assurances ménage. La prise en charge dépend de votre contrat et de votre franchise.",
   },
   {
     q: "Vous intervenez dans toutes les communes du canton ?",
@@ -96,6 +96,38 @@ const URGENCE_FAQS = [
   {
     q: "Comment reconnaître un faux serrurier ?",
     a: "Quatre signes d'alerte : (1) numéro surtaxé ou annonce « dès 50–80 CHF » au téléphone ; (2) refus de donner un prix avant déplacement ; (3) pas d'adresse physique vérifiable dans le canton ; (4) paiement exigé uniquement en espèces. Si un de ces points apparaît, raccrochez.",
+  },
+  {
+    q: "Qui répond au téléphone à 3 heures du matin ?",
+    a: "L'artisan lui-même. Il n'y a pas de standard ni de centrale entre vous et lui. Si la ligne est occupée parce qu'il est déjà sur une intervention, rappelez ou envoyez un message WhatsApp au 076 475 08 81.",
+  },
+  {
+    q: "Puis-je payer par carte ou TWINT en pleine nuit ?",
+    a: "Oui. Carte, TWINT, espèces ou facture, à toute heure. Vous recevez une facture détaillée sur place.",
+  },
+  {
+    q: "Ma porte est claquée mais pas fermée à clé : est-ce vraiment une urgence ?",
+    a: "C'est l'urgence la plus fréquente, et souvent la plus simple : une porte seulement claquée s'ouvre en général sans abîmer la serrure. Précisez-le au téléphone, cela change la méthode et le prix.",
+  },
+] as const
+
+/** Night / weekend: what actually happens when you call. */
+const URGENCE_STEPS = [
+  {
+    k: "Vous appelez le 022 557 65 59",
+    v: "Le serrurier décroche lui-même, de jour comme de nuit, le dimanche comme un jour férié.",
+  },
+  {
+    k: "Il vous pose trois questions",
+    v: "Votre adresse, le type de porte (claquée ou fermée à clé) et ce qui s'est passé. Si vous connaissez la marque de la serrure, dites-la.",
+  },
+  {
+    k: "Prix et délai annoncés",
+    v: "Avant de partir, il vous annonce le prix et le délai pour votre adresse. Vous décidez à ce moment-là, sans engagement.",
+  },
+  {
+    k: "Intervention et facture",
+    v: "Sur place, ouverture ou mise en sécurité au prix annoncé. Paiement par carte, TWINT, espèces ou facture, facture détaillée remise.",
   },
 ] as const
 
@@ -126,6 +158,7 @@ export default function SerrurierUrgencePage() {
               serviceSchema({
                 name: "Serrurier d'urgence 24h/24 à Genève",
                 slug: "serrurier-urgence-24h",
+                path: "/serrurier-urgence-24h",
                 description:
                   "Intervention serrurerie d'urgence dans tout le canton de Genève, 24 heures sur 24, 7 jours sur 7. Délai et devis annoncés avant tout déplacement.",
                 image: "/images/svc-ouverture.png",
@@ -298,35 +331,6 @@ export default function SerrurierUrgencePage() {
                     <span>Formulaire si non-urgent</span>
                     <span aria-hidden="true">→</span>
                   </Link>
-                </div>
-
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    flexWrap: "wrap",
-                    gap: "0.5rem",
-                    marginTop: "1rem",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.76rem",
-                    color: "var(--color-silver-2)",
-                  }}
-                >
-                  <span style={{ textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 500 }}>
-                    Ligne directe · WhatsApp
-                  </span>
-                  <span aria-hidden="true" style={{ opacity: 0.4 }}>—</span>
-                  <a
-                    href={`tel:${CONTACT.mobile}`}
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontVariantNumeric: "tabular-nums",
-                      color: "var(--color-silver)",
-                      fontWeight: 500,
-                    }}
-                  >
-                    076 475 08 81
-                  </a>
                 </div>
 
                 <p
@@ -667,6 +671,94 @@ export default function SerrurierUrgencePage() {
           subtitle="Le serrurier vous répond directement, vous donne un délai et un prix avant tout déplacement."
           secondary={{ label: "Voir la couverture par commune", href: "#urg-delays" }}
         />
+
+        {/* NIGHT / WEEKEND — how an emergency call works */}
+        <section
+          style={{
+            background: "var(--color-paper)",
+            paddingTop: "clamp(3.5rem, 6vw, 5rem)",
+            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+            borderTop: "1px solid var(--color-hairline-dark)",
+          }}
+        >
+          <div className="container urg-night-grid" style={{ display: "grid", gridTemplateColumns: "1fr", gap: "2.5rem" }}>
+            <div>
+              <h2
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontWeight: 500,
+                  fontSize: "clamp(1.7rem, 3.2vw, 2.4rem)",
+                  letterSpacing: "-0.022em",
+                  lineHeight: 1.1,
+                  color: "var(--color-ink)",
+                  margin: "0 0 1.2rem",
+                  maxWidth: "22ch",
+                }}
+              >
+                La nuit, le dimanche,{" "}
+                <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-vermillion)" }}>
+                  un jour férié.
+                </em>
+              </h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1rem", maxWidth: "62ch" }}>
+                {[
+                  "Une urgence serrurerie arrive rarement aux heures de bureau. C'est justement la nuit et le week-end que les centrales d'appel gonflent leurs prix, parce que vous n'avez pas le temps de comparer.",
+                  "Chez Serrurier Nova, le tarif ne change pas avec l'heure : pas de majoration de nuit, de dimanche ni de jour férié. Le prix vous est annoncé au téléphone, avant le déplacement, et c'est ce prix que vous payez si la situation sur place correspond à ce que vous avez décrit.",
+                  "Le délai, lui, dépend de votre adresse, de l'heure et de l'intervention en cours. Nous ne l'affichons pas sur cette page : nous vous le donnons au téléphone, pour votre adresse et à ce moment-là, plutôt que de promettre un chiffre que la route ne tiendra pas.",
+                ].map((p, i) => (
+                  <p key={i} style={{ fontFamily: "var(--font-body)", fontSize: "1.02rem", color: "var(--color-ink-2)", lineHeight: 1.68, margin: 0 }}>
+                    {p}
+                  </p>
+                ))}
+                <p style={{ fontFamily: "var(--font-body)", fontSize: "1.02rem", color: "var(--color-ink-2)", lineHeight: 1.68, margin: 0 }}>
+                  En attendant, nos conseils{" "}
+                  <Link href="/blog/porte-claquee-que-faire" style={{ color: "var(--color-navy)", fontWeight: 600, textDecoration: "underline", textDecorationColor: "var(--color-brass)", textUnderlineOffset: 3 }}>
+                    si votre porte est claquée
+                  </Link>{" "}
+                  et pour{" "}
+                  <Link href="/blog/comment-reconnaitre-un-faux-serrurier" style={{ color: "var(--color-navy)", fontWeight: 600, textDecoration: "underline", textDecorationColor: "var(--color-brass)", textUnderlineOffset: 3 }}>
+                    reconnaître un faux serrurier
+                  </Link>
+                  . Et sur notre page{" "}
+                  <Link href="/tarifs" style={{ color: "var(--color-navy)", fontWeight: 600, textDecoration: "underline", textDecorationColor: "var(--color-brass)", textUnderlineOffset: 3 }}>
+                    tarifs
+                  </Link>
+                  , comment nous fixons le prix.
+                </p>
+              </div>
+            </div>
+
+            <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "0.8rem", alignSelf: "start" }}>
+              {URGENCE_STEPS.map((st, i) => (
+                <li
+                  key={st.k}
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "auto 1fr",
+                    gap: "1rem",
+                    background: "var(--color-paper-2)",
+                    border: "1px solid var(--color-hairline-dark)",
+                    borderRadius: 12,
+                    padding: "1.1rem 1.2rem",
+                  }}
+                >
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.78rem", color: "var(--color-vermillion)", fontWeight: 600, paddingTop: "0.15rem" }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.08rem", fontWeight: 600, color: "var(--color-ink)", margin: "0 0 0.3rem" }}>{st.k}</h3>
+                    <p style={{ fontFamily: "var(--font-body)", fontSize: "0.92rem", color: "var(--color-ink-2)", lineHeight: 1.55, margin: 0 }}>{st.v}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <style>{`
+            @media (min-width: 900px) {
+              .urg-night-grid { grid-template-columns: 1.2fr 1fr !important; gap: 3.5rem !important; }
+            }
+          `}</style>
+        </section>
 
         {/* FAQ */}
         <section

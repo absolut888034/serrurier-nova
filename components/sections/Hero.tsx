@@ -197,38 +197,6 @@ export function Hero() {
             </Link>
           </div>
 
-          {/* Secondary line: mobile / WhatsApp */}
-          <div
-            className="hero-reveal hero-reveal-4"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.5rem",
-              marginTop: "-1.75rem",
-              marginBottom: "2.5rem",
-              fontFamily: "var(--font-body)",
-              fontSize: "0.78rem",
-              color: "var(--color-silver-2)",
-              letterSpacing: "0.01em",
-            }}
-          >
-            <span style={{ textTransform: "uppercase", letterSpacing: "0.08em" }}>
-              Ligne directe · WhatsApp
-            </span>
-            <span aria-hidden="true" style={{ opacity: 0.4 }}>—</span>
-            <a
-              href="tel:+41764750881"
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontVariantNumeric: "tabular-nums",
-                color: "var(--color-silver)",
-                fontWeight: 500,
-              }}
-            >
-              076 475 08 81
-            </a>
-          </div>
-
           {/* Stats */}
           <dl
             className="hero-reveal hero-reveal-5 hero-stats"

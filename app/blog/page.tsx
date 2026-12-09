@@ -12,7 +12,7 @@ import { BLOG_POSTS } from "@/content/blog"
 import { breadcrumbSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "Blog · Conseils serrurerie & sécurité à Genève",
+  title: "Conseils serrurerie à Genève · Blog",
   description:
     "Articles pratiques sur la serrurerie, la sécurité résidentielle et le bon réflexe en cas d'urgence à Genève. Par un artisan local, sans jargon.",
   alternates: { canonical: "/blog" },
@@ -405,6 +405,54 @@ export default function BlogHubPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* HUB SUMMARIES — one paragraph per article (audit T4) */}
+        <section
+          style={{
+            background: "var(--color-paper)",
+            paddingTop: "clamp(3rem, 5vw, 4rem)",
+            paddingBottom: "clamp(3rem, 5vw, 4rem)",
+            borderTop: "1px solid var(--color-hairline-dark)",
+          }}
+        >
+          <div className="container" style={{ maxWidth: 900, marginInline: "auto" }}>
+            <h2
+              style={{
+                fontFamily: "var(--font-display)",
+                fontWeight: 500,
+                fontSize: "clamp(1.45rem, 2.6vw, 1.9rem)",
+                letterSpacing: "-0.022em",
+                color: "var(--color-ink)",
+                margin: "0 0 0.8rem",
+              }}
+            >
+              Ce que vous trouverez dans nos guides
+            </h2>
+            <p style={{ fontFamily: "var(--font-body)", fontSize: "1rem", color: "var(--color-ink-2)", lineHeight: 1.68, margin: "0 0 2rem", maxWidth: "66ch" }}>
+              Ces articles répondent aux questions fréquentes quand on cherche un serrurier à Genève : que faire
+              quand la porte se referme, comment éviter les arnaques, comment renforcer une porte d&apos;entrée. Ils sont écrits
+              pour vous aider à décider, même si vous n&apos;appelez pas de serrurier.
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+              {sorted.map((post) => (
+                <article key={post.slug}>
+                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem", fontWeight: 600, color: "var(--color-ink)", margin: "0 0 0.5rem" }}>
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h3>
+                  <p style={{ fontFamily: "var(--font-body)", fontSize: "0.98rem", color: "var(--color-ink-2)", lineHeight: 1.65, margin: 0, maxWidth: "66ch" }}>
+                    {post.summary ?? post.excerpt}
+                  </p>
+                  <Link
+                    href={`/blog/${post.slug}`}
+                    style={{ display: "inline-block", marginTop: "0.6rem", fontFamily: "var(--font-body)", fontSize: "0.88rem", fontWeight: 600, color: "var(--color-navy)", borderBottom: "1.5px solid var(--color-brass)" }}
+                  >
+                    Lire l&apos;article →
+                  </Link>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

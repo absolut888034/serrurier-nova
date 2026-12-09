@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   if (!post) return {}
 
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -496,12 +496,33 @@ export default async function BlogPostPage({ params }: PageParams) {
           </section>
         )}
 
+        {post.serviceLink && (
+          <section style={{ background: "var(--color-paper)", paddingBottom: "2.5rem" }}>
+            <div className="container" style={{ maxWidth: 760, marginInline: "auto" }}>
+              <Link
+                href={post.serviceLink.href}
+                style={{
+                  display: "inline-block",
+                  fontFamily: "var(--font-body)",
+                  fontSize: "1rem",
+                  fontWeight: 600,
+                  color: "var(--color-navy)",
+                  borderBottom: "1.5px solid var(--color-brass)",
+                  paddingBottom: 2,
+                }}
+              >
+                {post.serviceLink.label} →
+              </Link>
+            </div>
+          </section>
+        )}
+
         <CTABanner
           variant="navy"
           eyebrow="Genève · 24h/24"
           title="Besoin d'un serrurier"
           titleAccent="maintenant ?"
-          subtitle="Réponse directe par l'artisan, devis et délai annoncés au téléphone avant tout déplacement, dans tout le canton."
+          subtitle="Réponse directe par l'artisan, prix et délai annoncés au téléphone avant tout déplacement, dans tout le canton."
           secondary={{ label: "Formulaire de contact", href: "/#contact" }}
         />
 

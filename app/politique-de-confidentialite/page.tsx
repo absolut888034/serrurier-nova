@@ -8,7 +8,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb"
 import { breadcrumbSchema, CONTACT } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "Politique de confidentialité · Serrurier Nova Genève",
+  title: { absolute: "Politique de confidentialité · Serrurier Nova" },
   description:
     "Comment Serrurier Nova Genève collecte, utilise et protège vos données personnelles. Conforme à la LPD suisse et au RGPD européen.",
   alternates: { canonical: "/politique-de-confidentialite" },
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
             <PrivacySection title="1. Qui sommes-nous ?">
               <p>
                 <strong>Serrurier Nova Genève</strong>, entreprise individuelle, sise au Chemin
-                De-Maisonneuve 12D, 1219 Châtelaine (Vernier), canton de Genève, Suisse, est
+                De-Maisonneuve 12D, 1219 Vernier, canton de Genève, Suisse, est
                 responsable du traitement des données personnelles collectées via le présent
                 site internet.
               </p>
@@ -114,10 +114,6 @@ export default function PrivacyPage() {
                 ou par téléphone au{" "}
                 <a href={`tel:${CONTACT.phone}`} className="privacy-link">
                   +41 22 557 65 59
-                </a>{" "}
-                — ligne directe et WhatsApp au{" "}
-                <a href={`tel:${CONTACT.mobile}`} className="privacy-link">
-                  +41 76 475 08 81
                 </a>
                 .
               </p>

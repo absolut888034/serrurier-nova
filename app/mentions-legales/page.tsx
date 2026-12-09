@@ -8,7 +8,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb"
 import { breadcrumbSchema, CONTACT } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "Mentions légales · Serrurier Nova Genève",
+  title: { absolute: "Mentions légales · Serrurier Nova Genève" },
   description: "Informations légales relatives à Serrurier Nova Genève — éditeur, hébergement, propriété intellectuelle.",
   alternates: { canonical: "/mentions-legales" },
   robots: { index: true, follow: true },
@@ -85,7 +85,7 @@ export default function MentionsLegalesPage() {
                 <br />
                 Chemin De-Maisonneuve 12D
                 <br />
-                1219 Châtelaine — Vernier
+                1219 Vernier (Châtelaine)
                 <br />
                 Canton de Genève, Suisse
               </p>
@@ -95,8 +95,8 @@ export default function MentionsLegalesPage() {
                   +41 22 557 65 59
                 </a>
                 <br />
-                Mobile · WhatsApp :{" "}
-                <a href={`tel:${CONTACT.mobile}`} className="legal-link">
+                Mobile :{" "}
+                <a href="tel:+41764750881" className="legal-link">
                   +41 76 475 08 81
                 </a>
                 <br />

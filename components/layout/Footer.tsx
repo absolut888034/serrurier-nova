@@ -1,20 +1,21 @@
 import Link from "next/link"
 import { Logo } from "@/components/ui/Logo"
 import { CONTACT } from "@/lib/schema"
-import { ZONES } from "@/content/zones"
 
 const SERVICES_LINKS = [
   { href: "/services/ouverture-de-porte", label: "Ouverture de porte" },
   { href: "/services/changement-de-serrure", label: "Changement de serrure" },
   { href: "/services/depannage-apres-effraction", label: "Après effraction" },
+  { href: "/serrurier-urgence-24h", label: "Serrurier d'urgence 24h/24" },
+  { href: "/tarifs", label: "Tarifs" },
+  { href: "/locksmith", label: "English-speaking locksmith" },
 ] as const
 
-// Link every commune from the footer so each page exposes a crawl path to
-// every zone page (internal discovery + link equity for local SEO).
 const ZONES_LINKS = [
-  ...[...ZONES]
-    .sort((a, b) => a.order - b.order)
-    .map((z) => ({ href: `/zones/${z.slug}`, label: z.shortName ?? z.name })),
+  { href: "/zones/geneve", label: "Genève" },
+  { href: "/zones/vernier", label: "Vernier" },
+  { href: "/zones/carouge", label: "Carouge" },
+  { href: "/zones/meyrin", label: "Meyrin" },
   { href: "/zones", label: "Toutes les communes →" },
 ] as const
 
@@ -120,21 +121,9 @@ export function Footer() {
                   022 557 65 59
                 </a>
               </li>
-              <li style={{ display: "flex", flexDirection: "column", gap: "0.15rem" }}>
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.68rem",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    color: "var(--color-silver-2)",
-                    fontWeight: 500,
-                  }}
-                >
-                  Ligne directe · WhatsApp
-                </span>
+              <li>
                 <a
-                  href={`tel:${CONTACT.mobile}`}
+                  href="tel:+41764750881"
                   style={{
                     fontFamily: "var(--font-mono)",
                     fontVariantNumeric: "tabular-nums",
@@ -255,6 +244,15 @@ export function Footer() {
             >
               Politique de confidentialité
             </Link>
+            <a
+              href="https://nexa-lab.ch"
+              target="_blank"
+              rel="noopener"
+              style={{ transition: "color 0.2s ease", padding: "0.6rem 0", display: "inline-flex", alignItems: "center", minHeight: 44 }}
+              className="footer-link"
+            >
+              Site réalisé par NexaLab
+            </a>
           </span>
         </div>
       </div>

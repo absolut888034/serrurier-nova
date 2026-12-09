@@ -230,40 +230,6 @@ export function MobileMenu({ items }: { items: readonly NavItem[] }) {
                 <span>022 557 65 59</span>
               </a>
 
-              <a
-                href="tel:+41764750881"
-                onClick={() => setOpen(false)}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "0.6rem",
-                  padding: "0.85rem 1.25rem",
-                  background: "transparent",
-                  border: "1px solid rgba(13, 18, 38, 0.14)",
-                  borderRadius: 999,
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.78rem",
-                  color: "var(--color-ink-2)",
-                  transition: "border-color 0.2s ease, background 0.2s ease",
-                }}
-              >
-                <span style={{ textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 500 }}>
-                  Ligne directe · WhatsApp
-                </span>
-                <span aria-hidden="true" style={{ opacity: 0.4 }}>—</span>
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontVariantNumeric: "tabular-nums",
-                    fontWeight: 600,
-                    color: "var(--color-navy)",
-                  }}
-                >
-                  076 475 08 81
-                </span>
-              </a>
-
               <div
                 style={{
                   display: "flex",

@@ -13,9 +13,9 @@ import { ZONES, proximityColor } from "@/content/zones"
 import { breadcrumbSchema, faqSchema, serviceSchema, CONTACT } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "Locksmith Geneva · 24/7 — Nova ★ 5,0",
+  title: { absolute: "Locksmith Geneva 24/7 · English-speaking | Nova" },
   description:
-    "English-speaking locksmith in Geneva, available 24/7 across the canton. ★ 5.0 on Google. Door lockouts, lock replacements, post-burglary security. Price and ETA confirmed by phone before any travel. ☎ 022 557 65 59.",
+    "English-speaking locksmith in Geneva, 24/7 across the canton: lockouts, lock changes, post-burglary. Price confirmed by phone before we travel. ☎ 022 557 65 59",
   alternates: {
     canonical: "/locksmith",
     languages: {
@@ -45,17 +45,17 @@ export const metadata: Metadata = {
 const SERVICES_EN = [
   {
     k: "Lockouts",
-    v: "Slammed door, lost keys, broken cylinder. Non-destructive opening in 9 out of 10 cases.",
+    v: "Slammed door, lost keys, key broken in the lock. Non-destructive opening whenever possible — you keep your lock in most cases.",
     href: "/services/ouverture-de-porte",
   },
   {
     k: "Lock replacement",
-    v: "All European brands — Kaba, Fichet, Bricard, Mul-T-Lock. High-security cylinders on request.",
+    v: "Cylinders and complete locks — Kaba, KESO, Dom, Fichet, Mul-T-Lock and more. High-security cylinders on request.",
     href: "/services/changement-de-serrure",
   },
   {
     k: "Post-burglary",
-    v: "Immediate securing, photo report for insurance, full repair within 48 hours.",
+    v: "After the police report: the door is secured the same night, with photos and a detailed invoice for your insurer.",
     href: "/services/depannage-apres-effraction",
   },
 ] as const
@@ -64,7 +64,7 @@ const TRUST_POINTS = [
   { k: "English spoken", v: "Direct conversation with the locksmith, no language barrier." },
   { k: "Transparent pricing", v: "Price quoted on the phone before any travel. No hidden fees." },
   { k: "No surcharge nights or weekends", v: "Same rates 24/7, 365 days a year." },
-  { k: "Insurance-grade invoice", v: "Detailed invoice accepted by all Swiss insurance providers." },
+  { k: "Detailed invoice", v: "Every part and every step itemised — the document household insurers usually ask for." },
 ] as const
 
 const FAQ_EN = [
@@ -78,16 +78,50 @@ const FAQ_EN = [
   },
   {
     q: "Will you damage my door?",
-    a: "In 9 out of 10 cases, no. We always start with non-destructive techniques (picking, bypass tools, half-cylinder). Drilling is only used when the lock genuinely resists — and we always tell you before doing so.",
+    a: "We always start with non-destructive techniques (picking, bypass tools). Drilling is only used when the lock genuinely resists — and we tell you, with the price of any replacement part, before doing so.",
   },
   {
-    q: "Do you work with my insurance company?",
-    a: "Yes. Our invoice meets the standard requirements of all Swiss insurers: detailed itemisation, before/after photos when relevant, identification of replaced parts. Most policies cover the intervention (subject to your deductible).",
+    q: "Will my insurance cover it?",
+    a: "After a burglary, Swiss household contents insurance (assurance ménage) usually covers the damage, subject to your policy and deductible. You receive a detailed invoice with photos taken before the work. For a simple lockout, coverage depends on your contract — check it.",
   },
   {
     q: "Can I get an English-speaking locksmith?",
-    a: "Yes — that's what this page is for. The locksmith who picks up the phone speaks fluent English and can handle your job end-to-end without translation.",
+    a: "Yes — that's what this page is for. The locksmith who picks up the phone speaks English and can handle your job end-to-end without translation.",
   },
+  {
+    q: "How do I pay?",
+    a: "By card, TWINT, cash or invoice — at any hour. You get a detailed invoice on the spot.",
+  },
+  {
+    q: "I rent my flat. Can I change the lock?",
+    a: "You can have the cylinder changed — keep the old one and put it back when you move out. To replace the whole lock, ask your régie (property management agency) first, as the door belongs to the landlord.",
+  },
+  {
+    q: "I lost the key card of my cylinder. What now?",
+    a: "Many Swiss cylinders come with a key card (carte de propriété): without it, the manufacturer won't cut new keys. The simplest fix is a new cylinder, which comes with new keys and a new card. We quote the price on the phone first.",
+  },
+] as const
+
+/* TODO Mate: confirmer si la facture peut être établie en anglais ; si oui, l'ajouter. */
+
+/** Swiss-French terms that English-speaking residents meet in a lock emergency. */
+const GLOSSARY = [
+  { fr: "Porte claquée", en: "The door slammed shut but was not locked with the key. Usually the quickest and simplest to open." },
+  { fr: "Porte fermée à clé", en: "The door was locked with the key (deadbolt engaged). Needs a different technique — say which one it is when you call." },
+  { fr: "Cylindre", en: "The lock cylinder, where the key goes. Changing it gives you new keys without replacing the whole lock." },
+  { fr: "Carte de propriété", en: "The key card supplied with many cylinders. Required to order duplicate keys." },
+  { fr: "Régie / gérance", en: "The property management agency acting for your landlord. Tell them about any change to the door." },
+  { fr: "Concierge", en: "The building caretaker. Can sometimes confirm that you live there, or open the main entrance." },
+  { fr: "Assurance ménage", en: "Household contents insurance — the policy that usually covers burglary damage." },
+  { fr: "117", en: "Swiss police emergency number. Call it first after a burglary, before touching anything." },
+] as const
+
+const INTERNATIONAL_AREAS = [
+  { name: "Genève centre", href: "/zones/geneve", v: "Pâquis, Champel, Eaux-Vives and the area around the Palais des Nations." },
+  { name: "Le Grand-Saconnex", href: "/zones/grand-saconnex", v: "Between the airport and the international organisations." },
+  { name: "Meyrin", href: "/zones/meyrin", v: "Home to CERN and many researchers on short or long stays." },
+  { name: "Versoix", href: "/zones/versoix", v: "Lakeside commune in the north of the canton." },
+  { name: "Vernier", href: "/zones/vernier", v: "Where our workshop is, in Châtelaine." },
 ] as const
 
 export default function LocksmithEnglishPage() {
@@ -285,35 +319,6 @@ export default function LocksmithEnglishPage() {
                   >
                     <span>Email enquiry</span>
                     <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    flexWrap: "wrap",
-                    gap: "0.5rem",
-                    marginTop: "1rem",
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.76rem",
-                    color: "var(--color-silver-2)",
-                  }}
-                >
-                  <span style={{ textTransform: "uppercase", letterSpacing: "0.1em", fontWeight: 500 }}>
-                    Mobile · WhatsApp
-                  </span>
-                  <span aria-hidden="true" style={{ opacity: 0.4 }}>—</span>
-                  <a
-                    href={`tel:${CONTACT.mobile}`}
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontVariantNumeric: "tabular-nums",
-                      color: "var(--color-silver)",
-                      fontWeight: 500,
-                    }}
-                  >
-                    +41 76 475 08 81
                   </a>
                 </div>
 
@@ -693,6 +698,87 @@ export default function LocksmithEnglishPage() {
               ))}
             </ul>
           </div>
+        </section>
+
+        {/* INTERNATIONAL GENEVA + GLOSSARY */}
+        <section
+          lang="en"
+          style={{
+            background: "var(--color-paper)",
+            paddingTop: "clamp(3.5rem, 6vw, 5rem)",
+            paddingBottom: "clamp(3.5rem, 6vw, 5rem)",
+            borderTop: "1px solid var(--color-hairline-dark)",
+          }}
+        >
+          <div className="container lk-intl-grid" style={{ display: "grid", gridTemplateColumns: "1fr", gap: "2.5rem" }}>
+            <div>
+              <h2
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontWeight: 500,
+                  fontSize: "clamp(1.7rem, 3.2vw, 2.4rem)",
+                  letterSpacing: "-0.022em",
+                  lineHeight: 1.1,
+                  color: "var(--color-ink)",
+                  margin: "0 0 1.2rem",
+                }}
+              >
+                A locksmith for{" "}
+                <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
+                  international Geneva.
+                </em>
+              </h2>
+              <div style={{ display: "flex", flexDirection: "column", gap: "1rem", maxWidth: "62ch" }}>
+                {[
+                  "Being locked out is stressful enough without having to explain it in French. Geneva is home to many people who work for an international organisation, a multinational or CERN, or who have just moved here for a few months. You can describe your situation in English, agree on the price in English and get the job done without a translator.",
+                  "When you call, we ask three things: your address, whether the door is slammed or locked with the key, and what happened. We then give you the price and the expected delay for your address — before we leave. There is no surcharge at night, at weekends or on public holidays.",
+                  "If you rent, you don't need your régie's permission to get back into your own flat. Keep the invoice: it shows what was done and is useful if you need to explain the situation to your landlord or your insurer afterwards.",
+                ].map((p, i) => (
+                  <p key={i} style={{ fontFamily: "var(--font-body)", fontSize: "1.02rem", color: "var(--color-ink-2)", lineHeight: 1.68, margin: 0 }}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+
+              <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.25rem", fontWeight: 600, color: "var(--color-ink)", margin: "2rem 0 0.9rem" }}>
+                Areas with many English-speaking residents
+              </h3>
+              <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+                {INTERNATIONAL_AREAS.map((a) => (
+                  <li key={a.href} style={{ fontFamily: "var(--font-body)", fontSize: "0.96rem", color: "var(--color-ink-2)", lineHeight: 1.55 }}>
+                    <Link href={a.href} hrefLang="fr" style={{ color: "var(--color-navy)", fontWeight: 600, textDecoration: "underline", textDecorationColor: "var(--color-brass)", textUnderlineOffset: 3 }}>
+                      {a.name}
+                    </Link>{" "}
+                    — {a.v}
+                  </li>
+                ))}
+                <li style={{ fontFamily: "var(--font-body)", fontSize: "0.96rem", color: "var(--color-ink-2)", lineHeight: 1.55 }}>
+                  And Cologny, Chêne-Bougeries and every other commune of the canton.
+                </li>
+              </ul>
+            </div>
+
+            <aside style={{ alignSelf: "start", background: "var(--color-paper-2)", border: "1px solid var(--color-hairline-dark)", borderRadius: 14, padding: "1.5rem 1.6rem" }}>
+              <h2 style={{ fontFamily: "var(--font-display)", fontSize: "1.3rem", fontWeight: 600, color: "var(--color-ink)", margin: "0 0 1rem" }}>
+                Lock emergency glossary: French → English
+              </h2>
+              <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                {GLOSSARY.map((g) => (
+                  <div key={g.fr}>
+                    <dt lang="fr" style={{ fontFamily: "var(--font-body)", fontWeight: 700, fontSize: "0.95rem", color: "var(--color-ink)" }}>
+                      {g.fr}
+                    </dt>
+                    <dd style={{ margin: "0.15rem 0 0", fontFamily: "var(--font-body)", fontSize: "0.9rem", color: "var(--color-ink-2)", lineHeight: 1.5 }}>{g.en}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </div>
+          <style>{`
+            @media (min-width: 960px) {
+              .lk-intl-grid { grid-template-columns: 1.3fr 1fr !important; gap: 3.5rem !important; }
+            }
+          `}</style>
         </section>
 
         {/* FAQ */}

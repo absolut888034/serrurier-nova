@@ -12,14 +12,14 @@ import { SERVICES } from "@/content/services"
 import { breadcrumbSchema, serviceListSchema, CONTACT } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "Tous nos services de serrurerie à Genève",
+  title: "Services de serrurerie à Genève",
   description:
-    "Ouverture de porte, changement de serrure, dépannage après effraction. Un artisan certifié, disponible 24h/24 dans tout le canton de Genève.",
+    "Ouverture de porte, changement de serrure, dépannage après effraction. Un artisan indépendant, joignable 24h/24 dans tout le canton de Genève.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Tous nos services de serrurerie à Genève",
     description:
-      "Trois prestations menées par un seul artisan certifié, joignable directement 24h/24 et 7j/7 dans tout le canton.",
+      "Trois prestations menées par un seul artisan indépendant, joignable directement 24h/24 et 7j/7 dans tout le canton.",
     type: "website",
     locale: "fr_CH",
   },
@@ -36,7 +36,7 @@ const PROCESS = [
   },
   {
     k: "Intervention",
-    v: "Outils non destructifs en priorité. Pièces de qualité reconnue.",
+    v: "Outils non destructifs en priorité. Toute pièce à remplacer est annoncée avant.",
   },
   {
     k: "Facture détaillée",
@@ -241,40 +241,6 @@ export default function ServicesPage() {
                   Répondu directement par l'artisan. Devis annoncé avant déplacement.
                 </span>
               </a>
-
-              <a
-                href={`tel:${CONTACT.mobile}`}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                  gap: "0.5rem",
-                  marginTop: "0.75rem",
-                  padding: "0.75rem 1.1rem",
-                  background: "rgba(28, 37, 72, 0.32)",
-                  border: "1px solid rgba(212, 216, 226, 0.12)",
-                  borderRadius: 10,
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.72rem",
-                  color: "var(--color-silver-2)",
-                  transition: "border-color 0.2s ease",
-                }}
-              >
-                <span style={{ textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 500 }}>
-                  Ligne directe · WhatsApp
-                </span>
-                <span aria-hidden="true" style={{ opacity: 0.4 }}>—</span>
-                <span
-                  style={{
-                    fontFamily: "var(--font-mono)",
-                    fontVariantNumeric: "tabular-nums",
-                    color: "var(--color-silver)",
-                    fontWeight: 600,
-                  }}
-                >
-                  076 475 08 81
-                </span>
-              </a>
             </div>
           </div>
         </section>
@@ -354,6 +320,75 @@ export default function ServicesPage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* WHICH SERVICE? — short guide (audit: hub page too thin) */}
+        <section
+          style={{
+            background: "var(--color-paper)",
+            paddingTop: "clamp(3rem, 5vw, 4rem)",
+            paddingBottom: "clamp(3rem, 5vw, 4rem)",
+            borderTop: "1px solid var(--color-hairline-dark)",
+          }}
+        >
+          <div className="container" style={{ maxWidth: 960, marginInline: "auto" }}>
+            <h2
+              style={{
+                fontFamily: "var(--font-display)",
+                fontWeight: 500,
+                fontSize: "clamp(1.6rem, 3vw, 2.2rem)",
+                letterSpacing: "-0.022em",
+                lineHeight: 1.1,
+                color: "var(--color-ink)",
+                margin: "0 0 1.4rem",
+              }}
+            >
+              Quelle prestation{" "}
+              <em style={{ fontStyle: "italic", fontVariationSettings: '"SOFT" 70', fontWeight: 400, color: "var(--color-brass-deep)" }}>
+                pour votre situation ?
+              </em>
+            </h2>
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.6rem" }}>
+              {[
+                {
+                  h: "Vous êtes à la porte de chez vous",
+                  p: "Porte claquée, clés oubliées à l'intérieur, clé cassée dans la serrure, serrure qui ne tourne plus : c'est une ouverture de porte. Nous commençons toujours par les techniques qui préservent la serrure. Si vos clés sont perdues plutôt qu'oubliées, nous vous proposerons ensuite de changer le cylindre.",
+                  href: "/services/ouverture-de-porte",
+                  label: "Ouverture de porte",
+                },
+                {
+                  h: "Vous voulez reprendre la main sur vos clés",
+                  p: "Emménagement, clés perdues, colocation qui se termine, serrure ancienne ou poignée usée : c'est un changement de serrure ou, le plus souvent, simplement de cylindre. Ce n'est en général pas urgent : nous convenons d'un moment qui vous arrange, avec le prix annoncé avant.",
+                  href: "/services/changement-de-serrure",
+                  label: "Changement de serrure",
+                },
+                {
+                  h: "Quelqu'un a forcé votre porte",
+                  p: "Appelez d'abord la police au 117. Ensuite, c'est un dépannage après effraction : mise en sécurité de la porte pour la nuit, photos pour votre assurance ménage, puis devis de remise en état.",
+                  href: "/services/depannage-apres-effraction",
+                  label: "Dépannage après effraction",
+                },
+              ].map((b) => (
+                <div key={b.href}>
+                  <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.2rem", fontWeight: 600, color: "var(--color-ink)", margin: "0 0 0.5rem" }}>{b.h}</h3>
+                  <p style={{ fontFamily: "var(--font-body)", fontSize: "1rem", color: "var(--color-ink-2)", lineHeight: 1.68, margin: 0, maxWidth: "66ch" }}>
+                    {b.p}{" "}
+                    <Link href={b.href} style={{ color: "var(--color-navy)", fontWeight: 600, textDecoration: "underline", textDecorationColor: "var(--color-brass)", textUnderlineOffset: 3 }}>
+                      {b.label} →
+                    </Link>
+                  </p>
+                </div>
+              ))}
+              <p style={{ fontFamily: "var(--font-body)", fontSize: "1rem", color: "var(--color-ink-2)", lineHeight: 1.68, margin: 0, maxWidth: "66ch" }}>
+                Pour ces trois prestations, les règles sont les mêmes : le prix est annoncé au téléphone avant le déplacement, il ne
+                change pas la nuit ni le week-end, et vous payez par carte, TWINT, en espèces ou sur facture. Détails sur notre page{" "}
+                <Link href="/tarifs" style={{ color: "var(--color-navy)", fontWeight: 600, textDecoration: "underline", textDecorationColor: "var(--color-brass)", textUnderlineOffset: 3 }}>
+                  tarifs
+                </Link>
+                .
+              </p>
+            </div>
           </div>
         </section>
 

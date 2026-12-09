@@ -30,7 +30,7 @@ const SLIDES = [
   {
     src: "/images/apropos-portrait.png",
     alt: "Portrait de l'artisan serrurier",
-    caption: "Artisan certifié · Toutes marques",
+    caption: "Artisan indépendant · Toutes marques",
   },
   {
     src: "/images/apropos-tools.png",
@@ -130,7 +130,7 @@ export function Apropos() {
             }}
           >
             Pas de centrale, pas de sous-traitance. Le serrurier qui répond au téléphone est celui
-            qui vient chez vous — avec son nom, son matériel et ses certifications.
+            qui vient chez vous, avec son matériel et une facture à son nom.
           </p>
         </div>
 

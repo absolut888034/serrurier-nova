@@ -7,9 +7,16 @@ const SITE_URL = "https://www.serruriernova.ch"
 const BUSINESS_NAME = "Serrurier Nova Genève"
 const PHONE = "+41225576559"
 const PHONE_DISPLAY = "+41 22 557 65 59"
-const MOBILE = "+41764750881"
-const MOBILE_DISPLAY = "+41 76 475 08 81"
 const EMAIL = "serruriernova@gmail.com"
+
+/** Google Business Profile — single source of truth for rating + review count.
+ *  Update `count` here when the profile gains reviews (shown in UI + JSON-LD). */
+export const GOOGLE_PROFILE = {
+  url: "https://www.google.com/maps?cid=11879900429991715778",
+  rating: 5.0,
+  ratingDisplay: "5,0",
+  count: 33,
+} as const
 
 export function localBusinessSchema() {
   return {
@@ -29,7 +36,7 @@ export function localBusinessSchema() {
     address: {
       "@type": "PostalAddress",
       streetAddress: "Chemin De-Maisonneuve 12D",
-      addressLocality: "Châtelaine",
+      addressLocality: "Vernier",
       postalCode: "1219",
       addressRegion: "Genève",
       addressCountry: "CH",
@@ -39,7 +46,7 @@ export function localBusinessSchema() {
       latitude: 46.2150,
       longitude: 6.0950,
     },
-    hasMap: "https://www.google.com/maps?q=Chemin+De-Maisonneuve+12D+1219+Ch%C3%A2telaine",
+    hasMap: GOOGLE_PROFILE.url,
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: [
@@ -68,6 +75,8 @@ export function localBusinessSchema() {
       { "@type": "City", name: "Le Grand-Saconnex" },
       { "@type": "City", name: "Versoix" },
       { "@type": "City", name: "Bernex" },
+      { "@type": "City", name: "Veyrier" },
+      { "@type": "City", name: "Troinex" },
       { "@type": "AdministrativeArea", name: "Canton de Genève" },
     ],
     contactPoint: [
@@ -84,27 +93,18 @@ export function localBusinessSchema() {
           closes: "23:59",
         },
       },
-      {
-        "@type": "ContactPoint",
-        telephone: MOBILE,
-        contactType: "customer service",
-        availableLanguage: ["French", "English"],
-        areaServed: "CH",
-        contactOption: "TollFree",
-      },
     ],
     knowsLanguage: ["fr", "en"],
     slogan: "Le serrurier de confiance à Genève, 24h/24",
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: "5.0",
-      reviewCount: "13",
+      ratingValue: GOOGLE_PROFILE.rating.toFixed(1),
+      reviewCount: String(GOOGLE_PROFILE.count),
       bestRating: "5",
       worstRating: "1",
     },
-    sameAs: [
-      // À compléter : URL Google Business Profile, Facebook, LinkedIn
-    ],
+    // TODO Mate: ajouter local.ch / search.ch et réseaux sociaux s'ils existent.
+    sameAs: [GOOGLE_PROFILE.url],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Prestations de serrurerie",
@@ -169,6 +169,8 @@ export interface ServiceSchemaInput {
   slug: string
   description: string
   image?: string
+  /** Absolute path override when the page does not live under /services/. */
+  path?: string
 }
 
 export function serviceSchema(s: ServiceSchemaInput) {
@@ -178,7 +180,7 @@ export function serviceSchema(s: ServiceSchemaInput) {
     name: s.name,
     description: s.description,
     serviceType: s.name,
-    url: `${SITE_URL}/services/${s.slug}`,
+    url: `${SITE_URL}${s.path ?? `/services/${s.slug}`}`,
     image: s.image ? `${SITE_URL}${s.image}` : undefined,
     provider: { "@id": `${SITE_URL}/#business` },
     areaServed: {
@@ -274,7 +276,5 @@ export function serviceListSchema(services: ServiceListEntry[]) {
 export const CONTACT = {
   phone: PHONE,
   phoneDisplay: PHONE_DISPLAY,
-  mobile: MOBILE,
-  mobileDisplay: MOBILE_DISPLAY,
   email: EMAIL,
 }

@@ -1,6 +1,7 @@
 import { REVIEWS } from "@/content/avis"
+import { GOOGLE_PROFILE } from "@/lib/schema"
 
-const GOOGLE_REVIEWS_URL = "https://www.google.com/search?q=Serrurier+Nova+Geneve"
+const GOOGLE_REVIEWS_URL = GOOGLE_PROFILE.url
 
 interface ZoneReviewsProps {
   /** Commune name, shown in the intro line. */
@@ -96,7 +97,7 @@ export function ZoneReviews({ zoneName, seed = 0 }: ZoneReviewsProps) {
             }}
           >
             <span style={{ color: "var(--color-brass)", fontSize: "0.95rem" }}>★ 5,0</span>
-            <span>· 13 avis Google →</span>
+            <span>· {GOOGLE_PROFILE.count} avis Google →</span>
           </a>
         </div>
 
@@ -110,8 +111,8 @@ export function ZoneReviews({ zoneName, seed = 0 }: ZoneReviewsProps) {
             maxWidth: "60ch",
           }}
         >
-          Note parfaite de 5,0 ★ sur 13 avis Google vérifiés — la même équipe
-          intervient à {zoneName} et dans tout le canton.
+          Note parfaite de {GOOGLE_PROFILE.ratingDisplay} ★ sur {GOOGLE_PROFILE.count} avis Google vérifiés — le même artisan
+          intervient {zoneName.startsWith("Le ") ? `au ${zoneName.slice(3)}` : `à ${zoneName}`} et dans tout le canton.
         </p>
 
         <ul

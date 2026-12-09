@@ -180,19 +180,11 @@ export function CTABanner({
           className="ctab-actions"
           style={{
             display: "flex",
-            flexDirection: "column",
-            gap: "0.75rem",
-            alignItems: "flex-start",
+            flexWrap: "wrap",
+            gap: "0.85rem",
+            alignItems: "center",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.85rem",
-              alignItems: "center",
-            }}
-          >
           <a
             href={`tel:${CONTACT.phone}`}
             className="ctab-primary"
@@ -252,35 +244,6 @@ export function CTABanner({
               </span>
             </Link>
           )}
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "0.5rem",
-              fontFamily: "var(--font-body)",
-              fontSize: "0.74rem",
-              color: s.subText,
-            }}
-          >
-            <span style={{ textTransform: "uppercase", letterSpacing: "0.12em", fontWeight: 500 }}>
-              Ligne directe · WhatsApp
-            </span>
-            <span aria-hidden="true" style={{ opacity: 0.4 }}>—</span>
-            <a
-              href={`tel:${CONTACT.mobile}`}
-              style={{
-                fontFamily: "var(--font-mono)",
-                fontVariantNumeric: "tabular-nums",
-                color: s.text,
-                fontWeight: 500,
-              }}
-            >
-              076 475 08 81
-            </a>
-          </div>
         </div>
       </div>
 

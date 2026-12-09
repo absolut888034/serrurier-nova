@@ -13,7 +13,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA"
 import { breadcrumbSchema, CONTACT } from "@/lib/schema"
 
 export const metadata: Metadata = {
-  title: "Contact · Serrurier Nova Genève · 24h/24",
+  title: { absolute: "Contact · Serrurier Nova Genève" },
   description:
     "Contactez Serrurier Nova Genève : téléphone direct 022 557 65 59, WhatsApp 076 475 08 81, email serruriernova@gmail.com. Devis gratuit, délai annoncé au téléphone avant tout déplacement.",
   alternates: { canonical: "/contact" },
